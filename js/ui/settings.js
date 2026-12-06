@@ -31,7 +31,7 @@ const AI_CHOICE_DESC = {
 const gb = (bytes) => (bytes ? `${(bytes / 1e9).toFixed(1)}GB` : '');
 
 const MODELS = [
-  { id: 'supertonic', key: 'supertonic', title: '기본 음성', emoji: '🗣️', desc: '템플릿 목소리 100여 개를 인터넷 없이 읽어요.', fallback: '' },
+  { id: 'supertonic', key: 'supertonic', title: '기본 음성', emoji: '🗣️', desc: '기본 목소리 61개를 인터넷 없이 읽어요.', fallback: '' },
   { id: 'clone-local', key: 'cloneLocal', title: '오프라인 목소리 복제', emoji: '🧬', desc: '녹음한 목소리를 이 기기에서 복제해요. PC·맥 권장 (WebGPU 필요).', fallback: '약 1.5GB' },
 ];
 

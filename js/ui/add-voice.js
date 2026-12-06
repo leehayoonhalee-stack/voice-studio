@@ -630,6 +630,7 @@ export function createAddVoice(ctx, el) {
   function render() {
     renderDots();
     const id = stepId();
+    if (id === 'capture') ctx.player?.stop?.(true); // 녹음 화면에서는 미니 플레이어를 닫는다
     if (id === 'method') stepMethod();
     else if (id === 'capture') stepCapture();
     else if (id === 'engine') stepEngine();

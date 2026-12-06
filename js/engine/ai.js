@@ -245,7 +245,9 @@ async function status() {
   const online = isOnline();
   const pref = PROVIDER_IDS.includes(s.aiProvider) ? s.aiProvider : 'auto';
   const order = pickOrder({ pref, task: { localFit: true }, s, online, localReady: ls.ready, localSupported: ls.supported });
-  const first = order[0];
+  // ‘지금 맡을 곳’ = 실제로 쓸 수 있는 첫 번째(키 없음·오프라인·모델 미설치는 건너뜀)
+  const usable = (p) => p === 'rules' || (p === 'local' ? ls.ready : online && !!key(s, p));
+  const first = order.find(usable) || 'rules';
   return {
     online,
     aiProvider: pref,

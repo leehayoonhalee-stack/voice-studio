@@ -196,13 +196,14 @@ export function createVoiceDetail(ctx, el) {
           portraitEl,
           h('h2', { class: 'detail-name' }, p.name || ''),
           meta ? h('p', { class: 'detail-meta' }, meta) : null,
+          // 주 행동은 이름 바로 아래(첫 화면에서 하단 고정 바에 가리지 않게)
+          h('div', { class: 'round-row' },
+            roundAction({ icon: '▶', label: '샘플 듣기', filled: true, onclick: playSample }),
+            roundAction({ icon: '💬', label: '대화방에 넣기', onclick: addToChat })),
           srcNote,
           (isTpl ? S.tpl.description : S.voice.description) ? h('p', { class: 'detail-desc' }, isTpl ? S.tpl.description : S.voice.description) : null,
           persona.length ? h('dl', { class: 'persona-list' }, persona.map(([k, v]) => h('div', { class: 'persona-row' }, h('dt', null, k), h('dd', null, String(v))))) : null,
           tags.length ? h('div', { class: 'tag-row' }, tags.map((t) => h('span', { class: 'tag' }, `#${t}`))) : null),
-        h('div', { class: 'round-row' },
-          roundAction({ icon: '▶', label: '샘플 듣기', filled: true, onclick: playSample }),
-          roundAction({ icon: '💬', label: '대화방에 넣기', onclick: addToChat })),
         h('div', { class: 'btn-row btn-row-2' },
           isTpl
             ? [h('button', { type: 'button', class: 'btn btn-outline', onclick: copyToMine }, '📑 복제해서 내 목소리로'), favBtn]
