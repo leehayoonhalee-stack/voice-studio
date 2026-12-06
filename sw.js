@@ -16,7 +16,7 @@
 //   cross-origin (ElevenLabs, Anthropic, Hugging Face), non-GET, Range requests → not intercepted
 // Missing files never break install (each precache entry is optional).
 
-const VERSION = 'v9'; // v3: + 노래 만들기 (music); v4: + in-app singing engine (js/engine/sing/*); v5: + offline-first AI layer (llm/*), 닮은 목소리 (lookalike); v6: QA 수정(간단 초안 주제, 상세 버튼 위치, 지금 맡을 곳); v8: + 내 노래로 부르기 (js/engine/cover/*, js/ui/music-cover.js); v9: 문장 사이 실내 공기 소리(엔진 e8)
+const VERSION = 'v10'; // v3: + 노래 만들기 (music); v4: + in-app singing engine (js/engine/sing/*); v5: + offline-first AI layer (llm/*), 닮은 목소리 (lookalike); v6: QA 수정(간단 초안 주제, 상세 버튼 위치, 지금 맡을 곳); v8: + 내 노래로 부르기 (js/engine/cover/*, js/ui/music-cover.js); v9: 문장 사이 실내 공기 소리(엔진 e8)
 const APP_CACHE = `voice-studio-app-${VERSION}`;
 const RUNTIME_CACHE = 'voice-studio-runtime-v1';
 const MODEL_CACHE = 'voice-studio-models-v1';
