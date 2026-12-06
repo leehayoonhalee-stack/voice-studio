@@ -14,6 +14,7 @@ import { createChat } from './ui/chat.js';
 import { createWorks } from './ui/works.js';
 import { createSettings } from './ui/settings.js';
 import { createMusic } from './ui/music.js';
+import { requireUnlock } from './gate.js';
 
 const params = new URLSearchParams(location.search);
 const USE_MOCK = params.has('mock');
@@ -54,6 +55,7 @@ function parseHash(hash = location.hash) {
 }
 
 async function boot() {
+  await requireUnlock(); // 비밀번호(가벼운 잠금)를 풀어야 시작한다
   const { engine, error } = await loadEngine();
   const ctx = createCtx(engine, { mock: USE_MOCK, engineError: error });
   window.__vs = ctx; // 디버깅용

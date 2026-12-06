@@ -16,7 +16,7 @@
 //   cross-origin (ElevenLabs, Anthropic, Hugging Face), non-GET, Range requests → not intercepted
 // Missing files never break install (each precache entry is optional).
 
-const VERSION = 'v6'; // v3: + 노래 만들기 (music); v4: + in-app singing engine (js/engine/sing/*); v5: + offline-first AI layer (llm/*), 닮은 목소리 (lookalike); v6: QA 수정(간단 초안 주제, 상세 버튼 위치, 지금 맡을 곳)
+const VERSION = 'v7'; // v3: + 노래 만들기 (music); v4: + in-app singing engine (js/engine/sing/*); v5: + offline-first AI layer (llm/*), 닮은 목소리 (lookalike); v6: QA 수정(간단 초안 주제, 상세 버튼 위치, 지금 맡을 곳)
 const APP_CACHE = `voice-studio-app-${VERSION}`;
 const RUNTIME_CACHE = 'voice-studio-runtime-v1';
 const MODEL_CACHE = 'voice-studio-models-v1';
@@ -26,7 +26,7 @@ const KEEP_PREFIXES = ['voice-studio-llm-v1', 'voice-studio-clone-v1'];
 const isKept = (k) => KEEP.has(k) || KEEP_PREFIXES.some((p) => k.startsWith(p));
 
 const PRECACHE = [
-  './', 'index.html', 'manifest.webmanifest', 'css/app.css', 'js/app.js',
+  './', 'index.html', 'manifest.webmanifest', 'css/app.css', 'js/app.js', 'js/gate.js',
   'js/ui/add-voice.js', 'js/ui/chat.js', 'js/ui/ctx.js', 'js/ui/data.js', 'js/ui/home.js', 'js/ui/layout.js',
   'js/ui/player.js', 'js/ui/read.js', 'js/ui/settings.js', 'js/ui/spec-editor.js', 'js/ui/template-browser.js', 'js/ui/util.js',
   'js/ui/voice-common.js', 'js/ui/voice-detail.js', 'js/ui/voice-picker.js', 'js/ui/voices.js', 'js/ui/works.js',
