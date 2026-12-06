@@ -2,6 +2,19 @@
 <html lang="ko" class="is-booting">
 <head>
   <meta charset="utf-8">
+  <script>
+    // 예전에 '폰 브릿지'로 설치된 앱(같은 설치 번호)이 목소리 스튜디오로 바뀐 경우, 폰 브릿지로 돌려보낸다.
+    // 목소리 스튜디오를 새로 설치하면 시작 주소에 ?app=vs 가 붙으므로 그 앱은 그대로 열린다.
+    (function () {
+      try {
+        var standalone = matchMedia('(display-mode: standalone)').matches || matchMedia('(display-mode: minimal-ui)').matches || navigator.standalone === true;
+        if (!standalone) return;
+        if (/[?&]app=vs\b/.test(location.search)) { sessionStorage.setItem('vs-own-app', '1'); return; }
+        if (sessionStorage.getItem('vs-own-app') === '1') return;
+        location.replace('/phone-bridge/');
+      } catch (e) {}
+    })();
+  </script>
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>목소리 스튜디오</title>
   <meta name="description" content="인터넷 없이도 쓰는 한국어 음성 스튜디오 — 여러 목소리 대화방, 텍스트 읽기, 내 목소리 등록">

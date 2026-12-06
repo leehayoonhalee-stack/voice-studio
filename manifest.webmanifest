@@ -4,7 +4,7 @@
   "description": "인터넷 없이도 쓰는 한국어 음성 스튜디오 — 여러 목소리 대화방, 텍스트 읽기, 내 목소리 등록",
   "lang": "ko",
   "dir": "ltr",
-  "start_url": "./",
+  "start_url": "./?app=vs",
   "scope": "./",
   "id": "/voice-studio/",
   "display": "standalone",
