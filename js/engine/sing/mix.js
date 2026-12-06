@@ -1,5 +1,6 @@
 // sing/mix.js — vocal chain + mix + master for the in-app singing engine.
-//   mixSong(vocal: Float32Array, acc: AudioBuffer, song, { sr, reverb, duckDb }) → { L, R, lufs }
+//   mixSong(vocal: Float32Array, acc: AudioBuffer, song, { sr, duckDb, slap, accBelowDb }) → { L, R, lufs }
+//   (cover mode passes a pseudo song with bpm 60 = beats are seconds, slap:false, and the instrumental level)
 // Vocal: de-ess (JS split-band) → HPF → mud cut → presence → air → compressor → reverb send.
 // Accompaniment: mid scoop where the voice lives + ducking while the vocal sings.
 // Master: bus compressor → loudness to -14 LUFS → linked stereo limiter (≈ -1 dBFS).
@@ -58,7 +59,7 @@ export function limitStereo(L, R, sr, ceiling = 0.89) {
 const ACC_BELOW = { ballad: 5, pop: 3.5, trot: 4, folk: 4.5, rnb: 4.5, kids: 4 };
 const REVERB = { ballad: 0.3, pop: 0.18, trot: 0.2, folk: 0.2, rnb: 0.24, kids: 0.16 };
 
-export async function mixSong(vocal, acc, song, { sr = 44100, targetLufs = -14, duckDb = 3.5 } = {}) {
+export async function mixSong(vocal, acc, song, { sr = 44100, targetLufs = -14, duckDb = 3.5, slap = true, accBelowDb = null } = {}) {
   const OAC = globalThis.OfflineAudioContext || globalThis.webkitOfflineAudioContext;
   const n = Math.max(vocal.length, acc.length);
   deEss(vocal, sr);
@@ -69,7 +70,7 @@ export async function mixSong(vocal, acc, song, { sr = 44100, targetLufs = -14, 
     const a0 = acc.getChannelData(0), a1 = acc.numberOfChannels > 1 ? acc.getChannelData(1) : a0;
     const m = new Float32Array(a0.length); for (let i = 0; i < m.length; i++) m[i] = 0.5 * (a0[i] + a1[i]);
     const al = loudness(m, sr);
-    const target = -18 - (ACC_BELOW[song.style] ?? 4.5);
+    const target = -18 - (accBelowDb ?? ACC_BELOW[song.style] ?? 4.5);
     if (isFinite(al)) { const g = 10 ** ((target - al) / 20); for (let c = 0; c < acc.numberOfChannels; c++) { const d = acc.getChannelData(c); for (let i = 0; i < d.length; i++) d[i] *= g; } }
   }
   const ctx = new OAC(2, n, sr);
@@ -90,7 +91,7 @@ export async function mixSong(vocal, acc, song, { sr = 44100, targetLufs = -14, 
   const dl = ctx.createDelay(1); dl.delayTime.value = Math.min(0.9, (60 / song.bpm) * 0.75);
   const dlg = ctx.createGain(); dlg.gain.value = song.style === 'ballad' || song.style === 'rnb' ? 0.08 : 0.05;
   const dlf = ctx.createBiquadFilter(); dlf.type = 'lowpass'; dlf.frequency.value = 3500;
-  vGain.connect(verb.input); vGain.connect(dl).connect(dlf).connect(dlg).connect(bus); verb.output.connect(bus);
+  vGain.connect(verb.input); if (slap) vGain.connect(dl).connect(dlf).connect(dlg).connect(bus); verb.output.connect(bus);
   // accompaniment
   const as = ctx.createBufferSource(); as.buffer = acc;
   const scoop = ctx.createBiquadFilter(); scoop.type = 'peaking'; scoop.frequency.value = 2200; scoop.Q.value = 0.8; scoop.gain.value = -2.5;
@@ -127,7 +128,7 @@ export async function mixSong(vocal, acc, song, { sr = 44100, targetLufs = -14, 
   while (end > sr && Math.abs(L[end - 1]) < 1e-4 && Math.abs(R[end - 1]) < 1e-4) end--;
   end = Math.min(L.length, end + Math.round(sr * 0.4));
   const fade = Math.round(sr * 0.3);
-  const Lo = L.slice(0, end), Ro = R.slice(0, end);
+  const Lo = L.subarray(0, end), Ro = R.subarray(0, end); // views, no copy (L/R are not used afterwards)
   for (let i = 0; i < fade && i < end; i++) { const k = end - 1 - i; const f = i / fade; Lo[k] *= f; Ro[k] *= f; }
   return { L: Lo, R: Ro, lufs: loudness(mid.subarray(0, end), sr) };
 }

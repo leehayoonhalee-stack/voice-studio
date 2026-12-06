@@ -1,0 +1,31 @@
+Open-Unmix UMX-HQ — vocals target (music source separation), ONNX export used by 목소리 스튜디오
+==================================================================================================
+
+What this is
+  umxhq-vocals.onnx estimates the vocal magnitude spectrogram of a stereo 44.1 kHz music mix
+  (STFT 4096 / hop 1024, Hann). The app runs it in the browser with onnxruntime-web; the instrumental
+  is the mix minus the separated vocal. Only used by "노래 만들기 → 내 노래로 부르기".
+
+Source (unmodified weights)
+  Model:   Open-Unmix (UMX-HQ), vocals target — https://github.com/sigsep/open-unmix-pytorch
+  Weights: vocals-b62c91ce.pth (sha256 b62c91cedbc7a066f1778ead5b5cecb377aa3a46a31af1cce7c5c8769339d083)
+           Zenodo record 3370489 "Open-Unmix-Pytorch UMX-HQ", https://doi.org/10.5281/zenodo.3370489
+           (record license: MIT — checked via https://zenodo.org/api/records/3370489, metadata.license.id = "mit-license")
+  Code:    MIT License, Copyright (c) 2019 Inria (Fabian-Robert Stöter, Antoine Liutkus) — see LICENSE
+  Paper:   F.-R. Stöter, S. Uhlich, A. Liutkus, Y. Mitsufuji, "Open-Unmix — A Reference Implementation for
+           Music Source Separation", Journal of Open Source Software 4(41), 1667, 2019.
+
+Changes made for this app
+  • Exported to ONNX (opset 17) from the PyTorch model (nb_bins 2049, max_bin 1487, hidden 512, 3 BiLSTM layers,
+    stereo). Input "mag" [1,2,2049,frames] → output "vocals" [1,2,2049,frames]. The forward pass is the
+    original Open-Unmix forward (rewritten only so the frame count stays dynamic in the export).
+  • Weight storage converted to float16 (each large initializer is followed by a Cast to float32, so inference
+    runs in float32). Max relative output difference vs. the float32 export: 0.16 %.
+  • Not included: the other UMX-HQ targets (drums, bass, other), the Wiener EM post-filter (the app uses a
+    simple power-ratio soft mask instead).
+  sha256(umxhq-vocals.onnx) = d24414c3952becaef67f8e1d066c9627fbbfe6c9324a760042d7e2b44ba0f5a5
+
+Use
+  The weights were trained by their authors on MUSDB18-HQ. Use separation only on recordings you have the
+  rights to, or for private listening. The app does not imitate real singers: the separated vocal is used only
+  to read the melody and timing; the new vocal is sung by an app preset voice or a voice the user registered.

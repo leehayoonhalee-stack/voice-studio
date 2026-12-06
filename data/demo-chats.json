@@ -12,15 +12,16 @@
      "templateId": "f-60s-malsun",
      "voice": {
       "engine": "supertonic",
-      "style": "F2",
+      "style": "F3",
       "mix": {
-       "F2": 0.45,
+       "F3": 0.95,
        "F5": 0.35,
-       "F3": 0.2
+       "F2": 0.075,
+       "F1": -0.375
       }
      },
      "spec": {
-      "speed": 0.88,
+      "speed": 0.84,
       "pitch": 0,
       "volume": 1,
       "quality": "normal",
@@ -39,13 +40,18 @@
        "polish": true
       },
       "prosody": {
-       "pauseScale": 1.35,
-       "pauseJitter": 0.22,
+       "pauseScale": 1.72,
+       "pauseJitter": 0.25,
        "speedJitter": 0.035,
-       "finalLengthening": 0.1,
+       "finalLengthening": 0.12,
        "questionLift": true,
-       "breath": 0.5,
-       "phraseChunking": true
+       "breath": 0.45,
+       "phraseChunking": true,
+       "clauseMin": 14
+      },
+      "texture": {
+       "tremor": 0.25,
+       "breathy": 0.14
       }
      }
     },
@@ -61,11 +67,11 @@
       "mix": {
        "F2": 0.5,
        "F1": 0.3,
-       "M3": 0.2
+       "F3": 0.2
       }
      },
      "spec": {
-      "speed": 1.03,
+      "speed": 0.93,
       "pitch": 2,
       "volume": 1,
       "quality": "normal",
@@ -84,13 +90,14 @@
        "polish": true
       },
       "prosody": {
-       "pauseScale": 0.77,
-       "pauseJitter": 0.22,
-       "speedJitter": 0.04,
-       "finalLengthening": 0.04,
+       "pauseScale": 0.88,
+       "pauseJitter": 0.25,
+       "speedJitter": 0.05,
+       "finalLengthening": 0.06,
        "questionLift": true,
        "breath": 0.0,
-       "phraseChunking": true
+       "phraseChunking": true,
+       "clauseMin": 28
       }
      }
     },
@@ -110,7 +117,7 @@
       }
      },
      "spec": {
-      "speed": 1.05,
+      "speed": 1.04,
       "pitch": 0,
       "volume": 1,
       "quality": "normal",
@@ -129,13 +136,14 @@
        "polish": true
       },
       "prosody": {
-       "pauseScale": 0.85,
-       "pauseJitter": 0.22,
+       "pauseScale": 0.92,
+       "pauseJitter": 0.25,
        "speedJitter": 0.035,
        "finalLengthening": 0.05,
        "questionLift": true,
        "breath": 0.5,
-       "phraseChunking": true
+       "phraseChunking": true,
+       "clauseMin": 36
       }
      }
     }
@@ -218,13 +226,13 @@
       "engine": "supertonic",
       "style": "M1",
       "mix": {
-       "M1": 0.7,
-       "M4": 0.3
+       "M1": 0.8,
+       "M4": 0.2
       }
      },
      "spec": {
-      "speed": 1.0,
-      "pitch": 1,
+      "speed": 0.99,
+      "pitch": 1.5,
       "volume": 1,
       "quality": "normal",
       "effects": {
@@ -243,12 +251,13 @@
       },
       "prosody": {
        "pauseScale": 0.95,
-       "pauseJitter": 0.22,
+       "pauseJitter": 0.25,
        "speedJitter": 0.035,
        "finalLengthening": 0.05,
        "questionLift": true,
        "breath": 0.5,
-       "phraseChunking": true
+       "phraseChunking": true,
+       "clauseMin": 34
       }
      }
     },
@@ -263,12 +272,13 @@
       "style": "F5",
       "mix": {
        "F5": 0.55,
-       "F2": 0.25,
-       "F3": 0.2
+       "F3": 0.35,
+       "F2": 0.175,
+       "F1": -0.075
       }
      },
      "spec": {
-      "speed": 0.88,
+      "speed": 0.87,
       "pitch": 1,
       "volume": 1,
       "quality": "normal",
@@ -287,13 +297,14 @@
        "polish": true
       },
       "prosody": {
-       "pauseScale": 1.1,
-       "pauseJitter": 0.22,
+       "pauseScale": 1.05,
+       "pauseJitter": 0.25,
        "speedJitter": 0.035,
        "finalLengthening": 0.05,
        "questionLift": true,
        "breath": 0.5,
-       "phraseChunking": true
+       "phraseChunking": true,
+       "clauseMin": 30
       }
      }
     },
@@ -307,13 +318,18 @@
       "engine": "supertonic",
       "style": "F2",
       "mix": {
-       "F2": 0.5,
-       "F1": 0.3,
-       "F4": 0.2
+       "F2": 0.575,
+       "F1": 0.345,
+       "F4": 0.23,
+       "M1": -0.03,
+       "M2": -0.03,
+       "M3": -0.03,
+       "M4": -0.03,
+       "M5": -0.03
       }
      },
      "spec": {
-      "speed": 1.06,
+      "speed": 1.05,
       "pitch": 0,
       "volume": 1,
       "quality": "normal",
@@ -332,13 +348,14 @@
        "polish": true
       },
       "prosody": {
-       "pauseScale": 0.81,
-       "pauseJitter": 0.22,
+       "pauseScale": 0.84,
+       "pauseJitter": 0.25,
        "speedJitter": 0.035,
        "finalLengthening": 0.05,
        "questionLift": true,
        "breath": 0.5,
-       "phraseChunking": true
+       "phraseChunking": true,
+       "clauseMin": 40
       }
      }
     }
@@ -433,12 +450,14 @@
       "engine": "supertonic",
       "style": "M2",
       "mix": {
-       "M2": 0.85,
-       "M3": 0.15
+       "M2": 1.0,
+       "M3": 0.15,
+       "M4": -0.075,
+       "M5": -0.075
       }
      },
      "spec": {
-      "speed": 0.95,
+      "speed": 0.92,
       "pitch": 0,
       "volume": 1,
       "quality": "normal",
@@ -457,13 +476,14 @@
        "polish": true
       },
       "prosody": {
-       "pauseScale": 1.0,
-       "pauseJitter": 0.22,
+       "pauseScale": 1.05,
+       "pauseJitter": 0.25,
        "speedJitter": 0.035,
        "finalLengthening": 0.05,
        "questionLift": true,
        "breath": 0.5,
-       "phraseChunking": true
+       "phraseChunking": true,
+       "clauseMin": 30
       }
      }
     },
@@ -477,12 +497,17 @@
       "engine": "supertonic",
       "style": "F4",
       "mix": {
-       "F4": 0.7,
-       "F1": 0.3
+       "F4": 0.805,
+       "F1": 0.345,
+       "M1": -0.03,
+       "M2": -0.03,
+       "M3": -0.03,
+       "M4": -0.03,
+       "M5": -0.03
       }
      },
      "spec": {
-      "speed": 1.04,
+      "speed": 1.05,
       "pitch": 0,
       "volume": 1,
       "quality": "normal",
@@ -501,13 +526,14 @@
        "polish": true
       },
       "prosody": {
-       "pauseScale": 0.85,
+       "pauseScale": 0.84,
        "pauseJitter": 0.15,
        "speedJitter": 0.02,
-       "finalLengthening": 0.03,
+       "finalLengthening": 0.05,
        "questionLift": true,
        "breath": 0.45,
-       "phraseChunking": true
+       "phraseChunking": true,
+       "clauseMin": 46
       }
      }
     },
@@ -677,7 +703,7 @@
       }
      },
      "spec": {
-      "speed": 1.0,
+      "speed": 0.86,
       "pitch": 0,
       "volume": 1,
       "quality": "normal",
@@ -696,13 +722,14 @@
        "polish": true
       },
       "prosody": {
-       "pauseScale": 1.05,
+       "pauseScale": 1.22,
        "pauseJitter": 0.15,
        "speedJitter": 0.02,
-       "finalLengthening": 0.03,
+       "finalLengthening": 0.06,
        "questionLift": true,
        "breath": 0.45,
-       "phraseChunking": true
+       "phraseChunking": true,
+       "clauseMin": 32
       }
      }
     },
@@ -717,11 +744,14 @@
       "style": "F4",
       "mix": {
        "F4": 0.55,
-       "F5": 0.45
+       "F5": 0.45,
+       "F3": 0.35,
+       "F1": -0.175,
+       "F2": -0.175
       }
      },
      "spec": {
-      "speed": 0.98,
+      "speed": 0.86,
       "pitch": 0,
       "volume": 1,
       "quality": "normal",
@@ -740,13 +770,14 @@
        "polish": true
       },
       "prosody": {
-       "pauseScale": 1.05,
+       "pauseScale": 1.22,
        "pauseJitter": 0.15,
        "speedJitter": 0.02,
-       "finalLengthening": 0.03,
+       "finalLengthening": 0.06,
        "questionLift": true,
        "breath": 0.45,
-       "phraseChunking": true
+       "phraseChunking": true,
+       "clauseMin": 32
       }
      }
     },
@@ -765,7 +796,7 @@
       }
      },
      "spec": {
-      "speed": 0.88,
+      "speed": 0.78,
       "pitch": 0,
       "volume": 1,
       "quality": "normal",
@@ -784,13 +815,18 @@
        "polish": true
       },
       "prosody": {
-       "pauseScale": 1.2,
-       "pauseJitter": 0.22,
+       "pauseScale": 1.72,
+       "pauseJitter": 0.25,
        "speedJitter": 0.035,
-       "finalLengthening": 0.1,
+       "finalLengthening": 0.12,
        "questionLift": true,
        "breath": 0.45,
-       "phraseChunking": true
+       "phraseChunking": true,
+       "clauseMin": 14
+      },
+      "texture": {
+       "tremor": 0.2,
+       "breathy": 0.1
       }
      }
     }
@@ -879,13 +915,18 @@
       "engine": "supertonic",
       "style": "F2",
       "mix": {
-       "F2": 0.5,
-       "F1": 0.3,
-       "F4": 0.2
+       "F2": 0.575,
+       "F1": 0.345,
+       "F4": 0.23,
+       "M1": -0.03,
+       "M2": -0.03,
+       "M3": -0.03,
+       "M4": -0.03,
+       "M5": -0.03
       }
      },
      "spec": {
-      "speed": 1.06,
+      "speed": 1.05,
       "pitch": 0,
       "volume": 1,
       "quality": "normal",
@@ -904,13 +945,14 @@
        "polish": true
       },
       "prosody": {
-       "pauseScale": 0.81,
-       "pauseJitter": 0.22,
+       "pauseScale": 0.84,
+       "pauseJitter": 0.25,
        "speedJitter": 0.035,
        "finalLengthening": 0.05,
        "questionLift": true,
        "breath": 0.5,
-       "phraseChunking": true
+       "phraseChunking": true,
+       "clauseMin": 40
       }
      }
     },
@@ -929,7 +971,7 @@
       }
      },
      "spec": {
-      "speed": 1.03,
+      "speed": 1.02,
       "pitch": 0,
       "volume": 1,
       "quality": "normal",
@@ -948,13 +990,14 @@
        "polish": true
       },
       "prosody": {
-       "pauseScale": 0.81,
-       "pauseJitter": 0.22,
+       "pauseScale": 0.84,
+       "pauseJitter": 0.25,
        "speedJitter": 0.035,
        "finalLengthening": 0.05,
        "questionLift": true,
        "breath": 0.5,
-       "phraseChunking": true
+       "phraseChunking": true,
+       "clauseMin": 40
       }
      }
     },
@@ -969,12 +1012,13 @@
       "style": "F5",
       "mix": {
        "F5": 0.55,
-       "F2": 0.25,
-       "F3": 0.2
+       "F3": 0.35,
+       "F2": 0.175,
+       "F1": -0.075
       }
      },
      "spec": {
-      "speed": 0.88,
+      "speed": 0.87,
       "pitch": 1,
       "volume": 1,
       "quality": "normal",
@@ -993,13 +1037,14 @@
        "polish": true
       },
       "prosody": {
-       "pauseScale": 1.1,
-       "pauseJitter": 0.22,
+       "pauseScale": 1.05,
+       "pauseJitter": 0.25,
        "speedJitter": 0.035,
        "finalLengthening": 0.05,
        "questionLift": true,
        "breath": 0.5,
-       "phraseChunking": true
+       "phraseChunking": true,
+       "clauseMin": 30
       }
      }
     },
@@ -1018,7 +1063,7 @@
       }
      },
      "spec": {
-      "speed": 0.97,
+      "speed": 0.95,
       "pitch": 0,
       "volume": 1,
       "quality": "normal",
@@ -1037,13 +1082,14 @@
        "polish": true
       },
       "prosody": {
-       "pauseScale": 1.0,
-       "pauseJitter": 0.22,
+       "pauseScale": 1.05,
+       "pauseJitter": 0.25,
        "speedJitter": 0.035,
        "finalLengthening": 0.05,
        "questionLift": true,
        "breath": 0.5,
-       "phraseChunking": true
+       "phraseChunking": true,
+       "clauseMin": 30
       }
      }
     }

@@ -32,6 +32,9 @@
 //   • renderConversation() throws Error{code:'DEVICE_NOT_RENDERABLE'} if a cast member uses a device voice.
 //   • VoiceRef supertonic may carry mix: { F1: 0.6, F3: 0.4 } (style_ttl/style_dp linear mix, weights ≥0 renormalised).
 //   • Korean text normalisation (text-ko.js: numbers/units/initialisms → Hangul) for supertonic + device voices.
+//   • VoiceRef supertonic mix weights may be negative (style extrapolation, e.g. away from the male styles for children);
+//     see backends/supertonic.js normalizeMix for the limits.
+//   • VoiceSpec.texture { tremor, breathy } (optional): age texture for older voices (effects.js ageTexture), applied after pitch.
 //   • VoiceSpec.formant (boolean, default false): formant-preserving pitch (cepstral envelope correction).
 //     Pitch guidance: presets should use |pitch| ≤ 2 (children ≤ 3); larger resample shifts sound chipmunk/monster-like.
 //   • segments also carry startSample/endSample; endMs - startMs equals each segment WAV's duration (±0.5 ms rounding).
@@ -46,7 +49,7 @@ import supertonic, { styleKey, normalizeMix } from './backends/supertonic.js';
 import { normalizeKo } from './text-ko.js';
 import device from './backends/device.js';
 
-const ENGINE_VERSION = 'e4'; // bump when processing changes → invalidates the synth cache
+const ENGINE_VERSION = 'e5'; // bump when processing changes → invalidates the synth cache (e5: signed style mixes, spec.texture, clauseMin, ~며 clause splits, softer/darker breaths)
 const MAX_CHUNK = 120;       // chars per Supertonic call (official Korean limit)
 
 const listeners = new Map();
@@ -116,7 +119,7 @@ async function synthPcm(text, voice, specIn, { signal, useCache = true } = {}) {
   const spec = normalizeSpec(specIn ?? rv.record?.spec ?? DEFAULT_SPEC);
   let prepared = rv.normalizeText ? normalizeKo(text) : text;
   if (rv.backend === supertonic) prepared = applyPronHints(prepared); // respellings for real ASR-confirmed misreads
-  const chunks = splitText(prepared, MAX_CHUNK, { phraseChunking: !!spec.prosody?.phraseChunking });
+  const chunks = splitText(prepared, MAX_CHUNK, { phraseChunking: !!spec.prosody?.phraseChunking, clauseMin: spec.prosody?.clauseMin });
   if (!chunks.length) throw Object.assign(new Error('읽을 글이 비어 있어요.'), { code: 'EMPTY_TEXT' });
   // timing plan (pauses, per-sentence tempo, breaths); legacy plan when spec.prosody is absent
   const plan = planProsody(chunks, spec.prosody, fnv1a(`${rv.key}|${prepared}`));
@@ -152,9 +155,9 @@ async function synthPcm(text, voice, specIn, { signal, useCache = true } = {}) {
         const gapN = Math.round(OUT_RATE * plan[i].gapMs / tempo / 1000);
         const breathN = plan[i + 1]?.breath ? Math.min(Math.round(OUT_RATE * 0.24), gapN - Math.round(OUT_RATE * 0.08)) : 0;
         if (breathN > Math.round(OUT_RATE * 0.1)) {
-          // soft inhale ending 60 ms before the next sentence, ~24 dB under the speech RMS at breath = 1
+          // soft inhale ending 60 ms before the next sentence, ~30 dB under the speech RMS at breath = 1 (e5: was 24 dB)
           let e = 0; for (let k = 0; k < pcm.length; k++) e += pcm[k] * pcm[k];
-          const rms = Math.sqrt(e / (pcm.length || 1)) * 10 ** (-24 / 20) * spec.prosody.breath;
+          const rms = Math.sqrt(e / (pcm.length || 1)) * 10 ** (-30 / 20) * spec.prosody.breath;
           const tail = Math.round(OUT_RATE * 0.06);
           parts.push(new Float32Array(gapN - breathN - tail), breathNoise(OUT_RATE, breathN * 1000 / OUT_RATE, rms, fnv1a(`breath|${i}|${plan[i + 1].text}`)), new Float32Array(tail));
         } else parts.push(new Float32Array(gapN));
@@ -387,6 +390,7 @@ export const engine = {
   clone: {},
   ai: {},
   music: {},
+  cover: {}, // 내 노래로 부르기 (./cover/index.js): filled by loadOptionalModules()
 };
 
 async function loadOptionalModules() {
@@ -448,6 +452,11 @@ async function loadOptionalModules() {
     mu.init?.({ getSettings, getVoice: (id) => store.get('voices', id), synth: (text, voice, spec, o) => synthPcm(text, voice, spec, o), engineStatus: () => engine.status() });
     for (const k of Object.keys(mu)) if (k !== 'init') engine.music[k] = typeof mu[k] === 'function' ? mu[k].bind(mu) : mu[k];
   } catch (e) { console.warn('[engine] music.js not loaded:', e?.message || e); }
+
+  try { // 내 노래로 부르기: reference song → separation (ORT) → melody → sung by an app/own voice (same synthPcm path)
+    const m = await import('./cover/index.js');
+    Object.assign(engine.cover, m.createCover({ synth: (text, voice, spec, o) => synthPcm(text, voice, spec, o), getVoice: (id) => store.get('voices', id), engineStatus: () => engine.status() }));
+  } catch (e) { console.warn('[engine] cover not loaded:', e?.message || e); }
 }
 
 export default engine;

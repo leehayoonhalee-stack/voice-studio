@@ -204,3 +204,59 @@ html.is-offline .mu-net-badge.is-online { background: var(--warn-bg); color: var
 .mu-nv-note { fill: var(--accent-strong); opacity: 0.85; }
 .mu-nv-syl { font-size: 9px; fill: var(--text-2); }
 .mu-notes-btn { align-self: flex-start; min-height: 44px; }
+
+/* ── 내 노래로 부르기 (cover mode, js/ui/music-cover.js) ── */
+.mu-mode { display: flex; flex-direction: column; gap: 6px; }
+.mu-mode .segmented { width: 100%; }
+.mu-mode-desc { margin: 0 2px; line-height: 1.5; }
+.cv-rights { margin: 0; font-size: 0.9rem; line-height: 1.55; }
+.cv-file-input { position: absolute; width: 1px; height: 1px; opacity: 0; pointer-events: none; }
+.cv-file-row { display: flex; align-items: center; gap: 10px; padding: 10px 12px; border-radius: var(--r-md); background: var(--tint); min-width: 0; }
+.cv-file-icon { font-size: 1.5rem; flex-shrink: 0; }
+.cv-file-main { flex: 1; min-width: 0; display: flex; flex-direction: column; line-height: 1.35; }
+.cv-file-name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.cv-file-main small { color: var(--muted); }
+.cv-mini { flex-shrink: 0; min-height: 44px; }
+.cv-kind .segmented { width: 100%; }
+.cv-sep:empty, .cv-warn:empty, .cv-melody:empty { display: none; }
+.cv-sep-card { display: flex; flex-direction: column; gap: 6px; line-height: 1.55; }
+.cv-sep-card p { margin: 0; }
+.cv-sep-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; margin-top: 4px; }
+.cv-sep-actions .link-btn { min-height: 44px; }
+.cv-sep-ok { margin: 0; color: var(--ok); font-weight: 700; }
+.cv-warn { display: flex; flex-direction: column; gap: 8px; }
+.cv-warn .notice { margin: 0; line-height: 1.5; }
+.cv-analyze { width: 100%; }
+.cv-an-busy { display: flex; align-items: center; gap: 12px; }
+.cv-an-main { flex: 1; min-width: 0; }
+.cv-an-busy .progress-text { font-size: 0.88rem; color: var(--text-2); font-weight: 700; }
+.cv-an-cancel { flex-shrink: 0; min-width: 72px; min-height: 44px; }
+.cv-melody { display: flex; flex-direction: column; gap: 6px; }
+.cv-melody .mu-fit-line, .cv-melody .hint { margin: 0; }
+.cv-notes { max-height: 180px; }
+.cv-stem-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.cv-stem-row .btn { min-height: 44px; }
+.cv-stem-row .link-btn { min-height: 44px; margin-left: auto; }
+.cv-rec-card { display: flex; flex-direction: column; gap: 8px; padding: 12px; border-radius: var(--r-md); background: var(--tint); }
+.cv-rec-card .hint { margin: 0; }
+.cv-rec-head { display: flex; align-items: center; gap: 8px; }
+.cv-rec-dot { width: 12px; height: 12px; border-radius: 50%; background: var(--danger); animation: cv-blink 1.2s infinite; }
+.cv-rec-time { margin-left: auto; font-variant-numeric: tabular-nums; font-weight: 800; }
+.cv-meter { display: block; height: 8px; border-radius: 999px; background: var(--surface); overflow: hidden; }
+.cv-meter-fill { display: block; height: 100%; width: 0; background: var(--accent-grad); transition: width 80ms linear; }
+@keyframes cv-blink { 50% { opacity: 0.25; } }
+.cv-align-btn { align-self: flex-start; min-height: 44px; }
+.cv-align { display: flex; flex-direction: column; gap: 8px; }
+.cv-align .hint { margin: 0; }
+.cv-align-row { display: grid; grid-template-columns: auto auto 1fr; grid-template-areas: 'time play input' 'badge badge badge'; align-items: center; gap: 4px 8px; }
+.cv-align-time { grid-area: time; font-size: 0.8rem; color: var(--muted); font-variant-numeric: tabular-nums; min-width: 34px; }
+.cv-align-play { grid-area: play; }
+.cv-align-in { grid-area: input; min-width: 0; font-size: 16px; }
+.cv-align-badge { grid-area: badge; justify-self: end; font-size: 0.78rem; font-weight: 800; color: var(--muted); }
+.cv-align-badge.is-ok { color: var(--ok); }
+.cv-align-badge.is-off { color: var(--warn); }
+@media (min-width: 720px) {
+  .cv-align-row { grid-template-columns: auto auto 1fr auto; grid-template-areas: 'time play input badge'; }
+  .cv-notes { max-height: 220px; }
+}
+@media (prefers-reduced-motion: reduce) { .cv-rec-dot { animation: none; } .cv-meter-fill { transition: none; } }

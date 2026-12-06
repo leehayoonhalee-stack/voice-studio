@@ -6,8 +6,10 @@
 //   remove()                    → deletes cached files, terminates the worker
 //   synthesize(text, ref, { speed, quality, signal, seed }) → { pcm, sampleRate: 44100, speedApplied: true, ms, ep }
 //      ref = { engine:'supertonic', style:'F1'..'M5', mix?: { F1:0.6, F3:0.4 } }. speed 1.0 ≙ Supertonic default 1.05.
-//      mix: style_ttl/style_dp are mixed linearly; weights ≥0, renormalised to sum 1; unknown keys ignored;
-//      empty/invalid mix → plain `style`.
+//      mix: style_ttl/style_dp are mixed linearly; renormalised to sum 1; unknown keys ignored; empty/invalid mix → plain `style`.
+//      Weights may be negative (style extrapolation, e.g. { F1:0.3, …, M1:-0.1, … } = "further from the male styles"): at least one
+//      positive weight, raw weights clamped to -1..2, and after renormalisation the negative weights total at most -0.8
+//      (measured: up to -0.5 keeps UTMOS ≥ the positive mixes; larger extrapolation drifts off the model's voice manifold).
 //   onStatus(cb) → unsubscribe;   info() → { ep, loadMs, threads, adapter }
 // Only one synthesis runs at a time (queued) — ORT sessions are not re-entrant.
 
@@ -20,9 +22,13 @@ export const STYLES = ['F1', 'F2', 'F3', 'F4', 'F5', 'M1', 'M2', 'M3', 'M4', 'M5
 /** Normalise a style mix → { F1: 0.6, F3: 0.4 } with weights summing to 1, or null. */
 export function normalizeMix(mix) {
   if (!mix || typeof mix !== 'object') return null;
-  const e = Object.entries(mix).filter(([k, w]) => STYLES.includes(k) && Number.isFinite(+w) && +w > 0).map(([k, w]) => [k, +w]);
-  const sum = e.reduce((s, [, w]) => s + w, 0);
-  if (!e.length || sum <= 0) return null;
+  let e = Object.entries(mix).filter(([k, w]) => STYLES.includes(k) && Number.isFinite(+w) && Math.abs(+w) >= 1e-6).map(([k, w]) => [k, Math.min(2, Math.max(-1, +w))]);
+  const pos = e.reduce((s, [, w]) => s + (w > 0 ? w : 0), 0);
+  let neg = e.reduce((s, [, w]) => s + (w < 0 ? -w : 0), 0);
+  if (!e.length || pos <= 0) return null;
+  // cap extrapolation: negatives ≤ 0.8 of the renormalised total (neg / (pos - neg) ≤ 0.8 ⇔ neg ≤ pos * 4/9)
+  if (neg > pos * 4 / 9) { const k = (pos * 4 / 9) / neg; e = e.map(([n, w]) => [n, w < 0 ? w * k : w]); neg = pos * 4 / 9; }
+  const sum = pos - neg;
   const out = {};
   for (const [k, w] of e.sort(([a], [b]) => a.localeCompare(b))) out[k] = Math.round((w / sum) * 1e6) / 1e6;
   return out;

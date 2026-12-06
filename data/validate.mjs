@@ -5,6 +5,10 @@
 // boys may carry up to 40% M share (pre-puberty voices are androgynous); young teen boys up to 40% F share;
 // pitch <= +2 for every human preset (children included) and child F2 share <= 0.6.
 // v3.2: spec.prosody (optional engine field) required on human presets, absent on specials; no breath for children.
+// v3.3 (real-speech pass): signed style mixes (extrapolation; weights -0.8..2, negatives total >= -0.8, gender rules count
+// positive weights only); prosody.clauseMin 12..80; spec.texture {tremor 0..0.4, breathy 0..0.3} only for 60s humans;
+// children may use pitch up to +3 (measured on extrapolated child mixes: still below the reference p90 harshness).
+// v3.4: human pace labels are checked as an ordering inside each age band (see paceOf below).
 import { readFile } from 'node:fs/promises';
 import { isDeepStrictEqual } from 'node:util';
 
@@ -27,8 +31,12 @@ const heavyNumbers = ['vibrato', 'tremolo', 'reverb', 'echo', 'chorus'];
 const effectFlags = ['telephone', 'radio', 'robot', 'whisper'];
 const SPECIALS = ['alien', 'robot', 'gpt', 'claude', 'gemini'];
 const PACES = ['느릿함', '보통', '빠름'];
-// pace label must agree with spec.speed (same thresholds as the casting script)
+// pace label vs spec.speed. Specials: absolute thresholds. Human presets (v3.4): the label describes the persona's pace
+// relative to people of the same age, and spec.speed is fitted per base style to measured real-speech articulation rates
+// (Supertonic talks ~10-15% faster than real speakers at speed 1, elderly targets need 0.78-0.85), so the check is an
+// ordering inside each age band: every '빠름' preset must be faster than every '느릿함' preset of that age.
 const paceOf = speed => (speed <= 0.94 ? '느릿함' : speed >= 1.03 ? '빠름' : '보통');
+const paceByAge = {};
 const TARGET_PER_CELL = 4;
 
 function keys(value, required, optional, path) {
@@ -57,7 +65,7 @@ function avatar(value, path) {
   textFields(value, ['name', 'emoji', 'color'], path);
   check(/^#[\da-f]{6}$/i.test(value.color), `${path}.color: expected #RRGGBB`);
 }
-/** VoiceRef(supertonic) with optional style mix {F1:0.6, F3:0.4}: weights > 0, sum 1, style = dominant. */
+/** VoiceRef(supertonic) with optional style mix {F1:0.6, F3:0.4}: weights sum 1 (negatives allowed = extrapolation), style = dominant. */
 function voice(value, path) {
   if (!keys(value, ['engine', 'style'], ['mix'], path)) return;
   check(value.engine === 'supertonic', `${path}.engine: expected supertonic`);
@@ -68,23 +76,31 @@ function voice(value, path) {
   check(entries.length >= 2, `${path}.mix: needs 2+ styles (omit mix for a single style)`);
   for (const [k, w] of entries) {
     check(styles.includes(k), `${path}.mix.${k}: unknown style`);
-    check(range(w, 0.05, 1), `${path}.mix.${k}: weight must be 0.05..1`);
+    check(range(w, 0.02, 2) || range(w, -0.8, -0.02), `${path}.mix.${k}: weight must be 0.02..2 or -0.8..-0.02`);
   }
   const sum = entries.reduce((s, [, w]) => s + (Number(w) || 0), 0);
   check(Math.abs(sum - 1) < 0.01, `${path}.mix: weights must sum to 1 (got ${sum.toFixed(3)})`);
+  const neg = entries.reduce((s, [, w]) => s + (w < 0 ? w : 0), 0);
+  check(neg >= -0.8 - 1e-9, `${path}.mix: negative weights total ${neg.toFixed(3)} (limit -0.8)`);
   const top = Math.max(...entries.map(([, w]) => w));
   check(value.mix[value.style] === top, `${path}.style: must be the dominant mix style`);
 }
-const PROSODY_NUM = [['pauseScale', 0.5, 2], ['pauseJitter', 0, 0.3], ['speedJitter', 0, 0.06], ['finalLengthening', 0, 0.15], ['breath', 0, 1]];
+const PROSODY_NUM = [['pauseScale', 0.5, 2], ['pauseJitter', 0, 0.3], ['speedJitter', 0, 0.06], ['finalLengthening', 0, 0.15], ['breath', 0, 1], ['clauseMin', 12, 80]];
 function prosody(value, path) {
   if (!keys(value, [], [...PROSODY_NUM.map(([k]) => k), 'questionLift', 'phraseChunking'], path)) return;
   for (const [k, min, max] of PROSODY_NUM) if (value[k] !== undefined) check(range(value[k], min, max), `${path}.${k}: expected ${min}..${max}`);
   for (const k of ['questionLift', 'phraseChunking']) if (value[k] !== undefined) check(typeof value[k] === 'boolean', `${path}.${k}: expected boolean`);
 }
 const mixOf = v => (object(v?.mix) ? v.mix : { [v?.style]: 1 });
+function texture(value, path) {
+  if (!keys(value, [], ['tremor', 'breathy'], path)) return;
+  if (value.tremor !== undefined) check(range(value.tremor, 0, 0.4), `${path}.tremor: expected 0..0.4`);
+  if (value.breathy !== undefined) check(range(value.breathy, 0, 0.3), `${path}.breathy: expected 0..0.3`);
+}
 function spec(value, path) {
-  if (!keys(value, ['speed', 'pitch', 'volume', 'quality', 'effects'], ['prosody'], path)) return;
+  if (!keys(value, ['speed', 'pitch', 'volume', 'quality', 'effects'], ['prosody', 'texture'], path)) return;
   if (value.prosody !== undefined) prosody(value.prosody, `${path}.prosody`);
+  if (value.texture !== undefined) texture(value.texture, `${path}.texture`);
   for (const [k, min, max] of [['speed', 0.7, 1.5], ['pitch', -8, 8], ['volume', 0.3, 2]]) {
     check(range(value[k], min, max), `${path}.${k}: expected ${min}..${max}`);
   }
@@ -135,7 +151,10 @@ for (const t of templates) {
   voice(t.voice, `${p}.voice`);
   spec(t.spec, `${p}.spec`);
   check(PACES.includes(t.pace), `${p}.pace: expected 느릿함/보통/빠름`);
-  if (range(t.spec?.speed, 0.7, 1.5)) check(t.pace === paceOf(t.spec.speed), `${p}.pace: '${t.pace}' does not match speed ${t.spec.speed} (expected ${paceOf(t.spec.speed)})`);
+  if (range(t.spec?.speed, 0.7, 1.5)) {
+    if (t.special) check(t.pace === paceOf(t.spec.speed), `${p}.pace: '${t.pace}' does not match speed ${t.spec.speed} (expected ${paceOf(t.spec.speed)})`);
+    else (paceByAge[t.age] ||= []).push([t.pace, t.spec.speed, t.id]);
+  }
   if (t.qa !== undefined) check(object(t.qa), `${p}.qa: expected object`);
   const mix = mixOf(t.voice);
   const fx = t.spec?.effects || {};
@@ -146,28 +165,36 @@ for (const t of templates) {
     if (SPECIALS.includes(t.special)) specialCount[t.special]++;
     if (t.special === 'robot') check(fx.robot === true, `${p}: robot special needs effects.robot`);
     check(t.spec?.prosody === undefined, `${p}: special voices keep their stylised delivery (no spec.prosody)`);
+    check(t.spec?.texture === undefined, `${p}: special voices carry no age texture`);
     continue;
   }
   // human presets: natural voice only
   // pitch is a resample: +3 raised presence/HF/sibilance by up to 2-5 dB in the 쨍함 measurements -> max +2 for everyone
-  const maxPitch = 2;
+  const maxPitch = t.age === 'child' ? 3 : 2;
   check(range(t.spec?.pitch, -maxPitch, maxPitch), `${p}: human pitch must be within ±${maxPitch} semitones (formants move with pitch)`);
   check(range(fx.warmth, -3, 3) && range(fx.brightness, -3, 3), `${p}: human warmth/brightness must be within ±3 dB`);
   check(range(fx.brightness, -3, 0), `${p}: human presets must not boost brightness (sounds harsh/쨍함)`);
   warn(fx.polish !== false, `${p}: voice polish is off for a human preset`);
   check(object(t.spec?.prosody), `${p}: human presets need a spec.prosody profile (real-speech timing)`);
   if (t.age === 'child' && object(t.spec?.prosody)) check(!t.spec.prosody.breath, `${p}: breath noise stays off for children`);
+  if (t.spec?.texture !== undefined) check(t.age === '60s', `${p}: age texture (tremor/breathy) is for 60s+ presets only`);
   for (const k of heavyNumbers) check(fx[k] === 0, `${p}: human preset must not use ${k}`);
   for (const k of effectFlags) check(fx[k] === false, `${p}: human preset must not use ${k}`);
-  const fShare = Object.entries(mix).filter(([k]) => k.startsWith('F')).reduce((s, [, w]) => s + w, 0);
+  // gender rules look at the positive weights (negative weights steer away from a style family, e.g. children away from M)
+  const posSum = Object.values(mix).reduce((s, w) => s + (w > 0 ? w : 0), 0);
+  const fShare = Object.entries(mix).filter(([k, w]) => k.startsWith('F') && w > 0).reduce((s, [, w]) => s + w, 0) / posSum;
   if (t.gender === 'female') check(fShare === 1 || Math.abs(fShare - 1) < 1e-9, `${p}: female persona must mix F styles only`);
   if (t.gender === 'male' && !['child', 'teen'].includes(t.age)) check(fShare === 0, `${p}: adult male persona must mix M styles only`);
   if (t.gender === 'male' && t.age === 'teen') check(fShare <= 0.4 + 1e-9, `${p}: teen boy may carry at most 40% F share`);
   // pre-puberty boys sound like girls: build them from female-leaning mixes (some M share adds a boyish edge), not pitched-up M voices
   if (t.gender === 'male' && t.age === 'child') check(fShare >= 0.6 - 1e-9, `${p}: boy voice must be F-dominant (F share >= 0.6)`);
   // F2 is the brightest/most presence-heavy base: children keep it at <= 60% and blend warmer F1/F3/F5 (or M) in
-  if (t.age === 'child') check((mix.F2 || 0) <= 0.6 + 1e-9, `${p}: child voice F2 share must be <= 0.6 (harshness)`);
+  if (t.age === 'child') check((mix.F2 || 0) / posSum <= 0.6 + 1e-9, `${p}: child voice F2 share must be <= 0.6 (harshness)`);
   if (t.age === '60s') check(t.spec?.speed <= 0.95, `${p}: senior voices should be slower (speed <= 0.95)`);
+}
+for (const [age, rows] of Object.entries(paceByAge)) {
+  const fast = rows.filter(r => r[0] === '빠름'), slow = rows.filter(r => r[0] === '느릿함');
+  for (const f of fast) for (const sl of slow) check(f[1] > sl[1], `${f[2]} ('빠름', speed ${f[1]}) must be faster than ${sl[2]} ('느릿함', speed ${sl[1]}) in age ${age}`);
 }
 for (const s of SPECIALS) check(specialCount[s] === 1, `special '${s}': expected exactly 1, found ${specialCount[s]}`);
 const coverage = Object.keys(ages).map(age => {

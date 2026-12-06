@@ -6,6 +6,8 @@ const LICENSES = [
   ['Supertonic 3 음성 모델 — 라이선스(OpenRAIL-M)', 'models/supertonic3/LICENSE'],
   ['Supertonic 3 — 출처·변경 내용·사용 제한 요약', 'models/supertonic3/NOTICE'],
   ['ONNX Runtime Web (MIT)', 'vendor/ort/LICENSE.txt'],
+  ['내 노래로 부르기: Open-Unmix UMX-HQ 보컬 분리 모델 (MIT)', 'models/umxhq-vocals/LICENSE'],
+  ['Open-Unmix UMX-HQ — 출처·변경 내용', 'models/umxhq-vocals/NOTICE'],
   ['오프라인 복제: Transformers.js (Apache-2.0)', 'vendor/clone/LICENSE-transformers.js.txt'],
   ['오프라인 복제: ONNX Runtime (MIT)', 'vendor/clone/LICENSE-onnxruntime.txt'],
   ['MP3 변환: lamejs (LGPL)', 'vendor/lamejs/LICENSE.txt'],

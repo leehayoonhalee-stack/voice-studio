@@ -2,12 +2,14 @@
 // 기본은 앱 안 엔진(engine.music.compose engine:'local'): 기본 목소리 모델만 받아 두면 인터넷 없이 만든다.
 // ElevenLabs(온라인)는 ‘온라인 엔진 추가 사용’을 켰을 때만 고를 수 있는 선택 엔진이다(기본 꺼짐).
 // 실제 가수 목소리는 흉내 내지 않는다: 가수 이름 프리셋 없음. 스타일 추천은 장르+어울리는 우리 목소리 묶음일 뿐이다.
+// 두 번째 모드 ‘내 노래로 부르기’(기준 노래 → 같은 멜로디·박자로 새 가사를 이 목소리로): ./music-cover.js + engine.cover.
 // 스타일: css/music.css (이 모듈이 한 번만 <link> 로 넣는다). 개발용 가짜(?mock=1): dev/mock-music.js 를 이 모듈이 불러온다.
 import { h, mount, toast, toastError, openSheet, confirmSheet, chipGroup, segmented, progressBar, lsGet, lsSet, makeId,
   downloadBlob, sanitizeFilename, withLoading, formatTime, formatDate, sanitizeColor } from './util.js';
 import { screenHead, screenFoot, portrait } from './layout.js';
 import { data as appData, loadData } from './data.js';
 import { aiServedInfo } from './voice-common.js';
+import { createCoverPanel } from './music-cover.js';
 
 const DRAFT_KEY = 'vs_music_draft';
 const AI_LABEL = 'AI 생성 음성·음악';
@@ -37,6 +39,8 @@ function ensureMock(ctx) {
   if (!mockPromise) {
     mockPromise = import('../../dev/mock-music.js')
       .then((m) => m.installMockMusic(ctx.engine))
+      .then(() => import('../../dev/mock-cover.js'))
+      .then((m) => m.installMockCover(ctx.engine))
       .catch((err) => { console.warn('mock-music', err); });
   }
   return mockPromise;
@@ -72,6 +76,7 @@ export function createMusic(ctx, el) {
   const M = () => ctx.engine?.music || null;
   const draft = lsGet(DRAFT_KEY, {});
   const S = {
+    mode: draft.mode === 'cover' ? 'cover' : 'new',
     title: draft.title || '',
     topic: draft.topic || '',
     genre: draft.genre || 'ballad',
@@ -100,10 +105,11 @@ export function createMusic(ctx, el) {
     showNotes: false,
   };
   const saveDraft = () => lsSet(DRAFT_KEY, {
-    title: S.title, topic: S.topic, genre: S.genre, mood: S.mood, tempo: S.tempo, keyShift: S.keyShift, lyrics: S.lyrics,
+    mode: S.mode, title: S.title, topic: S.topic, genre: S.genre, mood: S.mood, tempo: S.tempo, keyShift: S.keyShift, lyrics: S.lyrics,
     archetype: S.archetype, tab: S.tab, presetId: S.presetId, voiceId: S.voiceId, engine: S.engine, style: S.style, lengthSec: S.lengthSec,
   });
-  const isLocal = () => S.engine !== 'eleven' || !S.onlineEnabled;
+  const isCover = () => S.mode === 'cover';
+  const isLocal = () => isCover() || S.engine !== 'eleven' || !S.onlineEnabled;
 
   // ------------------------------------------------------------ 머리·상태
   const netBadge = h('span', { class: 'mu-net-badge' });
@@ -204,13 +210,28 @@ export function createMusic(ctx, el) {
   const busyPanel = h('div', { class: 'mu-busy', hidden: true }, h('div', { class: 'mu-busy-main' }, stageRow, bar.el), cancelBtn);
   const foot = screenFoot(footReason, cta, busyPanel);
 
+  // ------------------------------------------------------------ 모드: 새 노래 만들기 | 내 노래로 부르기
+  const modeTabs = segmented({ options: [{ id: 'new', label: '새 노래 만들기' }, { id: 'cover', label: '내 노래로 부르기' }], value: S.mode, label: '노래 만들기 방법',
+    onChange: (v) => { S.mode = v; saveDraft(); layoutMode(); refreshAll(); if (v === 'cover') cover.show(); } });
+  const modeDesc = h('p', { class: 'hint mu-mode-desc' });
+  const cover = createCoverPanel(ctx, { onChange: () => { if (!S.controller) renderFoot(); } });
+  const body = h('div', { class: 'screen-body mu-screen' });
+  const vocalStepNo = vocalCard.querySelector('.mu-step-no');
+  function layoutMode() {
+    const c = isCover();
+    modeTabs.set(S.mode);
+    modeDesc.textContent = c
+      ? '가진 노래(파일이나 내 녹음)의 멜로디·박자 그대로, 내가 쓴 가사를 고른 목소리로 불러요. 반주는 원곡에서 나눠 써요.'
+      : '가사를 쓰면 멜로디·반주를 새로 지어 노래로 만들어요.';
+    if (vocalStepNo) vocalStepNo.textContent = '3';
+    mount(body, h('div', { class: 'mu-mode' }, modeTabs.el, modeDesc), gateBox, resultSlot,
+      c ? [...cover.cardsBefore, vocalCard, ...cover.cardsAfter] : [infoCard, lyricsCard, vocalCard, advCard],
+      songsSec);
+  }
+  layoutMode();
   mount(el,
     h('div', { class: 'sticky-top' }, head.el),
-    h('div', { class: 'screen-body mu-screen' },
-      gateBox,
-      resultSlot,
-      infoCard, lyricsCard, vocalCard, advCard,
-      songsSec),
+    body,
     foot);
 
   // ------------------------------------------------------------ 데이터
@@ -305,6 +326,14 @@ export function createMusic(ctx, el) {
     return { ok: true, kind: null, reason: '' };
   }
 
+  function vocalReason() {
+    if (S.tab === 'mine') {
+      const v = selectedVoice();
+      if (!v || !M()?.localVoiceEligibility?.(v)?.ok) return '노래할 내 목소리를 골라 주세요.';
+    } else if (!presetById(S.presetId)) return '노래할 목소리를 골라 주세요.';
+    return '';
+  }
+
   function formReason() {
     if (!S.lyrics.trim()) return '가사를 먼저 써 주세요.';
     if (isLocal()) {
@@ -343,7 +372,7 @@ export function createMusic(ctx, el) {
     } else if (g.kind === 'module') {
       mount(gateBox, h('div', { class: 'notice notice-error mu-gate-card' }, h('strong', null, g.reason)));
     } else {
-      mount(gateBox, h('p', { class: 'mu-intro' }, isLocal()
+      mount(gateBox, isCover() ? null : h('p', { class: 'mu-intro' }, isLocal()
         ? ['가사를 쓰고 목소리를 고르면 멜로디·반주를 붙여 노래로 만들어 줘요. ', h('span', { class: 'muted' }, '모두 이 기기 안에서 만들어요.')]
         : ['온라인 엔진(ElevenLabs)으로 만들어요. ', h('span', { class: 'muted' }, '노래 한 곡에 ElevenLabs 크레딧이 들어요.')]));
     }
@@ -361,9 +390,9 @@ export function createMusic(ctx, el) {
     busyPanel.hidden = !busy;
     if (busy) { footReason.textContent = ''; footReason.hidden = true; ctx.emit('layout'); return; }
     const g = gate();
-    const r = g.ok ? formReason() : g.reason;
+    const r = g.ok ? (isCover() ? cover.reason() || vocalReason() : formReason()) : g.reason;
     cta.disabled = Boolean(r);
-    cta.textContent = isLocal() ? '🎵 노래 만들기' : '🎵 노래 만들기 (온라인)';
+    cta.textContent = isCover() ? '🎤 이 목소리로 부르기' : isLocal() ? '🎵 노래 만들기' : '🎵 노래 만들기 (온라인)';
     footReason.hidden = !r;
     mount(footReason, r, !g.ok && g.kind === 'key' ? [' ', h('button', { type: 'button', class: 'link-btn mu-foot-link', onclick: goSettingsAi }, '설정 열기 ›')] : null);
     ctx.emit('layout');
@@ -529,12 +558,53 @@ export function createMusic(ctx, el) {
   }
 
   function paintStages(stage) {
-    const order = isLocal() ? [['melody', '멜로디'], ['voice', '목소리'], ['accomp', '반주'], ['mix', '믹스']] : [['plan', '구성'], ['compose', '작곡'], ['mix', '마무리']];
+    const order = isCover() ? cover.stages() : isLocal() ? [['melody', '멜로디'], ['voice', '목소리'], ['accomp', '반주'], ['mix', '믹스']] : [['plan', '구성'], ['compose', '작곡'], ['mix', '마무리']];
     const idx = order.findIndex(([id]) => id === stage);
     mount(stageRow, order.map(([id, label], i) => h('li', { class: `${i < idx || stage === 'done' ? 'is-done' : ''} ${i === idx ? 'is-now' : ''}` }, label)));
   }
 
+  async function generateCover() {
+    if (S.controller) return;
+    const g = gate();
+    if (!g.ok) { toast(g.reason); return; }
+    const reason = cover.reason() || vocalReason();
+    if (reason) { toast(reason); return; }
+    const vocal = S.tab === 'mine' ? { voiceId: S.voiceId } : { preset: S.presetId };
+    const needsModel = S.tab !== 'mine' || selectedVoice()?.engine === 'supertonic';
+    if (needsModel && g.kind === 'model') {
+      try { await ctx.ensureBaseModel(); } catch { return; }
+      if (modelState() !== 'ready') return;
+    }
+    S.controller = new AbortController();
+    bar.set(0.02, '준비하는 중…');
+    paintStages(cover.stages()[0][0]);
+    renderFoot();
+    try {
+      const { r, params } = await cover.run({
+        vocal, signal: S.controller.signal,
+        onProgress: (p) => { bar.set(p?.ratio ?? 0, `${p?.label || ''} ${Math.round((p?.ratio || 0) * 100)}%`); paintStages(p?.stage); },
+      });
+      if (S.controller.signal.aborted) { URL.revokeObjectURL(r.url); throw Object.assign(new Error('취소했어요.'), { name: 'AbortError', code: 'aborted' }); }
+      const info = vocalInfo({ engine: 'local', vocal });
+      const base = cover.refName().replace(/\.[a-z0-9]{2,5}$/i, '');
+      showResult({
+        id: makeId('song'), title: `${base || '내 노래'} (새 가사)`, params: { ...params, engine: 'local', vocal }, ...info,
+        blob: r.blob, url: r.url, mimeType: r.mimeType, durationMs: r.durationMs, lyricsTimings: r.lyricsTimings, sections: r.sections,
+        vocalMode: r.vocalMode, notice: r.withAccomp ? null : '반주 없이 목소리만 만들었어요.', createdAt: Date.now(), engine: 'local', cover: true,
+        key: r.key, bpm: null, renderMs: r.stats?.totalMs || null, notes: r.notes,
+      }, { scroll: true });
+      await saveSong(S.result);
+      toast('새 가사로 불렀어요! 🎤', 'success');
+    } catch (err) {
+      if (!err?.silent) handleError(err);
+    } finally {
+      S.controller = null;
+      renderFoot();
+    }
+  }
+
   async function generate({ same = false, newMelody = false } = {}) {
+    if (isCover() && !(same || newMelody)) { generateCover(); return; }
     if (S.controller) return;
     const g = gate();
     if (!g.ok) { if (g.kind === 'key') goSettingsAi(); else toast(g.reason); return; }
@@ -699,8 +769,9 @@ export function createMusic(ctx, el) {
     const local = r.engine === 'local';
     const saveBtn = h('button', { type: 'button', class: 'btn btn-primary btn-lg' }, '⬇ 저장');
     const shareBtn = typeof navigator.canShare === 'function' ? h('button', { type: 'button', class: 'btn btn-outline btn-lg' }, '📤 공유') : null;
-    const melodyBtn = local && r.params ? h('button', { type: 'button', class: 'btn btn-outline btn-lg' }, '🎲 다른 멜로디로') : null;
-    const againBtn = h('button', { type: 'button', class: 'btn btn-outline btn-lg' }, local ? '🔁 다시 만들기' : '🔁 다시 만들기 (같은 가사)');
+    const melodyBtn = local && r.params && !r.cover ? h('button', { type: 'button', class: 'btn btn-outline btn-lg' }, '🎲 다른 멜로디로') : null;
+    const againBtn = h('button', { type: 'button', class: 'btn btn-outline btn-lg' }, r.cover ? '🔁 지금 설정으로 다시 부르기' : local ? '🔁 다시 만들기' : '🔁 다시 만들기 (같은 가사)');
+    const canAgain = r.cover ? isCover() && cover.hasRef() : Boolean(r.params);
     const notesBtn = r.notes ? h('button', { type: 'button', class: 'link-btn mu-notes-btn', 'aria-expanded': String(S.showNotes) }, S.showNotes ? '🎼 멜로디 접기' : '🎼 멜로디 보기') : null;
     const tile = portrait({ gender: r.gender, age: r.age, emoji: r.emoji || '🎵', color: r.color, name: r.name }, 'mu-r-tile');
     const meta = [r.name, r.key ? `${r.key}` : '', r.bpm ? `${r.bpm} BPM` : '', r.durationMs ? formatTime(r.durationMs / 1000) : ''].filter(Boolean).join(' · ');
@@ -717,8 +788,10 @@ export function createMusic(ctx, el) {
       notesBtn,
       S.showNotes && r.notes ? noteView(r.notes) : null,
       h('div', { class: `btn-row ${shareBtn ? 'btn-row-2' : ''} mu-r-actions` }, saveBtn, shareBtn),
-      h('div', { class: `btn-row ${melodyBtn ? 'btn-row-2' : ''} mu-r-actions` }, melodyBtn, r.params ? againBtn : null),
-      h('p', { class: 'hint' }, local
+      h('div', { class: `btn-row ${melodyBtn ? 'btn-row-2' : ''} mu-r-actions` }, melodyBtn, canAgain ? againBtn : null),
+      h('p', { class: 'hint' }, r.cover
+        ? '기준 노래의 멜로디·박자에 맞춰, 말하는 목소리를 노래로 바꾼 AI 노래예요. 사람 가수처럼 자연스럽지는 않고, 긴 음이나 빠른 부분에서 기계 느낌이 나요. 나눈 반주에는 원곡 목소리가 조금 남을 수 있어요. 권리가 있는 노래만 쓰고, 공유할 때 AI로 만들었다고 밝혀 주세요.'
+        : local
         ? '말하는 목소리를 멜로디에 맞춰 바꾼 AI 노래예요. 사람 가수처럼 자연스럽지는 않고, 긴 음에서 기계 느낌이 날 수 있어요. 공유할 때 AI로 만들었다고 밝혀 주세요.'
         : 'AI로 만든 노래예요. 공유할 때 AI로 만들었다고 밝혀 주세요.')));
     resultEls = { playBtn, time, seek, lineEls };
@@ -731,6 +804,7 @@ export function createMusic(ctx, el) {
     shareBtn?.addEventListener('click', () => withLoading(shareBtn, () => shareSong(r)));
     melodyBtn?.addEventListener('click', () => { if (!S.lastParams && r.params) S.lastParams = { ...r.params }; generate({ newMelody: true }); });
     againBtn.addEventListener('click', () => {
+      if (r.cover) { generateCover(); return; }
       if (local) { generate(); return; } // 지금 고른 설정(음 높이·빠르기·목소리 등)으로 다시
       if (!S.lastParams && r.params) S.lastParams = { ...r.params };
       generate({ same: true });
@@ -869,7 +943,7 @@ export function createMusic(ctx, el) {
         name: r.name, emoji: r.emoji, color: r.color, gender: r.gender, age: r.age,
         audio: r.blob, mimeType: r.mimeType, durationMs: r.durationMs, lyricsTimings: r.lyricsTimings,
         vocalMode: r.vocalMode, notice: r.notice, aiLabel: AI_LABEL, createdAt: r.createdAt,
-        engine: r.engine, key: r.key, bpm: r.bpm, notes: r.notes,
+        engine: r.engine, key: r.key, bpm: r.bpm, notes: r.notes, cover: !!r.cover,
       });
       ctx.emit('songs-changed');
       renderSongs();
@@ -892,7 +966,7 @@ export function createMusic(ctx, el) {
       const open = h('button', { type: 'button', class: 'row-link mu-song-open', disabled: !hasAudio, onclick: () => openSong(s) },
         h('span', { class: 'avatar avatar-sm', 'aria-hidden': 'true', style: { background: sanitizeColor(s.color, '#E5DBFF') } }, s.emoji || '🎵'),
         h('span', { class: 'row-main' },
-          h('span', { class: 'row-title' }, `🎵 ${s.title || '노래'}`),
+          h('span', { class: 'row-title' }, `${s.cover ? '🎤' : '🎵'} ${s.title || '노래'}`),
           h('span', { class: 'row-sub' }, [s.name, s.durationMs ? formatTime(s.durationMs / 1000) : '', formatDate(s.createdAt), hasAudio ? '' : '소리 파일 없음'].filter(Boolean).join(' · '))));
       const del = h('button', { type: 'button', class: 'icon-btn', 'aria-label': `${s.title || '노래'} 지우기`, onclick: () => removeSong(s) }, '🗑');
       return h('div', { class: 'row-item mu-song-row' }, open, del);
@@ -907,7 +981,7 @@ export function createMusic(ctx, el) {
       id: s.id, title: s.title, params: s.params, name: s.name, emoji: s.emoji, color: s.color, gender: s.gender, age: s.age,
       blob: s.audio, url: URL.createObjectURL(s.audio), mimeType: s.mimeType || s.audio.type, durationMs: s.durationMs,
       lyricsTimings: s.lyricsTimings, sections: s.sections || [], vocalMode: s.vocalMode, notice: s.notice, createdAt: s.createdAt,
-      engine: s.engine || (s.params?.engine) || 'eleven', key: s.key, bpm: s.bpm, notes: s.notes,
+      engine: s.engine || (s.params?.engine) || 'eleven', key: s.key, bpm: s.bpm, notes: s.notes, cover: !!s.cover,
     }, { scroll: true });
   }
 
@@ -1022,8 +1096,9 @@ export function createMusic(ctx, el) {
       loadVoices();
       renderSongs();
       syncPlayer();
+      if (isCover()) cover.show();
     },
-    hide() { cancelAnimationFrame(raf); },
+    hide() { cancelAnimationFrame(raf); cover.hide(); },
     generate,
   };
 }

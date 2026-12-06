@@ -213,7 +213,7 @@ function segmentSyllables({ db, voiced, flux, maxDb, nF }, syl) {
  * notes: [{ midi, startSec, durSec }] (one per syllable); returns { segs:[{s0,s1,a0,a1,stretch}], f0Cents (per 5 ms
  * from t0), t0, t1, gain } in seconds on the song timeline.
  */
-export function planPhrase(an, notes, { seed = 1, vibrato = 1, legato = true } = {}) {
+export function planPhrase(an, notes, { seed = 1, vibrato = 1, legato = true, pitchNotes = null } = {}) {
   const rand = rng(seed);
   const fs = (fr) => fr * HOP; // frame → seconds (analysis)
   const segs = [];
@@ -253,10 +253,14 @@ export function planPhrase(an, notes, { seed = 1, vibrato = 1, legato = true } =
   const t0 = S[0] - 0.05, t1 = S[N] + 0.05;
   const n = Math.ceil((t1 - t0) / HOP) + 1;
   const step = new Float32Array(n);
+  // pitch path: one note per syllable, or (cover mode) the finer original notes, so a syllable held over several
+  // notes (melisma) still follows the melody
+  const pn = pitchNotes && pitchNotes.length ? pitchNotes : notes.slice(0, N);
+  const PN = pn.length;
   for (let k = 0; k < n; k++) {
     const t = t0 + k * HOP;
-    let j = 0; while (j + 1 < N && t >= notes[j + 1].startSec - 0.012) j++;
-    step[k] = notes[j].midi * 100;
+    let j = 0; while (j + 1 < PN && t >= pn[j + 1].startSec - 0.012) j++;
+    step[k] = pn[j].midi * 100;
   }
   // portamento: smooth the steps with a ~60 ms raised-cosine kernel
   const K = 6; const ker = []; let ks = 0;
@@ -265,8 +269,8 @@ export function planPhrase(an, notes, { seed = 1, vibrato = 1, legato = true } =
   for (let k = 0; k < n; k++) { let a = 0; for (let i = -K; i <= K; i++) a += ker[i + K] * step[clamp(k + i, 0, n - 1)]; cents[k] = a / ks; }
   // vibrato on long notes (delayed onset), onset scoop, release fall, slow drift
   const ph = rand() * 6.28, ph2 = rand() * 6.28;
-  for (let j = 0; j < N; j++) {
-    const { startSec, durSec } = notes[j];
+  for (let j = 0; j < PN; j++) {
+    const { startSec, durSec } = pn[j];
     const k0 = Math.round((startSec - t0) / HOP), k1 = Math.round((startSec + durSec - t0) / HOP);
     if (durSec >= 0.42 && vibrato > 0) {
       const delay = Math.min(0.32, durSec * 0.35), ramp = 0.22;

@@ -44,6 +44,7 @@ export function normalizeSpec(input) {
       polish: e.polish === undefined || e.polish === null ? true : bool(e.polish), // default ON; false = raw voice
     },
     ...(s.prosody && typeof s.prosody === 'object' ? { prosody: normalizeProsody(s.prosody) } : {}),
+    ...(s.texture && typeof s.texture === 'object' ? { texture: normalizeTexture(s.texture) } : {}),
   };
 }
 
@@ -210,6 +211,7 @@ function rbj(kind, f, sr, q = Math.SQRT1_2, g = 0) {
     const al = s / (2 * q);
     if (kind === 'peaking') { b0 = 1 + al * A; b1 = -2 * c; b2 = 1 - al * A; a0 = 1 + al / A; a1 = -2 * c; a2 = 1 - al / A; }
     else if (kind === 'highpass') { b0 = (1 + c) / 2; b1 = -(1 + c); b2 = (1 + c) / 2; a0 = 1 + al; a1 = -2 * c; a2 = 1 - al; }
+    else if (kind === 'lowpass') { b0 = (1 - c) / 2; b1 = 1 - c; b2 = (1 - c) / 2; a0 = 1 + al; a1 = -2 * c; a2 = 1 - al; }
     else { b0 = al; b1 = 0; b2 = -al; a0 = 1 + al; a1 = -2 * c; a2 = 1 - al; } // bandpass, 0 dB peak
   }
   return [b0 / a0, b1 / a0, b2 / a0, a1 / a0, a2 / a0];
@@ -308,9 +310,12 @@ export function polishChain(pcm, sr, P = POLISH, { pitch = 0 } = {}) {
 //   finalLengthening  0–0.15   last chunk of a multi-chunk sentence is this much slower
 //   questionLift      bool     keep '?' endings (rising contour); false turns them into '.'
 //   breath            0–1      very soft inhale before long sentences (0 = off)
-//   phraseChunking    bool     split long sentences at commas and clause endings (~고, ~는데, ~서, ~면, ~지만, ~니까)
+//   phraseChunking    bool     split long sentences at commas and clause endings (~고, ~는데, ~서, ~면, ~며, ~시자/하자, ~지만, ~니까)
+//   clauseMin         12–80    sentences/comma parts at least this long get clause splits (default 34). Real-speech data:
+//                              in-sentence pauses per sentence rise with age (20s 0.18 → 40–56 0.69 → 60–68 0.79, Kim et al. 2022
+//                              PSS 14(1)) → older personas use a lower threshold (more pause units), young/fast ones the default.
 export const PROSODY_DEFAULT = Object.freeze({ pauseScale: 1, pauseJitter: 0, speedJitter: 0, finalLengthening: 0,
-  questionLift: true, breath: 0, phraseChunking: false });
+  questionLift: true, breath: 0, phraseChunking: false, clauseMin: 34 });
 
 export function normalizeProsody(p) {
   if (!p || typeof p !== 'object') return undefined;
@@ -318,16 +323,16 @@ export function normalizeProsody(p) {
     pauseScale: num(p.pauseScale, 1, 0.5, 2), pauseJitter: num(p.pauseJitter, 0, 0, 0.3),
     speedJitter: num(p.speedJitter, 0, 0, 0.06), finalLengthening: num(p.finalLengthening, 0, 0, 0.15),
     questionLift: p.questionLift === undefined || p.questionLift === null ? true : bool(p.questionLift),
-    breath: num(p.breath, 0, 0, 1), phraseChunking: bool(p.phraseChunking),
+    breath: num(p.breath, 0, 0, 1), phraseChunking: bool(p.phraseChunking), clauseMin: num(p.clauseMin, 34, 12, 80),
   };
 }
 
-const CLAUSE_MIN = 34;   // only long sentences/parts get clause splits (short pieces lose phrase-final lengthening)
+const CLAUSE_MIN = 34;   // default: only long sentences/parts get clause splits (short pieces lose phrase-final lengthening)
 const CLAUSE_SIDE = 8;   // each side of a clause split keeps at least this many chars
-const CLAUSE_END = /(?:고|는데|은데|인데|서|면|면서|지만|니까)$/u;
+const CLAUSE_END = /(?:고|는데|은데|인데|서|면|면서|며|시자|하자|지만|니까)$/u;
 
-function clauseSplit(s) {
-  if (s.length < CLAUSE_MIN) return [s];
+function clauseSplit(s, min = CLAUSE_MIN) {
+  if (s.length < min) return [s];
   let best = -1, bestD = Infinity;
   const re = /\s/gu; let m;
   while ((m = re.exec(s))) {
@@ -338,11 +343,11 @@ function clauseSplit(s) {
     if (d < bestD) { bestD = d; best = i; }
   }
   if (best < 0) return [s];
-  return [...clauseSplit(s.slice(0, best).trim()), ...clauseSplit(s.slice(best + 1).trim())];
+  return [...clauseSplit(s.slice(0, best).trim(), min), ...clauseSplit(s.slice(best + 1).trim(), min)];
 }
 
 /** Phrase pieces of one sentence: [[text, kind]] with kind 'comma' | 'clause' | 'last'. */
-function phrasePieces(s) {
+function phrasePieces(s, clauseMin = CLAUSE_MIN) {
   const commas = s.split(/(?<=[,，、])\s+/u).filter(Boolean);
   const parts = [];
   for (const c of commas) { // keep tiny comma parts ("엄마,") attached to the next part
@@ -350,7 +355,7 @@ function phrasePieces(s) {
   }
   const out = [];
   parts.forEach((p, pi) => {
-    const cl = clauseSplit(p);
+    const cl = clauseSplit(p, clauseMin);
     // a clause chunk gets a trailing comma: the backend appends '.' to unpunctuated text, which made the model render a
     // sentence-final fall mid-sentence (measured: comma halves the end fall, F1 -1.6 -> -0.8 st, M2 -3.1 -> -1.5 st)
     cl.forEach((c, ci) => out.push(ci < cl.length - 1 ? [`${c},`, 'clause'] : [c, pi < parts.length - 1 ? 'comma' : 'last']));
@@ -363,7 +368,7 @@ function phrasePieces(s) {
  * kind = 'comma' | 'clause' | 'split' | 'sentence' | 'question' | 'para' | 'end'; sent = sentence index).
  * opts.phraseChunking adds comma/clause splits inside sentences (legacy output is unchanged without it).
  */
-export function chunkText(raw, maxLen = 120, { phraseChunking = false } = {}) {
+export function chunkText(raw, maxLen = 120, { phraseChunking = false, clauseMin = CLAUSE_MIN } = {}) {
   const text = String(raw ?? '').normalize('NFC').replace(/\r\n?/g, '\n').replace(/\u0000/g, '').trim();
   if (!text) return [];
   const out = [];
@@ -376,7 +381,7 @@ export function chunkText(raw, maxLen = 120, { phraseChunking = false } = {}) {
       const q = /[?!？！]$/.test(s);
       const endGap = q ? 260 : 220, endKind = q ? 'question' : 'sentence';
       if (s.length <= maxLen) {
-        if (phraseChunking) for (const [t, k] of phrasePieces(s)) pieces.push(k === 'last' ? [t, endGap, endKind, sent] : [t, k === 'comma' ? 140 : 60, k, sent]);
+        if (phraseChunking) for (const [t, k] of phrasePieces(s, clauseMin)) pieces.push(k === 'last' ? [t, endGap, endKind, sent] : [t, k === 'comma' ? 140 : 60, k, sent]);
         else pieces.push([s, endGap, endKind, sent]);
         sent++; continue;
       }
@@ -462,15 +467,90 @@ export function applyPronHints(text) {
   return t;
 }
 
-/** Soft inhale: band-limited seeded noise with a rise/fall envelope, RMS = rms. */
+// ───────────────────────── age texture (spec.texture; pure, mirrored in the casting renderer) ─────────────────────────
+// Older voices: Korean norms show more jitter/shimmer and lower HNR with age (men 37 y vs 68 y: jitter 0.87 → 1.53 %,
+// shimmer 3.5 → 4.2 %, Park & Park 2023 PSS 15(4)). Measured on the renders: aspiration noise moved the perceived-age model
+// +2–4 years for −0.05..−0.1 UTMOS; shimmer-style random AM cost −0.4..−0.6 UTMOS, so it is not offered.
+//   tremor   0–0.4   slow (≈5 Hz, drifting) F0 wobble depth in semitones, with a tiny coupled level wobble
+//   breathy  0–0.3   aspiration noise that follows the 1.8–6.5 kHz speech envelope (breathier, older voice)
+export function normalizeTexture(t) {
+  if (!t || typeof t !== 'object') return undefined;
+  return { tremor: num(t.tremor, 0, 0, 0.4), breathy: num(t.breathy, 0, 0, 0.3) };
+}
+
+/** One-pole smoothed (×2) seeded noise, unit RMS. */
+function smoothNoise(n, sr, fc, rnd) {
+  const x = new Float64Array(n);
+  for (let i = 0; i < n; i++) x[i] = 2 * rnd() - 1;
+  const a = Math.exp(-2 * Math.PI * fc / sr);
+  for (let pass = 0; pass < 2; pass++) { let y = 0; for (let i = 0; i < n; i++) { y = (1 - a) * x[i] + a * y; x[i] = y; } }
+  let e = 0; for (let i = 0; i < n; i++) e += x[i] * x[i];
+  const g = 1 / (Math.sqrt(e / (n || 1)) || 1);
+  for (let i = 0; i < n; i++) x[i] *= g;
+  return x;
+}
+
+/** spec.texture → new Float32Array (same length). Deterministic (seeded by length). */
+export function ageTexture(pcm, sr, tex) {
+  const T = normalizeTexture(tex);
+  const n = pcm.length;
+  if (!T || n < 64 || (T.tremor <= 0 && T.breathy <= 0)) return pcm;
+  const rnd = mulberry32((Math.imul(n, 2654435761) ^ 0x5bd1e995) >>> 0);
+  const x = Float64Array.from(pcm);
+  let y = x;
+  if (T.tremor > 0) {
+    const K = Math.floor(n / 64) + 2, csr = sr / 64;
+    const dr = smoothNoise(K, csr, 0.5, rnd), da = smoothNoise(K, csr, 0.7, rnd);
+    const lerp = (a, i) => { const p = i / 64, k = Math.floor(p), f = p - k; return a[k] + (a[k + 1] - a[k]) * f; };
+    const delay = new Float64Array(n), am = new Float64Array(n);
+    let ph = 0;
+    for (let i = 0; i < n; i++) {
+      const rate = 5.2 * (1 + 0.12 * lerp(dr, i));
+      ph += 2 * Math.PI * rate / sr;
+      const depth = Math.max(0, T.tremor * (1 + 0.35 * lerp(da, i)));
+      const dev = 2 ** (depth / 12) - 1;
+      delay[i] = dev / (2 * Math.PI * rate) * Math.sin(ph) * sr;
+      am[i] = 1 + 1.4 * dev * Math.sin(ph + 0.6);
+    }
+    y = new Float64Array(n);
+    // cubic (Catmull-Rom) read at i - delay: the delay is a zero-mean wobble (offline buffer, so reading ~1 ms ahead is
+    // fine) — no added latency, the clip tail is kept
+    for (let i = 0; i < n; i++) {
+      let p = i - delay[i]; if (p < 0) p = 0; if (p > n - 1) p = n - 1;
+      const k = Math.floor(p), f = p - k;
+      const y0 = k - 1 >= 0 ? x[k - 1] : 0, y1 = x[k], y2 = k + 1 < n ? x[k + 1] : 0, y3 = k + 2 < n ? x[k + 2] : 0;
+      const c1 = 0.5 * (y2 - y0), c2 = y0 - 2.5 * y1 + 2 * y2 - 0.5 * y3, c3 = 0.5 * (y3 - y0) + 1.5 * (y1 - y2);
+      y[i] = ((((c3 * f + c2) * f + c1) * f + y1)) * am[i];
+    }
+  }
+  if (T.breathy > 0) {
+    const hf = biq64(biq64(x, rbj('highpass', 1800, sr)), rbj('lowpass', 6500, sr));
+    const a = Math.exp(-1 / (0.012 * sr));
+    const nz0 = new Float64Array(n);
+    for (let i = 0; i < n; i++) nz0[i] = 2 * rnd() - 1;
+    const nz = biq64(biq64(nz0, rbj('highpass', 1200, sr)), rbj('lowpass', 8000, sr));
+    let e = 0; for (let i = 0; i < n; i++) e += nz[i] * nz[i];
+    const g = T.breathy * 1.6 / (Math.sqrt(e / n) || 1);
+    let env = 0;
+    for (let i = 0; i < n; i++) { env = (1 - a) * Math.abs(hf[i]) + a * env; y[i] += g * env * nz[i]; }
+  }
+  const out = new Float32Array(n);
+  for (let i = 0; i < n; i++) out[i] = y[i];
+  return out;
+}
+
+/** Soft inhale: band-limited seeded noise with a rise/fall envelope, RMS = rms.
+ *  e5: darker band (300 Hz–3.5 kHz, soft 1.3 kHz bump) — the old 500 Hz–5 kHz band with a +6 dB 1.8 kHz peak was heard
+ *  as a "scratchy/static inhale" in the blind listening review; mouth inhales sit mostly below ~3 kHz. */
 export function breathNoise(sr, ms, rms, seed) {
   const n = Math.max(0, Math.round(sr * ms / 1000));
   if (!n) return new Float32Array(0);
   const rnd = mulberry32(seed >>> 0);
   let x = new Float64Array(n);
   for (let i = 0; i < n; i++) x[i] = 2 * rnd() - 1;
-  x = biq64(x, rbj('highpass', 500, sr));
-  x = biq64(x, rbj('peaking', 1800, sr, 0.8, 6));
+  x = biq64(x, rbj('highpass', 300, sr));
+  x = biq64(x, rbj('peaking', 1300, sr, 0.7, 4));
+  x = biq64(x, rbj('lowpass', 3500, sr));
   x = biq64(x, rbj('highshelf', 5000, sr, undefined, -12));
   const att = Math.round(n * 0.65);
   let e = 0;
@@ -657,6 +737,7 @@ export async function applySpec(pcm, sampleRate, specIn, { residualTempo = 1, no
   if (Math.abs(residualTempo - 1) > 0.01) x = timeStretch(x, sampleRate, residualTempo);
   const ratio = pitchRatio(spec);
   if (Math.abs(ratio - 1) > 1e-4) x = spec.formant ? formantShift(x, ratio, sampleRate) : resampleBy(x, ratio);
+  if (spec.texture) x = ageTexture(x, sampleRate, spec.texture);
   if (fx.robot) x = robotize(x, sampleRate);
   if (fx.whisper) x = whisperize(x, sampleRate);
   if (needsGraph(fx)) x = await renderGraph(x, sampleRate, fx);

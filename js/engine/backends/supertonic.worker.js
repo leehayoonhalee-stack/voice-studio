@@ -139,9 +139,9 @@ async function loadPreset(name) {
   return p;
 }
 
-/** style tensors for a preset or a weighted mix { F1: 0.6, F3: 0.4 } (weights already normalised). */
+/** style tensors for a preset or a weighted mix { F1: 0.6, F3: 0.4 } (weights already normalised; may be negative = extrapolation). */
 async function getStyle(name, mix) {
-  const entries = mix ? Object.entries(mix).filter(([, w]) => w > 0).sort(([a], [b]) => a.localeCompare(b)) : [[name, 1]];
+  const entries = mix ? Object.entries(mix).filter(([, w]) => Number.isFinite(w) && Math.abs(w) >= 1e-6).sort(([a], [b]) => a.localeCompare(b)) : [[name, 1]];
   const key = 'm:' + entries.map(([k, w]) => `${k}=${w.toFixed(4)}`).join(',');
   if (styles.has(key)) return styles.get(key);
   let ttl = null, dp = null, dims = null;

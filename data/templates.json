@@ -93,20 +93,20 @@
     "명랑",
     "일상"
    ],
-   "sample": "엄마, 엄마! 저기 봐 봐, 구름이 꼭 토끼 같아. 깡충깡충 뛰어가는 거 맞지?",
+   "sample": "엄마, 저기 구름 좀 봐 봐! 꼭 토끼 같지? 근데 토끼는 왜 귀가 길어?",
    "color": "#FFE0E9",
    "emoji": "👧",
    "voice": {
     "engine": "supertonic",
     "style": "F1",
     "mix": {
-     "F1": 0.45,
-     "F2": 0.4,
+     "F1": 0.55,
+     "F2": 0.3,
      "F3": 0.15
     }
    },
    "spec": {
-    "speed": 1.0,
+    "speed": 0.97,
     "pitch": 2,
     "volume": 1,
     "quality": "normal",
@@ -125,23 +125,24 @@
      "polish": true
     },
     "prosody": {
-     "pauseScale": 0.9,
-     "pauseJitter": 0.22,
-     "speedJitter": 0.04,
-     "finalLengthening": 0.04,
+     "pauseScale": 1.0,
+     "pauseJitter": 0.25,
+     "speedJitter": 0.05,
+     "finalLengthening": 0.06,
      "questionLift": true,
      "breath": 0.0,
-     "phraseChunking": true
+     "phraseChunking": true,
+     "clauseMin": 22
     }
    },
    "qa": {
-    "utmos": 3.846,
+    "utmos": 3.806,
     "cer": 0.0,
-    "f0Hz": 215,
-    "f0RangeSt": 8.78,
-    "sylPerSec": 6.67,
-    "centroidHz": 1658,
-    "hnrDb": 17.84
+    "f0Hz": 225,
+    "f0RangeSt": 8.21,
+    "sylPerSec": 6.9,
+    "centroidHz": 1636,
+    "hnrDb": 17.68
    }
   },
   {
@@ -159,7 +160,7 @@
     "수줍음",
     "동화"
    ],
-   "sample": "이 별은요, 길을 잃어버렸나 봐요. 제가 집에 가는 길을 그려 줄까요?",
+   "sample": "있잖아요, 어젯밤 꿈에요, 별님이 우리 집에 놀러 왔어요. 진짜예요, 막 반짝반짝했어요.",
    "color": "#FFE8F0",
    "emoji": "🧸",
    "voice": {
@@ -171,7 +172,7 @@
     }
    },
    "spec": {
-    "speed": 0.88,
+    "speed": 0.86,
     "pitch": 2,
     "volume": 1,
     "quality": "normal",
@@ -190,23 +191,24 @@
      "polish": true
     },
     "prosody": {
-     "pauseScale": 1.19,
-     "pauseJitter": 0.18,
-     "speedJitter": 0.025,
+     "pauseScale": 1.12,
+     "pauseJitter": 0.2,
+     "speedJitter": 0.05,
      "finalLengthening": 0.07,
      "questionLift": true,
      "breath": 0.0,
-     "phraseChunking": true
+     "phraseChunking": true,
+     "clauseMin": 18
     }
    },
    "qa": {
-    "utmos": 3.951,
+    "utmos": 3.754,
     "cer": 0.0,
-    "f0Hz": 213,
-    "f0RangeSt": 10.06,
-    "sylPerSec": 5.92,
-    "centroidHz": 1499,
-    "hnrDb": 19.72
+    "f0Hz": 218,
+    "f0RangeSt": 10.15,
+    "sylPerSec": 6.06,
+    "centroidHz": 1548,
+    "hnrDb": 18.35
    }
   },
   {
@@ -224,7 +226,7 @@
     "발표",
     "똑똑함"
    ],
-   "sample": "제가 발표할 주제는요, 지구를 지키는 방법이에요. 첫째, 쓰레기는 꼭 분리해서 버려야 돼요!",
+   "sample": "제가 발표할 거는요, 분리수거예요. 페트병은요, 라벨을 꼭 떼고 버려야 돼요!",
    "color": "#FFF0D6",
    "emoji": "🎒",
    "voice": {
@@ -237,7 +239,7 @@
     }
    },
    "spec": {
-    "speed": 0.98,
+    "speed": 0.9,
     "pitch": 2,
     "volume": 1,
     "quality": "normal",
@@ -256,23 +258,24 @@
      "polish": true
     },
     "prosody": {
-     "pauseScale": 0.9,
-     "pauseJitter": 0.22,
-     "speedJitter": 0.04,
-     "finalLengthening": 0.04,
+     "pauseScale": 1.0,
+     "pauseJitter": 0.25,
+     "speedJitter": 0.05,
+     "finalLengthening": 0.06,
      "questionLift": true,
      "breath": 0.0,
-     "phraseChunking": true
+     "phraseChunking": true,
+     "clauseMin": 22
     }
    },
    "qa": {
-    "utmos": 4.02,
+    "utmos": 3.879,
     "cer": 0.0,
-    "f0Hz": 205,
-    "f0RangeSt": 8.87,
-    "sylPerSec": 6.41,
-    "centroidHz": 1378,
-    "hnrDb": 18.63
+    "f0Hz": 206,
+    "f0RangeSt": 8.54,
+    "sylPerSec": 6.14,
+    "centroidHz": 1273,
+    "hnrDb": 20.53
    }
   },
   {
@@ -290,7 +293,7 @@
     "애교",
     "캐릭터"
    ],
-   "sample": "언니, 이거 이제 내 거다? 메롱! 잡을 수 있으면 잡아 보든가!",
+   "sample": "언니, 이거 이제 내 거다? 메롱! 잡을 수 있으면 잡아 봐, 못 잡지롱!",
    "color": "#FFE3D3",
    "emoji": "🐰",
    "voice": {
@@ -303,7 +306,7 @@
     }
    },
    "spec": {
-    "speed": 0.97,
+    "speed": 0.86,
     "pitch": 2,
     "volume": 1,
     "quality": "normal",
@@ -322,23 +325,24 @@
      "polish": true
     },
     "prosody": {
-     "pauseScale": 0.9,
-     "pauseJitter": 0.22,
-     "speedJitter": 0.04,
-     "finalLengthening": 0.04,
+     "pauseScale": 1.0,
+     "pauseJitter": 0.25,
+     "speedJitter": 0.05,
+     "finalLengthening": 0.06,
      "questionLift": true,
      "breath": 0.0,
-     "phraseChunking": true
+     "phraseChunking": true,
+     "clauseMin": 22
     }
    },
    "qa": {
-    "utmos": 3.855,
+    "utmos": 3.675,
     "cer": 0.0,
-    "f0Hz": 210,
-    "f0RangeSt": 7.85,
-    "sylPerSec": 7.08,
-    "centroidHz": 1632,
-    "hnrDb": 16.06
+    "f0Hz": 223,
+    "f0RangeSt": 8.45,
+    "sylPerSec": 6.67,
+    "centroidHz": 1613,
+    "hnrDb": 18.02
    }
   },
   {
@@ -356,7 +360,7 @@
     "활발",
     "캐릭터"
    ],
-   "sample": "야, 내가 일등이지롱! 봤지, 봤지? 이번엔 미끄럼틀까지 누가 먼저 가나 시합하자!",
+   "sample": "야, 내가 일등이다! 봤지, 봤지? 이번엔 저기 미끄럼틀까지 누가 먼저 가나 시합하자!",
    "color": "#D6F0FF",
    "emoji": "👦",
    "voice": {
@@ -365,11 +369,11 @@
     "mix": {
      "F2": 0.5,
      "F1": 0.3,
-     "M3": 0.2
+     "F3": 0.2
     }
    },
    "spec": {
-    "speed": 1.03,
+    "speed": 0.93,
     "pitch": 2,
     "volume": 1,
     "quality": "normal",
@@ -388,23 +392,24 @@
      "polish": true
     },
     "prosody": {
-     "pauseScale": 0.77,
-     "pauseJitter": 0.22,
-     "speedJitter": 0.04,
-     "finalLengthening": 0.04,
+     "pauseScale": 0.88,
+     "pauseJitter": 0.25,
+     "speedJitter": 0.05,
+     "finalLengthening": 0.06,
      "questionLift": true,
      "breath": 0.0,
-     "phraseChunking": true
+     "phraseChunking": true,
+     "clauseMin": 28
     }
    },
    "qa": {
-    "utmos": 3.914,
+    "utmos": 3.85,
     "cer": 0.0,
-    "f0Hz": 211,
-    "f0RangeSt": 8.97,
-    "sylPerSec": 7.2,
-    "centroidHz": 1784,
-    "hnrDb": 15.95
+    "f0Hz": 220,
+    "f0RangeSt": 9.11,
+    "sylPerSec": 6.62,
+    "centroidHz": 1614,
+    "hnrDb": 17.83
    }
   },
   {
@@ -422,19 +427,21 @@
     "호기심",
     "일상"
    ],
-   "sample": "아빠, 근데요, 공룡은 왜 다 없어졌어요? 진짜 하늘에서 엄청 큰 돌이 떨어진 거예요?",
+   "sample": "아빠, 근데요, 공룡은 왜 다 없어졌어요? 진짜로 하늘에서 엄청 큰 돌이 떨어진 거예요?",
    "color": "#DDF4EA",
    "emoji": "🔭",
    "voice": {
     "engine": "supertonic",
     "style": "F1",
     "mix": {
-     "F1": 0.7,
-     "M1": 0.3
+     "F1": 0.45,
+     "F3": 0.27,
+     "F2": 0.18000000000000002,
+     "M1": 0.1
     }
    },
    "spec": {
-    "speed": 0.97,
+    "speed": 0.92,
     "pitch": 2,
     "volume": 1,
     "quality": "normal",
@@ -453,23 +460,24 @@
      "polish": true
     },
     "prosody": {
-     "pauseScale": 0.9,
-     "pauseJitter": 0.22,
-     "speedJitter": 0.04,
-     "finalLengthening": 0.04,
+     "pauseScale": 1.0,
+     "pauseJitter": 0.25,
+     "speedJitter": 0.05,
+     "finalLengthening": 0.06,
      "questionLift": true,
      "breath": 0.0,
-     "phraseChunking": true
+     "phraseChunking": true,
+     "clauseMin": 22
     }
    },
    "qa": {
-    "utmos": 3.869,
+    "utmos": 3.713,
     "cer": 0.0,
-    "f0Hz": 214,
-    "f0RangeSt": 7.88,
-    "sylPerSec": 6.45,
-    "centroidHz": 1809,
-    "hnrDb": 17.65
+    "f0Hz": 223,
+    "f0RangeSt": 7.68,
+    "sylPerSec": 6.22,
+    "centroidHz": 1513,
+    "hnrDb": 20.24
    }
   },
   {
@@ -487,20 +495,20 @@
     "차분",
     "동화"
    ],
-   "sample": "이거… 내가 만든 건데… 너 주려고. 그냥, 마음에 들었으면 좋겠어서.",
+   "sample": "이거… 내가 만든 건데, 너 주려고. 마음에 안 들어도, 그냥 가지고 있어 줘.",
    "color": "#E3EEFF",
    "emoji": "🐢",
    "voice": {
     "engine": "supertonic",
-    "style": "F2",
+    "style": "F3",
     "mix": {
-     "F2": 0.55,
-     "F3": 0.3,
-     "F1": 0.15
+     "F3": 0.5,
+     "F2": 0.3,
+     "F1": 0.2
     }
    },
    "spec": {
-    "speed": 0.88,
+    "speed": 0.86,
     "pitch": 2,
     "volume": 1,
     "quality": "normal",
@@ -519,23 +527,24 @@
      "polish": true
     },
     "prosody": {
-     "pauseScale": 1.19,
-     "pauseJitter": 0.18,
-     "speedJitter": 0.025,
+     "pauseScale": 1.12,
+     "pauseJitter": 0.2,
+     "speedJitter": 0.05,
      "finalLengthening": 0.07,
      "questionLift": true,
      "breath": 0.0,
-     "phraseChunking": true
+     "phraseChunking": true,
+     "clauseMin": 18
     }
    },
    "qa": {
-    "utmos": 3.861,
+    "utmos": 3.889,
     "cer": 0.0,
-    "f0Hz": 205,
-    "f0RangeSt": 10.15,
-    "sylPerSec": 5.97,
-    "centroidHz": 1539,
-    "hnrDb": 18.45
+    "f0Hz": 203,
+    "f0RangeSt": 9.38,
+    "sylPerSec": 5.94,
+    "centroidHz": 1380,
+    "hnrDb": 19.23
    }
   },
   {
@@ -553,20 +562,21 @@
     "씩씩",
     "운동"
    ],
-   "sample": "오늘 점심시간에 나 골 넣었다! 진짜라니까, 골키퍼가 꼼짝도 못 했어.",
+   "sample": "나 오늘 점심시간에 골 넣었다! 진짜라니까? 골키퍼가 꼼짝도 못 했어.",
    "color": "#E0F7FA",
    "emoji": "⚽",
    "voice": {
     "engine": "supertonic",
     "style": "F2",
     "mix": {
-     "F2": 0.35,
-     "M1": 0.35,
-     "F3": 0.3
+     "F2": 0.405,
+     "F3": 0.315,
+     "F4": 0.18000000000000002,
+     "M1": 0.1
     }
    },
    "spec": {
-    "speed": 0.95,
+    "speed": 0.89,
     "pitch": 2,
     "volume": 1,
     "quality": "normal",
@@ -585,23 +595,24 @@
      "polish": true
     },
     "prosody": {
-     "pauseScale": 0.9,
-     "pauseJitter": 0.22,
-     "speedJitter": 0.04,
-     "finalLengthening": 0.04,
+     "pauseScale": 1.0,
+     "pauseJitter": 0.25,
+     "speedJitter": 0.05,
+     "finalLengthening": 0.06,
      "questionLift": true,
      "breath": 0.0,
-     "phraseChunking": true
+     "phraseChunking": true,
+     "clauseMin": 22
     }
    },
    "qa": {
-    "utmos": 3.815,
+    "utmos": 3.774,
     "cer": 0.0,
-    "f0Hz": 204,
-    "f0RangeSt": 10.48,
-    "sylPerSec": 6.17,
-    "centroidHz": 1608,
-    "hnrDb": 16.28
+    "f0Hz": 210,
+    "f0RangeSt": 9.09,
+    "sylPerSec": 6.6,
+    "centroidHz": 1517,
+    "hnrDb": 18.55
    }
   },
   {
@@ -619,7 +630,7 @@
     "수다",
     "발랄"
    ],
-   "sample": "야, 대박 대박! 너 그 얘기 들었어? 우리 반 민지 오늘 고백받았대. 아 진짜, 완전 난리 났잖아!",
+   "sample": "야, 너 그거 들었어? 민지 오늘 고백받았대! 헐, 진짜 대박. 우리 반 완전 난리 났어.",
    "color": "#FFD6E7",
    "emoji": "💬",
    "voice": {
@@ -631,7 +642,7 @@
     }
    },
    "spec": {
-    "speed": 1.03,
+    "speed": 1.02,
     "pitch": 1,
     "volume": 1,
     "quality": "normal",
@@ -650,23 +661,24 @@
      "polish": true
     },
     "prosody": {
-     "pauseScale": 0.72,
-     "pauseJitter": 0.22,
+     "pauseScale": 0.79,
+     "pauseJitter": 0.25,
      "speedJitter": 0.035,
      "finalLengthening": 0.05,
      "questionLift": true,
-     "breath": 0.2,
-     "phraseChunking": true
+     "breath": 0.3,
+     "phraseChunking": true,
+     "clauseMin": 40
     }
    },
    "qa": {
-    "utmos": 3.738,
+    "utmos": 3.605,
     "cer": 0.0,
-    "f0Hz": 225,
-    "f0RangeSt": 9.11,
-    "sylPerSec": 6.8,
-    "centroidHz": 1880,
-    "hnrDb": 16.62
+    "f0Hz": 223,
+    "f0RangeSt": 7.64,
+    "sylPerSec": 6.82,
+    "centroidHz": 1879,
+    "hnrDb": 16.81
    }
   },
   {
@@ -684,20 +696,25 @@
     "단정",
     "공부"
    ],
-   "sample": "이 문제요, 조건 하나 빠뜨리기 쉽거든요. 그래서 저는 여기에 동그라미 쳐 놨어요. 같이 볼래요?",
+   "sample": "선생님, 이 문제요, 조건 하나 빼먹기 쉽거든요. 그래서 저는 여기다 동그라미 쳐 놨어요.",
    "color": "#E8E0FF",
    "emoji": "📒",
    "voice": {
     "engine": "supertonic",
     "style": "F1",
     "mix": {
-     "F1": 0.6,
-     "F3": 0.25,
-     "F2": 0.15
+     "F1": 0.78,
+     "F3": 0.325,
+     "F2": 0.195,
+     "M1": -0.06,
+     "M2": -0.06,
+     "M3": -0.06,
+     "M4": -0.06,
+     "M5": -0.06
     }
    },
    "spec": {
-    "speed": 1.0,
+    "speed": 0.97,
     "pitch": 1,
     "volume": 1,
     "quality": "normal",
@@ -716,23 +733,24 @@
      "polish": true
     },
     "prosody": {
-     "pauseScale": 0.85,
-     "pauseJitter": 0.22,
+     "pauseScale": 0.9,
+     "pauseJitter": 0.25,
      "speedJitter": 0.035,
      "finalLengthening": 0.05,
      "questionLift": true,
-     "breath": 0.2,
-     "phraseChunking": true
+     "breath": 0.3,
+     "phraseChunking": true,
+     "clauseMin": 34
     }
    },
    "qa": {
-    "utmos": 4.026,
+    "utmos": 3.947,
     "cer": 0.0,
-    "f0Hz": 199,
-    "f0RangeSt": 8.65,
-    "sylPerSec": 6.43,
-    "centroidHz": 1562,
-    "hnrDb": 18.83
+    "f0Hz": 215,
+    "f0RangeSt": 9.17,
+    "sylPerSec": 6.3,
+    "centroidHz": 1679,
+    "hnrDb": 19.97
    }
   },
   {
@@ -750,20 +768,25 @@
     "아이돌",
     "밝음"
    ],
-   "sample": "안녕하세요! 연습생 채원이에요. 오늘도 응원해 주셔서 진짜 너무 감사해요. 끝까지 지켜봐 주실 거죠?",
+   "sample": "안녕하세요, 연습생 채원이에요! 오늘도 와 주셔서 진짜 너무 감사해요. 끝까지 봐 주실 거죠?",
    "color": "#FFE1F5",
    "emoji": "🎤",
    "voice": {
     "engine": "supertonic",
     "style": "F4",
     "mix": {
-     "F4": 0.45,
-     "F1": 0.35,
-     "F5": 0.2
+     "F4": 0.585,
+     "F1": 0.455,
+     "F5": 0.26,
+     "M1": -0.06,
+     "M2": -0.06,
+     "M3": -0.06,
+     "M4": -0.06,
+     "M5": -0.06
     }
    },
    "spec": {
-    "speed": 1.0,
+    "speed": 0.96,
     "pitch": 1,
     "volume": 1,
     "quality": "normal",
@@ -783,22 +806,23 @@
     },
     "prosody": {
      "pauseScale": 0.85,
-     "pauseJitter": 0.22,
-     "speedJitter": 0.025,
+     "pauseJitter": 0.25,
+     "speedJitter": 0.035,
      "finalLengthening": 0.05,
      "questionLift": true,
-     "breath": 0.2,
-     "phraseChunking": true
+     "breath": 0.3,
+     "phraseChunking": true,
+     "clauseMin": 34
     }
    },
    "qa": {
-    "utmos": 3.966,
+    "utmos": 3.875,
     "cer": 0.0,
-    "f0Hz": 198,
-    "f0RangeSt": 7.05,
+    "f0Hz": 206,
+    "f0RangeSt": 7.63,
     "sylPerSec": 6.73,
-    "centroidHz": 1484,
-    "hnrDb": 17.0
+    "centroidHz": 1562,
+    "hnrDb": 18.32
    }
   },
   {
@@ -816,20 +840,25 @@
     "차분",
     "낭독"
    ],
-   "sample": "아까 첫눈 왔잖아. 나 그거 한참 보고 있었어.",
+   "sample": "아까 첫눈 왔잖아. 나 그거 한참 보고 있었어. 그냥, 기분이 좀 이상하더라.",
    "color": "#EDE7F6",
    "emoji": "📖",
    "voice": {
     "engine": "supertonic",
     "style": "F1",
     "mix": {
-     "F1": 0.45,
-     "F5": 0.35,
-     "F3": 0.2
+     "F1": 0.585,
+     "F5": 0.455,
+     "F3": 0.26,
+     "M1": -0.06,
+     "M2": -0.06,
+     "M3": -0.06,
+     "M4": -0.06,
+     "M5": -0.06
     }
    },
    "spec": {
-    "speed": 0.92,
+    "speed": 0.91,
     "pitch": 1,
     "volume": 1,
     "quality": "normal",
@@ -848,23 +877,24 @@
      "polish": true
     },
     "prosody": {
-     "pauseScale": 1.12,
-     "pauseJitter": 0.18,
-     "speedJitter": 0.025,
+     "pauseScale": 1.01,
+     "pauseJitter": 0.2,
+     "speedJitter": 0.035,
      "finalLengthening": 0.07,
      "questionLift": true,
-     "breath": 0.25,
-     "phraseChunking": true
+     "breath": 0.3,
+     "phraseChunking": true,
+     "clauseMin": 30
     }
    },
    "qa": {
-    "utmos": 4.157,
+    "utmos": 4.026,
     "cer": 0.0,
-    "f0Hz": 189,
-    "f0RangeSt": 7.33,
-    "sylPerSec": 5.98,
-    "centroidHz": 1472,
-    "hnrDb": 20.5
+    "f0Hz": 202,
+    "f0RangeSt": 7.53,
+    "sylPerSec": 6.23,
+    "centroidHz": 1589,
+    "hnrDb": 21.18
    }
   },
   {
@@ -882,19 +912,20 @@
     "운동",
     "활발"
    ],
-   "sample": "야, 연습 끝나고 떡볶이 먹자. 자유투 진 사람이 사기!",
+   "sample": "연습 끝나고 떡볶이 콜? 자유투 진 사람이 쏘는 거다. 도망가기 없기!",
    "color": "#D0EBFF",
    "emoji": "🏀",
    "voice": {
     "engine": "supertonic",
     "style": "M1",
     "mix": {
-     "M1": 0.8,
-     "M3": 0.2
+     "M1": 0.68,
+     "M3": 0.17,
+     "F1": 0.15
     }
    },
    "spec": {
-    "speed": 0.97,
+    "speed": 0.93,
     "pitch": 1,
     "volume": 1,
     "quality": "normal",
@@ -913,23 +944,24 @@
      "polish": true
     },
     "prosody": {
-     "pauseScale": 0.85,
-     "pauseJitter": 0.22,
+     "pauseScale": 0.9,
+     "pauseJitter": 0.25,
      "speedJitter": 0.035,
      "finalLengthening": 0.05,
      "questionLift": true,
-     "breath": 0.2,
-     "phraseChunking": true
+     "breath": 0.3,
+     "phraseChunking": true,
+     "clauseMin": 34
     }
    },
    "qa": {
-    "utmos": 3.834,
+    "utmos": 3.84,
     "cer": 0.0,
-    "f0Hz": 119,
-    "f0RangeSt": 9.45,
-    "sylPerSec": 6.55,
-    "centroidHz": 1570,
-    "hnrDb": 9.18
+    "f0Hz": 132,
+    "f0RangeSt": 11.47,
+    "sylPerSec": 6.6,
+    "centroidHz": 1599,
+    "hnrDb": 10.32
    }
   },
   {
@@ -947,7 +979,7 @@
     "게임",
     "캐릭터"
    ],
-   "sample": "잠깐만, 잠깐만! 보스 체력 얼마 안 남았어. 힐 좀 줘, 빨리! 됐다, 드디어 잡았다!",
+   "sample": "잠깐만, 잠깐만! 보스 피 얼마 안 남았어. 빨리 힐 좀 줘! 됐다! 드디어 잡았다!",
    "color": "#DCEBFF",
    "emoji": "🎮",
    "voice": {
@@ -978,23 +1010,24 @@
      "polish": true
     },
     "prosody": {
-     "pauseScale": 0.65,
-     "pauseJitter": 0.22,
+     "pauseScale": 0.79,
+     "pauseJitter": 0.25,
      "speedJitter": 0.035,
      "finalLengthening": 0.05,
      "questionLift": true,
-     "breath": 0.2,
-     "phraseChunking": true
+     "breath": 0.3,
+     "phraseChunking": true,
+     "clauseMin": 40
     }
    },
    "qa": {
-    "utmos": 3.906,
+    "utmos": 3.803,
     "cer": 0.0,
-    "f0Hz": 143,
-    "f0RangeSt": 14.97,
-    "sylPerSec": 6.87,
-    "centroidHz": 1769,
-    "hnrDb": 10.74
+    "f0Hz": 151,
+    "f0RangeSt": 13.9,
+    "sylPerSec": 7.17,
+    "centroidHz": 1775,
+    "hnrDb": 11.55
    }
   },
   {
@@ -1012,7 +1045,7 @@
     "다정",
     "부드러움"
    ],
-   "sample": "괜찮아, 울지 마. 오빠가 같이 찾아 줄게. 잃어버린 건 다시 찾으면 되잖아, 그치?",
+   "sample": "괜찮아, 울지 마. 오빠가 같이 찾아 줄게. 잃어버린 건 다시 찾으면 되지, 그치?",
    "color": "#E6F4EA",
    "emoji": "🌿",
    "voice": {
@@ -1024,7 +1057,7 @@
     }
    },
    "spec": {
-    "speed": 0.95,
+    "speed": 0.93,
     "pitch": 1,
     "volume": 1,
     "quality": "normal",
@@ -1043,23 +1076,24 @@
      "polish": true
     },
     "prosody": {
-     "pauseScale": 1.02,
-     "pauseJitter": 0.18,
-     "speedJitter": 0.025,
+     "pauseScale": 1.01,
+     "pauseJitter": 0.2,
+     "speedJitter": 0.035,
      "finalLengthening": 0.07,
      "questionLift": true,
-     "breath": 0.25,
-     "phraseChunking": true
+     "breath": 0.3,
+     "phraseChunking": true,
+     "clauseMin": 30
     }
    },
    "qa": {
-    "utmos": 4.069,
+    "utmos": 4.053,
     "cer": 0.0,
     "f0Hz": 132,
-    "f0RangeSt": 9.92,
-    "sylPerSec": 6.53,
-    "centroidHz": 1406,
-    "hnrDb": 12.06
+    "f0RangeSt": 10.73,
+    "sylPerSec": 6.85,
+    "centroidHz": 1420,
+    "hnrDb": 11.89
    }
   },
   {
@@ -1077,7 +1111,7 @@
     "무뚝뚝",
     "사춘기"
    ],
-   "sample": "아, 알았다고. 이따 한다니까. 그리고… 아까는 미안. 나도 좀 예민했었어.",
+   "sample": "아, 알았다고. 이따 할게. 그리고… 아까는 미안. 나도 좀 예민했어.",
    "color": "#E3E7EE",
    "emoji": "🎧",
    "voice": {
@@ -1089,7 +1123,7 @@
     }
    },
    "spec": {
-    "speed": 0.92,
+    "speed": 0.89,
     "pitch": 1,
     "volume": 1,
     "quality": "normal",
@@ -1108,23 +1142,24 @@
      "polish": true
     },
     "prosody": {
-     "pauseScale": 0.94,
-     "pauseJitter": 0.22,
+     "pauseScale": 0.9,
+     "pauseJitter": 0.25,
      "speedJitter": 0.035,
      "finalLengthening": 0.05,
      "questionLift": true,
-     "breath": 0.2,
-     "phraseChunking": true
+     "breath": 0.3,
+     "phraseChunking": true,
+     "clauseMin": 34
     }
    },
    "qa": {
-    "utmos": 3.634,
+    "utmos": 3.622,
     "cer": 0.0,
-    "f0Hz": 131,
-    "f0RangeSt": 9.69,
-    "sylPerSec": 6.02,
-    "centroidHz": 1523,
-    "hnrDb": 10.44
+    "f0Hz": 126,
+    "f0RangeSt": 8.73,
+    "sylPerSec": 6.15,
+    "centroidHz": 1441,
+    "hnrDb": 10.9
    }
   },
   {
@@ -1142,19 +1177,24 @@
     "안내",
     "친절"
    ],
-   "sample": "안녕하세요, 고객님. 문의하신 상품은요, 오늘 오후에 출고될 예정이에요. 혹시 더 궁금하신 점 있으세요?",
+   "sample": "네, 고객님. 주문하신 상품은요, 오늘 오후에 출고될 예정이에요. 혹시 더 궁금하신 거 있으세요?",
    "color": "#FFE4E1",
    "emoji": "💁‍♀️",
    "voice": {
     "engine": "supertonic",
     "style": "F1",
     "mix": {
-     "F1": 0.7,
-     "F4": 0.3
+     "F1": 0.805,
+     "F4": 0.345,
+     "M1": -0.03,
+     "M2": -0.03,
+     "M3": -0.03,
+     "M4": -0.03,
+     "M5": -0.03
     }
    },
    "spec": {
-    "speed": 1.0,
+    "speed": 0.99,
     "pitch": 0,
     "volume": 1,
     "quality": "normal",
@@ -1173,23 +1213,24 @@
      "polish": true
     },
     "prosody": {
-     "pauseScale": 0.95,
-     "pauseJitter": 0.22,
-     "speedJitter": 0.025,
+     "pauseScale": 0.9,
+     "pauseJitter": 0.25,
+     "speedJitter": 0.035,
      "finalLengthening": 0.05,
      "questionLift": true,
      "breath": 0.5,
-     "phraseChunking": true
+     "phraseChunking": true,
+     "clauseMin": 34
     }
    },
    "qa": {
-    "utmos": 3.875,
+    "utmos": 4.127,
     "cer": 0.0,
-    "f0Hz": 188,
-    "f0RangeSt": 6.66,
-    "sylPerSec": 6.61,
-    "centroidHz": 1633,
-    "hnrDb": 17.41
+    "f0Hz": 195,
+    "f0RangeSt": 6.05,
+    "sylPerSec": 6.82,
+    "centroidHz": 1670,
+    "hnrDb": 17.23
    }
   },
   {
@@ -1207,20 +1248,25 @@
     "유튜버",
     "경쾌"
    ],
-   "sample": "안녕하세요, 여러분! 오늘은 제가 진짜 진짜 아끼는 카페 소개해 드릴게요. 여기 케이크가 완전 미쳤거든요!",
+   "sample": "안녕하세요, 여러분! 오늘은 제가 진짜 진짜 아끼는 카페 소개해 드릴게요. 와, 여기 케이크는요, 완전 미쳤어요!",
    "color": "#FFE9D6",
    "emoji": "📸",
    "voice": {
     "engine": "supertonic",
     "style": "F2",
     "mix": {
-     "F2": 0.5,
-     "F1": 0.3,
-     "F4": 0.2
+     "F2": 0.575,
+     "F1": 0.345,
+     "F4": 0.23,
+     "M1": -0.03,
+     "M2": -0.03,
+     "M3": -0.03,
+     "M4": -0.03,
+     "M5": -0.03
     }
    },
    "spec": {
-    "speed": 1.06,
+    "speed": 1.05,
     "pitch": 0,
     "volume": 1,
     "quality": "normal",
@@ -1239,23 +1285,24 @@
      "polish": true
     },
     "prosody": {
-     "pauseScale": 0.81,
-     "pauseJitter": 0.22,
+     "pauseScale": 0.84,
+     "pauseJitter": 0.25,
      "speedJitter": 0.035,
      "finalLengthening": 0.05,
      "questionLift": true,
      "breath": 0.5,
-     "phraseChunking": true
+     "phraseChunking": true,
+     "clauseMin": 40
     }
    },
    "qa": {
-    "utmos": 3.809,
+    "utmos": 3.981,
     "cer": 0.0,
-    "f0Hz": 196,
-    "f0RangeSt": 7.82,
-    "sylPerSec": 7.03,
-    "centroidHz": 1648,
-    "hnrDb": 16.17
+    "f0Hz": 204,
+    "f0RangeSt": 8.99,
+    "sylPerSec": 7.15,
+    "centroidHz": 1694,
+    "hnrDb": 16.85
    }
   },
   {
@@ -1273,20 +1320,25 @@
     "배우",
     "감성"
    ],
-   "sample": "그날 너한테 끝내 못 한 말이 있어. 고마웠다고, 그리고 많이 보고 싶었다고.",
+   "sample": "그날 너한테 끝내 못 한 말이 있어. 고마웠다고. 그리고, 많이 보고 싶었다고.",
    "color": "#F3E5F5",
    "emoji": "🎬",
    "voice": {
     "engine": "supertonic",
     "style": "F1",
     "mix": {
-     "F1": 0.5,
-     "F2": 0.3,
-     "F3": 0.2
+     "F1": 0.65,
+     "F2": 0.39,
+     "F3": 0.26,
+     "M1": -0.06,
+     "M2": -0.06,
+     "M3": -0.06,
+     "M4": -0.06,
+     "M5": -0.06
     }
    },
    "spec": {
-    "speed": 0.9,
+    "speed": 0.86,
     "pitch": 0,
     "volume": 1,
     "quality": "normal",
@@ -1305,23 +1357,24 @@
      "polish": true
     },
     "prosody": {
-     "pauseScale": 1.25,
-     "pauseJitter": 0.18,
-     "speedJitter": 0.025,
+     "pauseScale": 1.06,
+     "pauseJitter": 0.2,
+     "speedJitter": 0.035,
      "finalLengthening": 0.07,
      "questionLift": true,
      "breath": 0.6,
-     "phraseChunking": true
+     "phraseChunking": true,
+     "clauseMin": 30
     }
    },
    "qa": {
-    "utmos": 4.011,
+    "utmos": 4.002,
     "cer": 0.0,
-    "f0Hz": 190,
-    "f0RangeSt": 8.93,
-    "sylPerSec": 5.76,
-    "centroidHz": 1679,
-    "hnrDb": 18.46
+    "f0Hz": 208,
+    "f0RangeSt": 9.55,
+    "sylPerSec": 6.2,
+    "centroidHz": 1848,
+    "hnrDb": 18.31
    }
   },
   {
@@ -1339,277 +1392,20 @@
     "직장인",
     "브리핑"
    ],
-   "sample": "팀장님, 회의 자료 정리해 뒀습니다. 핵심은 세 가지인데요, 첫 번째가 예산 조정입니다.",
+   "sample": "팀장님, 회의 자료 정리해 뒀습니다. 핵심은 세 가지고요, 첫 번째가 예산 조정입니다.",
    "color": "#E0F2F1",
    "emoji": "💼",
    "voice": {
     "engine": "supertonic",
     "style": "F4",
     "mix": {
-     "F4": 0.7,
-     "F1": 0.3
-    }
-   },
-   "spec": {
-    "speed": 1.04,
-    "pitch": 0,
-    "volume": 1,
-    "quality": "normal",
-    "effects": {
-     "warmth": 0,
-     "brightness": -1,
-     "vibrato": 0,
-     "tremolo": 0,
-     "reverb": 0,
-     "echo": 0,
-     "chorus": 0,
-     "telephone": false,
-     "radio": false,
-     "robot": false,
-     "whisper": false,
-     "polish": true
-    },
-    "prosody": {
-     "pauseScale": 0.85,
-     "pauseJitter": 0.15,
-     "speedJitter": 0.02,
-     "finalLengthening": 0.03,
-     "questionLift": true,
-     "breath": 0.45,
-     "phraseChunking": true
-    }
-   },
-   "qa": {
-    "utmos": 3.777,
-    "cer": 0.0,
-    "f0Hz": 191,
-    "f0RangeSt": 6.76,
-    "sylPerSec": 7.14,
-    "centroidHz": 1558,
-    "hnrDb": 16.1
-   }
-  },
-  {
-   "id": "f-30s-minji",
-   "name": "차분한 내레이터 민지",
-   "gender": "female",
-   "age": "30s",
-   "category": "narration",
-   "description": "낮고 안정적인 30대 여성. 잔잔하게 흐르는 내레이션 목소리.",
-   "personality": "침착하고 신중함",
-   "nuance": "문장 끝을 부드럽게 내려놓는 낭독",
-   "pace": "보통",
-   "tags": [
-    "30대",
-    "내레이션",
-    "차분"
-   ],
-   "sample": "도시의 불빛이 하나둘 꺼질 무렵, 골목 끝 작은 빵집에는 다시 불이 켜집니다.",
-   "color": "#E8EAF6",
-   "emoji": "🎙️",
-   "voice": {
-    "engine": "supertonic",
-    "style": "F3",
-    "mix": {
-     "F3": 0.55,
-     "F4": 0.45
-    }
-   },
-   "spec": {
-    "speed": 0.95,
-    "pitch": 0,
-    "volume": 1,
-    "quality": "normal",
-    "effects": {
-     "warmth": 0,
-     "brightness": 0,
-     "vibrato": 0,
-     "tremolo": 0,
-     "reverb": 0,
-     "echo": 0,
-     "chorus": 0,
-     "telephone": false,
-     "radio": false,
-     "robot": false,
-     "whisper": false,
-     "polish": true
-    },
-    "prosody": {
-     "pauseScale": 1.2,
-     "pauseJitter": 0.18,
-     "speedJitter": 0.025,
-     "finalLengthening": 0.07,
-     "questionLift": true,
-     "breath": 0.6,
-     "phraseChunking": true
-    }
-   },
-   "qa": {
-    "utmos": 4.191,
-    "cer": 0.0,
-    "f0Hz": 180,
-    "f0RangeSt": 8.56,
-    "sylPerSec": 6.28,
-    "centroidHz": 1423,
-    "hnrDb": 18.06
-   }
-  },
-  {
-   "id": "f-30s-sua",
-   "name": "또렷한 강사 수아",
-   "gender": "female",
-   "age": "30s",
-   "category": "education",
-   "description": "또렷하고 단단한 30대 여성. 핵심을 짚어 설명하는 강의 목소리.",
-   "personality": "논리적이고 친절함",
-   "nuance": "중요한 단어에 힘을 주는 설명 말투",
-   "pace": "보통",
-   "tags": [
-    "30대",
-    "강의",
-    "교육"
-   ],
-   "sample": "자, 여기서 중요한 건 딱 하나예요. 문제 풀기 전에, 뭘 묻는지부터 꼭 확인하세요. 이것만 해도 반은 맞아요.",
-   "color": "#E3F2FD",
-   "emoji": "👩‍🏫",
-   "voice": {
-    "engine": "supertonic",
-    "style": "F1",
-    "mix": {
-     "F1": 0.55,
-     "F5": 0.45
-    }
-   },
-   "spec": {
-    "speed": 1.0,
-    "pitch": 0,
-    "volume": 1,
-    "quality": "normal",
-    "effects": {
-     "warmth": 0,
-     "brightness": 0,
-     "vibrato": 0,
-     "tremolo": 0,
-     "reverb": 0,
-     "echo": 0,
-     "chorus": 0,
-     "telephone": false,
-     "radio": false,
-     "robot": false,
-     "whisper": false,
-     "polish": true
-    },
-    "prosody": {
-     "pauseScale": 1.0,
-     "pauseJitter": 0.22,
-     "speedJitter": 0.035,
-     "finalLengthening": 0.05,
-     "questionLift": true,
-     "breath": 0.5,
-     "phraseChunking": true
-    }
-   },
-   "qa": {
-    "utmos": 3.901,
-    "cer": 0.0,
-    "f0Hz": 177,
-    "f0RangeSt": 6.62,
-    "sylPerSec": 6.61,
-    "centroidHz": 1727,
-    "hnrDb": 17.97
-   }
-  },
-  {
-   "id": "f-30s-eunji",
-   "name": "다정한 상담사 은지",
-   "gender": "female",
-   "age": "30s",
-   "category": "daily",
-   "description": "따뜻하고 포근한 30대 여성. 귀 기울여 들어 주는 목소리.",
-   "personality": "공감을 잘하고 다정함",
-   "nuance": "고개를 끄덕이며 천천히 맞장구치는 말투",
-   "pace": "느릿함",
-   "tags": [
-    "30대",
-    "상담",
-    "따뜻함"
-   ],
-   "sample": "그랬군요. 말이 잘 안 나오셔도 괜찮아요. 잠깐 쉬었다가 얘기할까요?",
-   "color": "#FFF3E0",
-   "emoji": "☕",
-   "voice": {
-    "engine": "supertonic",
-    "style": "F5",
-    "mix": {
-     "F5": 0.55,
-     "F2": 0.25,
-     "F3": 0.2
-    }
-   },
-   "spec": {
-    "speed": 0.88,
-    "pitch": 1,
-    "volume": 1,
-    "quality": "normal",
-    "effects": {
-     "warmth": 1,
-     "brightness": 0,
-     "vibrato": 0,
-     "tremolo": 0,
-     "reverb": 0,
-     "echo": 0,
-     "chorus": 0,
-     "telephone": false,
-     "radio": false,
-     "robot": false,
-     "whisper": false,
-     "polish": true
-    },
-    "prosody": {
-     "pauseScale": 1.1,
-     "pauseJitter": 0.22,
-     "speedJitter": 0.035,
-     "finalLengthening": 0.05,
-     "questionLift": true,
-     "breath": 0.5,
-     "phraseChunking": true
-    }
-   },
-   "qa": {
-    "utmos": 3.851,
-    "cer": 0.0,
-    "f0Hz": 168,
-    "f0RangeSt": 6.59,
-    "sylPerSec": 5.78,
-    "centroidHz": 1390,
-    "hnrDb": 19.29
-   }
-  },
-  {
-   "id": "f-30s-hyejin",
-   "name": "바쁜 워킹맘 혜진",
-   "gender": "female",
-   "age": "30s",
-   "category": "daily",
-   "description": "시원시원하고 빠른 30대 여성. 할 일을 척척 챙기는 목소리.",
-   "personality": "부지런하고 현실적임",
-   "nuance": "바쁘게 할 일을 챙기는 빠른 말투",
-   "pace": "빠름",
-   "tags": [
-    "30대",
-    "엄마",
-    "생활"
-   ],
-   "sample": "얘들아, 가방 챙겼어? 물병이랑 신발주머니도! 오늘은 엄마가 좀 늦으니까, 할머니 댁으로 가는 거야.",
-   "color": "#FCE4EC",
-   "emoji": "🏃‍♀️",
-   "voice": {
-    "engine": "supertonic",
-    "style": "F1",
-    "mix": {
-     "F1": 0.45,
-     "F4": 0.35,
-     "F3": 0.2
+     "F4": 0.805,
+     "F1": 0.345,
+     "M1": -0.03,
+     "M2": -0.03,
+     "M3": -0.03,
+     "M4": -0.03,
+     "M5": -0.03
     }
    },
    "spec": {
@@ -1632,58 +1428,59 @@
      "polish": true
     },
     "prosody": {
-     "pauseScale": 0.85,
-     "pauseJitter": 0.22,
-     "speedJitter": 0.035,
+     "pauseScale": 0.84,
+     "pauseJitter": 0.15,
+     "speedJitter": 0.02,
      "finalLengthening": 0.05,
      "questionLift": true,
-     "breath": 0.5,
-     "phraseChunking": true
+     "breath": 0.45,
+     "phraseChunking": true,
+     "clauseMin": 46
     }
    },
    "qa": {
-    "utmos": 3.804,
+    "utmos": 3.755,
     "cer": 0.0,
-    "f0Hz": 178,
-    "f0RangeSt": 8.48,
-    "sylPerSec": 6.76,
-    "centroidHz": 1507,
-    "hnrDb": 17.54
+    "f0Hz": 193,
+    "f0RangeSt": 6.63,
+    "sylPerSec": 7.31,
+    "centroidHz": 1607,
+    "hnrDb": 14.99
    }
   },
   {
-   "id": "f-40s-eunha",
-   "name": "우아한 광고 성우 은하",
+   "id": "f-30s-minji",
+   "name": "차분한 내레이터 민지",
    "gender": "female",
-   "age": "40s",
-   "category": "ad",
-   "description": "맑고 우아한 40대 여성. 고급스럽게 여운을 남기는 광고 목소리.",
-   "personality": "세련되고 여유로움",
-   "nuance": "단어 사이에 여백을 두는 우아한 말투",
-   "pace": "느릿함",
+   "age": "30s",
+   "category": "narration",
+   "description": "낮고 안정적인 30대 여성. 잔잔하게 흐르는 내레이션 목소리.",
+   "personality": "침착하고 신중함",
+   "nuance": "문장 끝을 부드럽게 내려놓는 낭독",
+   "pace": "보통",
    "tags": [
-    "40대",
-    "광고",
-    "우아함"
+    "30대",
+    "내레이션",
+    "차분"
    ],
-   "sample": "당신의 하루 끝에, 가장 부드러운 쉼을. 새로운 향기가 지금 시작됩니다.",
-   "color": "#F8E1F4",
-   "emoji": "💎",
+   "sample": "도시의 불빛이 하나둘 꺼질 무렵이면요, 골목 끝 작은 빵집에는 다시 불이 켜져요.",
+   "color": "#E8EAF6",
+   "emoji": "🎙️",
    "voice": {
     "engine": "supertonic",
-    "style": "F1",
+    "style": "F3",
     "mix": {
-     "F1": 0.7,
-     "F5": 0.3
+     "F3": 0.55,
+     "F4": 0.45
     }
    },
    "spec": {
-    "speed": 0.92,
-    "pitch": -1,
+    "speed": 0.96,
+    "pitch": 0,
     "volume": 1,
     "quality": "normal",
     "effects": {
-     "warmth": 1,
+     "warmth": 0,
      "brightness": 0,
      "vibrato": 0,
      "tremolo": 0,
@@ -1697,53 +1494,56 @@
      "polish": true
     },
     "prosody": {
-     "pauseScale": 1.16,
-     "pauseJitter": 0.22,
-     "speedJitter": 0.025,
-     "finalLengthening": 0.05,
+     "pauseScale": 1.18,
+     "pauseJitter": 0.2,
+     "speedJitter": 0.035,
+     "finalLengthening": 0.07,
      "questionLift": true,
-     "breath": 0.5,
-     "phraseChunking": true
+     "breath": 0.6,
+     "phraseChunking": true,
+     "clauseMin": 26
     }
    },
    "qa": {
-    "utmos": 3.995,
+    "utmos": 3.93,
     "cer": 0.0,
-    "f0Hz": 173,
-    "f0RangeSt": 8.47,
-    "sylPerSec": 6.04,
-    "centroidHz": 1585,
-    "hnrDb": 18.32
+    "f0Hz": 184,
+    "f0RangeSt": 8.74,
+    "sylPerSec": 6.49,
+    "centroidHz": 1442,
+    "hnrDb": 17.33
    }
   },
   {
-   "id": "f-40s-sera",
-   "name": "안정감 있는 앵커 세라",
+   "id": "f-30s-sua",
+   "name": "또렷한 강사 수아",
    "gender": "female",
-   "age": "40s",
-   "category": "news",
-   "description": "평탄하고 신뢰감 있는 40대 여성. 정확하게 전달하는 뉴스 목소리.",
-   "personality": "냉정하고 공정함",
-   "nuance": "감정을 덜어 낸 반듯한 보도 말투",
+   "age": "30s",
+   "category": "education",
+   "description": "또렷하고 단단한 30대 여성. 핵심을 짚어 설명하는 강의 목소리.",
+   "personality": "논리적이고 친절함",
+   "nuance": "중요한 단어에 힘을 주는 설명 말투",
    "pace": "보통",
    "tags": [
-    "40대",
-    "뉴스",
-    "신뢰감"
+    "30대",
+    "강의",
+    "교육"
    ],
-   "sample": "다음 소식입니다. 오늘 오후 서울 도심에 많은 비가 내리면서 일부 도로의 통행이 제한됐습니다.",
-   "color": "#E1F5FE",
-   "emoji": "📰",
+   "sample": "자, 여기서 중요한 건 딱 하나예요. 문제 풀기 전에, 뭘 묻는지부터 보세요. 이것만 해도 반은 맞아요.",
+   "color": "#E3F2FD",
+   "emoji": "👩‍🏫",
    "voice": {
     "engine": "supertonic",
-    "style": "F4",
+    "style": "F1",
     "mix": {
-     "F4": 0.55,
-     "F5": 0.45
+     "F1": 0.475,
+     "F5": 0.45,
+     "F3": 0.15,
+     "F2": -0.075
     }
    },
    "spec": {
-    "speed": 0.98,
+    "speed": 0.99,
     "pitch": 0,
     "volume": 1,
     "quality": "normal",
@@ -1763,22 +1563,295 @@
     },
     "prosody": {
      "pauseScale": 1.05,
-     "pauseJitter": 0.15,
-     "speedJitter": 0.02,
-     "finalLengthening": 0.03,
+     "pauseJitter": 0.25,
+     "speedJitter": 0.035,
+     "finalLengthening": 0.05,
      "questionLift": true,
-     "breath": 0.45,
-     "phraseChunking": true
+     "breath": 0.5,
+     "phraseChunking": true,
+     "clauseMin": 30
     }
    },
    "qa": {
-    "utmos": 3.851,
+    "utmos": 4.001,
     "cer": 0.0,
-    "f0Hz": 174,
-    "f0RangeSt": 6.11,
-    "sylPerSec": 6.7,
-    "centroidHz": 1560,
-    "hnrDb": 15.96
+    "f0Hz": 181,
+    "f0RangeSt": 7.22,
+    "sylPerSec": 6.52,
+    "centroidHz": 1583,
+    "hnrDb": 19.06
+   }
+  },
+  {
+   "id": "f-30s-eunji",
+   "name": "다정한 상담사 은지",
+   "gender": "female",
+   "age": "30s",
+   "category": "daily",
+   "description": "따뜻하고 포근한 30대 여성. 귀 기울여 들어 주는 목소리.",
+   "personality": "공감을 잘하고 다정함",
+   "nuance": "고개를 끄덕이며 천천히 맞장구치는 말투",
+   "pace": "느릿함",
+   "tags": [
+    "30대",
+    "상담",
+    "따뜻함"
+   ],
+   "sample": "그랬구나. 말이 잘 안 나와도 괜찮아요. 우리 잠깐 쉬었다가, 천천히 얘기해요.",
+   "color": "#FFF3E0",
+   "emoji": "☕",
+   "voice": {
+    "engine": "supertonic",
+    "style": "F5",
+    "mix": {
+     "F5": 0.55,
+     "F3": 0.35,
+     "F2": 0.175,
+     "F1": -0.075
+    }
+   },
+   "spec": {
+    "speed": 0.87,
+    "pitch": 1,
+    "volume": 1,
+    "quality": "normal",
+    "effects": {
+     "warmth": 1,
+     "brightness": 0,
+     "vibrato": 0,
+     "tremolo": 0,
+     "reverb": 0,
+     "echo": 0,
+     "chorus": 0,
+     "telephone": false,
+     "radio": false,
+     "robot": false,
+     "whisper": false,
+     "polish": true
+    },
+    "prosody": {
+     "pauseScale": 1.05,
+     "pauseJitter": 0.25,
+     "speedJitter": 0.035,
+     "finalLengthening": 0.05,
+     "questionLift": true,
+     "breath": 0.5,
+     "phraseChunking": true,
+     "clauseMin": 30
+    }
+   },
+   "qa": {
+    "utmos": 4.062,
+    "cer": 0.0,
+    "f0Hz": 179,
+    "f0RangeSt": 7.65,
+    "sylPerSec": 5.96,
+    "centroidHz": 1344,
+    "hnrDb": 20.0
+   }
+  },
+  {
+   "id": "f-30s-hyejin",
+   "name": "바쁜 워킹맘 혜진",
+   "gender": "female",
+   "age": "30s",
+   "category": "daily",
+   "description": "시원시원하고 빠른 30대 여성. 할 일을 척척 챙기는 목소리.",
+   "personality": "부지런하고 현실적임",
+   "nuance": "바쁘게 할 일을 챙기는 빠른 말투",
+   "pace": "빠름",
+   "tags": [
+    "30대",
+    "엄마",
+    "생활"
+   ],
+   "sample": "얘들아, 가방 챙겼어? 물병이랑 신발주머니도! 엄마 오늘 좀 늦으니까, 할머니 댁으로 가는 거야.",
+   "color": "#FCE4EC",
+   "emoji": "🏃‍♀️",
+   "voice": {
+    "engine": "supertonic",
+    "style": "F1",
+    "mix": {
+     "F1": 0.45,
+     "F4": 0.35,
+     "F3": 0.2
+    }
+   },
+   "spec": {
+    "speed": 1.04,
+    "pitch": 0,
+    "volume": 1,
+    "quality": "normal",
+    "effects": {
+     "warmth": 0,
+     "brightness": -1,
+     "vibrato": 0,
+     "tremolo": 0,
+     "reverb": 0,
+     "echo": 0,
+     "chorus": 0,
+     "telephone": false,
+     "radio": false,
+     "robot": false,
+     "whisper": false,
+     "polish": true
+    },
+    "prosody": {
+     "pauseScale": 0.92,
+     "pauseJitter": 0.25,
+     "speedJitter": 0.035,
+     "finalLengthening": 0.05,
+     "questionLift": true,
+     "breath": 0.5,
+     "phraseChunking": true,
+     "clauseMin": 36
+    }
+   },
+   "qa": {
+    "utmos": 3.878,
+    "cer": 0.0,
+    "f0Hz": 186,
+    "f0RangeSt": 8.2,
+    "sylPerSec": 7.0,
+    "centroidHz": 1522,
+    "hnrDb": 17.54
+   }
+  },
+  {
+   "id": "f-40s-eunha",
+   "name": "우아한 광고 성우 은하",
+   "gender": "female",
+   "age": "40s",
+   "category": "ad",
+   "description": "맑고 우아한 40대 여성. 고급스럽게 여운을 남기는 광고 목소리.",
+   "personality": "세련되고 여유로움",
+   "nuance": "단어 사이에 여백을 두는 우아한 말투",
+   "pace": "느릿함",
+   "tags": [
+    "40대",
+    "광고",
+    "우아함"
+   ],
+   "sample": "하루의 끝에, 가장 부드러운 쉼을. 새로운 향기가, 지금 시작됩니다.",
+   "color": "#F8E1F4",
+   "emoji": "💎",
+   "voice": {
+    "engine": "supertonic",
+    "style": "F1",
+    "mix": {
+     "F1": 0.525,
+     "F3": 0.35,
+     "F5": 0.3,
+     "F2": -0.175
+    }
+   },
+   "spec": {
+    "speed": 0.86,
+    "pitch": -1,
+    "volume": 1,
+    "quality": "normal",
+    "effects": {
+     "warmth": 1,
+     "brightness": 0,
+     "vibrato": 0,
+     "tremolo": 0,
+     "reverb": 0,
+     "echo": 0,
+     "chorus": 0,
+     "telephone": false,
+     "radio": false,
+     "robot": false,
+     "whisper": false,
+     "polish": true
+    },
+    "prosody": {
+     "pauseScale": 1.25,
+     "pauseJitter": 0.25,
+     "speedJitter": 0.035,
+     "finalLengthening": 0.06,
+     "questionLift": true,
+     "breath": 0.5,
+     "phraseChunking": true,
+     "clauseMin": 26
+    }
+   },
+   "qa": {
+    "utmos": 4.129,
+    "cer": 0.0,
+    "f0Hz": 171,
+    "f0RangeSt": 7.18,
+    "sylPerSec": 5.8,
+    "centroidHz": 1309,
+    "hnrDb": 20.28
+   }
+  },
+  {
+   "id": "f-40s-sera",
+   "name": "안정감 있는 앵커 세라",
+   "gender": "female",
+   "age": "40s",
+   "category": "news",
+   "description": "평탄하고 신뢰감 있는 40대 여성. 정확하게 전달하는 뉴스 목소리.",
+   "personality": "냉정하고 공정함",
+   "nuance": "감정을 덜어 낸 반듯한 보도 말투",
+   "pace": "보통",
+   "tags": [
+    "40대",
+    "뉴스",
+    "신뢰감"
+   ],
+   "sample": "다음 소식입니다. 오늘 오후 서울 도심에 많은 비가 내리면서, 일부 도로의 통행이 제한됐습니다.",
+   "color": "#E1F5FE",
+   "emoji": "📰",
+   "voice": {
+    "engine": "supertonic",
+    "style": "F4",
+    "mix": {
+     "F4": 0.55,
+     "F5": 0.45,
+     "F3": 0.35,
+     "F1": -0.175,
+     "F2": -0.175
+    }
+   },
+   "spec": {
+    "speed": 0.86,
+    "pitch": 0,
+    "volume": 1,
+    "quality": "normal",
+    "effects": {
+     "warmth": 0,
+     "brightness": 0,
+     "vibrato": 0,
+     "tremolo": 0,
+     "reverb": 0,
+     "echo": 0,
+     "chorus": 0,
+     "telephone": false,
+     "radio": false,
+     "robot": false,
+     "whisper": false,
+     "polish": true
+    },
+    "prosody": {
+     "pauseScale": 1.22,
+     "pauseJitter": 0.15,
+     "speedJitter": 0.02,
+     "finalLengthening": 0.06,
+     "questionLift": true,
+     "breath": 0.45,
+     "phraseChunking": true,
+     "clauseMin": 32
+    }
+   },
+   "qa": {
+    "utmos": 3.914,
+    "cer": 0.0,
+    "f0Hz": 175,
+    "f0RangeSt": 7.59,
+    "sylPerSec": 6.29,
+    "centroidHz": 1420,
+    "hnrDb": 18.84
    }
   },
   {
@@ -1796,20 +1869,21 @@
     "동화",
     "포근함"
    ],
-   "sample": "아기 곰은 엄마 품에 꼬옥 안겼어요. 바람이 자장자장, 별님도 반짝반짝 노래를 불러 주었지요.",
+   "sample": "아기 곰은 엄마 품에 꼬옥 안겼어요. 바람이 자장자장, 별님도 반짝반짝, 노래를 불러 주었지요.",
    "color": "#FFF8E1",
    "emoji": "🌙",
    "voice": {
     "engine": "supertonic",
     "style": "F3",
     "mix": {
-     "F3": 0.5,
+     "F3": 0.85,
      "F4": 0.3,
-     "F1": 0.2
+     "F1": 0.025,
+     "F2": -0.175
     }
    },
    "spec": {
-    "speed": 0.9,
+    "speed": 0.92,
     "pitch": 0,
     "volume": 1,
     "quality": "normal",
@@ -1828,23 +1902,24 @@
      "polish": true
     },
     "prosody": {
-     "pauseScale": 1.39,
-     "pauseJitter": 0.18,
-     "speedJitter": 0.025,
+     "pauseScale": 1.48,
+     "pauseJitter": 0.2,
+     "speedJitter": 0.035,
      "finalLengthening": 0.07,
      "questionLift": true,
      "breath": 0.6,
-     "phraseChunking": true
+     "phraseChunking": true,
+     "clauseMin": 22
     }
    },
    "qa": {
-    "utmos": 4.116,
+    "utmos": 4.104,
     "cer": 0.0,
-    "f0Hz": 180,
-    "f0RangeSt": 9.88,
-    "sylPerSec": 5.78,
-    "centroidHz": 1383,
-    "hnrDb": 19.23
+    "f0Hz": 179,
+    "f0RangeSt": 9.13,
+    "sylPerSec": 5.96,
+    "centroidHz": 1259,
+    "hnrDb": 20.16
    }
   },
   {
@@ -1862,674 +1937,17 @@
     "사장님",
     "털털함"
    ],
-   "sample": "어서 와요! 오늘 김치찌개 진짜 잘 끓었어. 밥 모자라면 말만 해요, 얼마든지 더 줄게.",
+   "sample": "어서 와요, 어서 와! 오늘 김치찌개 진짜 잘 끓었어. 밥 모자라면 말만 해, 얼마든지 더 줄게.",
    "color": "#FFEBEE",
    "emoji": "🍲",
    "voice": {
     "engine": "supertonic",
-    "style": "F2",
+    "style": "F3",
     "mix": {
-     "F2": 0.45,
+     "F3": 0.55,
      "F5": 0.35,
-     "F3": 0.2
-    }
-   },
-   "spec": {
-    "speed": 1.06,
-    "pitch": 0,
-    "volume": 1,
-    "quality": "normal",
-    "effects": {
-     "warmth": 0,
-     "brightness": 0,
-     "vibrato": 0,
-     "tremolo": 0,
-     "reverb": 0,
-     "echo": 0,
-     "chorus": 0,
-     "telephone": false,
-     "radio": false,
-     "robot": false,
-     "whisper": false,
-     "polish": true
-    },
-    "prosody": {
-     "pauseScale": 0.89,
-     "pauseJitter": 0.22,
-     "speedJitter": 0.035,
-     "finalLengthening": 0.05,
-     "questionLift": true,
-     "breath": 0.5,
-     "phraseChunking": true
-    }
-   },
-   "qa": {
-    "utmos": 3.984,
-    "cer": 0.0,
-    "f0Hz": 174,
-    "f0RangeSt": 9.95,
-    "sylPerSec": 7.0,
-    "centroidHz": 1566,
-    "hnrDb": 15.53
-   }
-  },
-  {
-   "id": "f-50s-youngsuk",
-   "name": "인자한 선생님 영숙",
-   "gender": "female",
-   "age": "50s",
-   "category": "education",
-   "description": "부드럽고 차분한 50대 여성. 하나씩 짚어 주는 인자한 목소리.",
-   "personality": "너그럽고 참을성이 많음",
-   "nuance": "학생을 다독이며 천천히 설명하는 존댓말",
-   "pace": "느릿함",
-   "tags": [
-    "50대",
-    "선생님",
-    "차분"
-   ],
-   "sample": "틀려도 괜찮아요. 틀린 데서부터 다시 생각해 보면요, 그게 제일 확실하게 배우는 길이거든요.",
-   "color": "#F1F8E9",
-   "emoji": "🍎",
-   "voice": {
-    "engine": "supertonic",
-    "style": "F1",
-    "mix": {
-     "F1": 0.45,
-     "F3": 0.3,
-     "F5": 0.25
-    }
-   },
-   "spec": {
-    "speed": 0.93,
-    "pitch": 0,
-    "volume": 1,
-    "quality": "normal",
-    "effects": {
-     "warmth": 0,
-     "brightness": 0,
-     "vibrato": 0,
-     "tremolo": 0,
-     "reverb": 0,
-     "echo": 0,
-     "chorus": 0,
-     "telephone": false,
-     "radio": false,
-     "robot": false,
-     "whisper": false,
-     "polish": true
-    },
-    "prosody": {
-     "pauseScale": 1.21,
-     "pauseJitter": 0.22,
-     "speedJitter": 0.035,
-     "finalLengthening": 0.05,
-     "questionLift": true,
-     "breath": 0.5,
-     "phraseChunking": true
-    }
-   },
-   "qa": {
-    "utmos": 4.124,
-    "cer": 0.0,
-    "f0Hz": 177,
-    "f0RangeSt": 6.91,
-    "sylPerSec": 5.88,
-    "centroidHz": 1516,
-    "hnrDb": 19.53
-   }
-  },
-  {
-   "id": "f-50s-jeongran",
-   "name": "다큐 내레이터 정란",
-   "gender": "female",
-   "age": "50s",
-   "category": "narration",
-   "description": "절제되고 또렷한 50대 여성. 장면을 차분히 짚어 주는 다큐 내레이션 목소리.",
-   "personality": "사려 깊고 진중함",
-   "nuance": "한 문장씩 무게를 싣는 다큐 낭독",
-   "pace": "느릿함",
-   "tags": [
-    "50대",
-    "다큐",
-    "깊이"
-   ],
-   "sample": "수천 킬로미터를 날아온 철새들이 마침내 이 갯벌에 내려앉습니다. 긴 여정의 끝입니다.",
-   "color": "#E0F2F1",
-   "emoji": "🌏",
-   "voice": {
-    "engine": "supertonic",
-    "style": "F4",
-    "mix": {
-     "F4": 0.6,
-     "F1": 0.4
-    }
-   },
-   "spec": {
-    "speed": 0.88,
-    "pitch": 0,
-    "volume": 1,
-    "quality": "normal",
-    "effects": {
-     "warmth": 0,
-     "brightness": 0,
-     "vibrato": 0,
-     "tremolo": 0,
-     "reverb": 0,
-     "echo": 0,
-     "chorus": 0,
-     "telephone": false,
-     "radio": false,
-     "robot": false,
-     "whisper": false,
-     "polish": true
-    },
-    "prosody": {
-     "pauseScale": 1.45,
-     "pauseJitter": 0.18,
-     "speedJitter": 0.025,
-     "finalLengthening": 0.07,
-     "questionLift": true,
-     "breath": 0.6,
-     "phraseChunking": true
-    }
-   },
-   "qa": {
-    "utmos": 4.009,
-    "cer": 0.0,
-    "f0Hz": 192,
-    "f0RangeSt": 6.58,
-    "sylPerSec": 6.01,
-    "centroidHz": 1657,
-    "hnrDb": 18.46
-   }
-  },
-  {
-   "id": "f-50s-sunja",
-   "name": "수다스러운 이웃 아주머니 순자",
-   "gender": "female",
-   "age": "50s",
-   "category": "daily",
-   "description": "밝고 수다스러운 50대 여성. 이야기보따리를 푸는 목소리.",
-   "personality": "오지랖 넓고 다정함",
-   "nuance": "맞장구를 섞어 신나게 늘어놓는 말투",
-   "pace": "빠름",
-   "tags": [
-    "50대",
-    "이웃",
-    "수다"
-   ],
-   "sample": "새댁, 이 무 좀 가져가. 국 끓였더니 어찌나 달던지, 글쎄 내가 혼자 두 그릇이나 먹었다니까!",
-   "color": "#FFF3E0",
-   "emoji": "🧺",
-   "voice": {
-    "engine": "supertonic",
-    "style": "F2",
-    "mix": {
-     "F2": 0.55,
-     "F1": 0.25,
-     "F5": 0.2
-    }
-   },
-   "spec": {
-    "speed": 1.06,
-    "pitch": -1,
-    "volume": 1,
-    "quality": "normal",
-    "effects": {
-     "warmth": 0,
-     "brightness": -1,
-     "vibrato": 0,
-     "tremolo": 0,
-     "reverb": 0,
-     "echo": 0,
-     "chorus": 0,
-     "telephone": false,
-     "radio": false,
-     "robot": false,
-     "whisper": false,
-     "polish": true
-    },
-    "prosody": {
-     "pauseScale": 0.94,
-     "pauseJitter": 0.22,
-     "speedJitter": 0.035,
-     "finalLengthening": 0.05,
-     "questionLift": true,
-     "breath": 0.5,
-     "phraseChunking": true
-    }
-   },
-   "qa": {
-    "utmos": 3.791,
-    "cer": 0.0,
-    "f0Hz": 173,
-    "f0RangeSt": 9.16,
-    "sylPerSec": 6.97,
-    "centroidHz": 1596,
-    "hnrDb": 15.77
-   }
-  },
-  {
-   "id": "f-50s-mikyung",
-   "name": "깐깐한 부장님 미경",
-   "gender": "female",
-   "age": "50s",
-   "category": "news",
-   "description": "단단하고 건조한 50대 여성. 짧고 분명하게 지시하는 목소리.",
-   "personality": "원칙적이고 꼼꼼함",
-   "nuance": "끝을 분명히 맺는 단호한 말투",
-   "pace": "보통",
-   "tags": [
-    "50대",
-    "직장",
-    "단호함"
-   ],
-   "sample": "이 보고서, 숫자 다시 확인하세요. 근거 없는 건 빼고요. 오늘 퇴근 전까지 다시 올려 주세요.",
-   "color": "#ECEFF1",
-   "emoji": "📋",
-   "voice": {
-    "engine": "supertonic",
-    "style": "F4",
-    "mix": {
-     "F4": 0.45,
-     "F5": 0.35,
-     "F1": 0.2
-    }
-   },
-   "spec": {
-    "speed": 1.0,
-    "pitch": 0,
-    "volume": 1,
-    "quality": "normal",
-    "effects": {
-     "warmth": 0,
-     "brightness": -1,
-     "vibrato": 0,
-     "tremolo": 0,
-     "reverb": 0,
-     "echo": 0,
-     "chorus": 0,
-     "telephone": false,
-     "radio": false,
-     "robot": false,
-     "whisper": false,
-     "polish": true
-    },
-    "prosody": {
-     "pauseScale": 1.1,
-     "pauseJitter": 0.15,
-     "speedJitter": 0.02,
-     "finalLengthening": 0.03,
-     "questionLift": true,
-     "breath": 0.45,
-     "phraseChunking": true
-    }
-   },
-   "qa": {
-    "utmos": 3.892,
-    "cer": 0.0,
-    "f0Hz": 185,
-    "f0RangeSt": 9.15,
-    "sylPerSec": 6.86,
-    "centroidHz": 1537,
-    "hnrDb": 16.73
-   }
-  },
-  {
-   "id": "f-60s-boksun",
-   "name": "옛날이야기 할머니 복순",
-   "gender": "female",
-   "age": "60s",
-   "category": "story",
-   "description": "낮고 포근한 할머니. 느릿느릿 옛이야기를 들려주는 목소리.",
-   "personality": "자애롭고 이야기를 좋아함",
-   "nuance": "뜸을 들이며 천천히 이어 가는 옛날 말투",
-   "pace": "느릿함",
-   "tags": [
-    "60대",
-    "할머니",
-    "옛이야기"
-   ],
-   "sample": "옛날 옛적에 말이다, 저 깊은 산골에… 마음씨 고운 나무꾼이 하나 살았더란다.",
-   "color": "#FFF8E1",
-   "emoji": "👵",
-   "voice": {
-    "engine": "supertonic",
-    "style": "F5",
-    "mix": {
-     "F5": 0.6,
-     "F4": 0.25,
-     "F3": 0.15
-    }
-   },
-   "spec": {
-    "speed": 0.9,
-    "pitch": 0,
-    "volume": 1,
-    "quality": "normal",
-    "effects": {
-     "warmth": 0,
-     "brightness": -2,
-     "vibrato": 0,
-     "tremolo": 0,
-     "reverb": 0,
-     "echo": 0,
-     "chorus": 0,
-     "telephone": false,
-     "radio": false,
-     "robot": false,
-     "whisper": false,
-     "polish": true
-    },
-    "prosody": {
-     "pauseScale": 1.6,
-     "pauseJitter": 0.18,
-     "speedJitter": 0.025,
-     "finalLengthening": 0.1,
-     "questionLift": true,
-     "breath": 0.4,
-     "phraseChunking": true
-    }
-   },
-   "qa": {
-    "utmos": 3.935,
-    "cer": 0.0,
-    "f0Hz": 172,
-    "f0RangeSt": 7.84,
-    "sylPerSec": 6.22,
-    "centroidHz": 1364,
-    "hnrDb": 18.56
-   }
-  },
-  {
-   "id": "f-60s-malsun",
-   "name": "정 많은 시골 할머니 말순",
-   "gender": "female",
-   "age": "60s",
-   "category": "daily",
-   "description": "낮고 정겨운 시골 할머니. 전라도 말씨로 손주를 챙기는 느긋한 목소리.",
-   "personality": "정이 많고 걱정도 많음",
-   "nuance": "손주에게 말하듯 다정하고 느린 전라도 말투",
-   "pace": "느릿함",
-   "tags": [
-    "할머니",
-    "시골",
-    "전라도 말씨",
-    "다정함"
-   ],
-   "sample": "아이고, 왔냐? 감자 쪄 놨당께. 식기 전에 얼른 먹어라잉.",
-   "color": "#F9FBE7",
-   "emoji": "🌾",
-   "voice": {
-    "engine": "supertonic",
-    "style": "F2",
-    "mix": {
-     "F2": 0.45,
-     "F5": 0.35,
-     "F3": 0.2
-    }
-   },
-   "spec": {
-    "speed": 0.88,
-    "pitch": 0,
-    "volume": 1,
-    "quality": "normal",
-    "effects": {
-     "warmth": 0,
-     "brightness": 0,
-     "vibrato": 0,
-     "tremolo": 0,
-     "reverb": 0,
-     "echo": 0,
-     "chorus": 0,
-     "telephone": false,
-     "radio": false,
-     "robot": false,
-     "whisper": false,
-     "polish": true
-    },
-    "prosody": {
-     "pauseScale": 1.35,
-     "pauseJitter": 0.22,
-     "speedJitter": 0.035,
-     "finalLengthening": 0.1,
-     "questionLift": true,
-     "breath": 0.5,
-     "phraseChunking": true
-    }
-   },
-   "qa": {
-    "utmos": 4.068,
-    "cer": 0.0,
-    "f0Hz": 171,
-    "f0RangeSt": 10.17,
-    "sylPerSec": 6.04,
-    "centroidHz": 1510,
-    "hnrDb": 16.73
-   }
-  },
-  {
-   "id": "f-60s-junghee",
-   "name": "품위 있는 원로 배우 정희",
-   "gender": "female",
-   "age": "60s",
-   "category": "narration",
-   "description": "맑지만 연륜이 묻어나는 60대 여성. 또렷하고 기품 있는 목소리.",
-   "personality": "품위 있고 여유로움",
-   "nuance": "단어를 곱게 다듬어 말하는 격조 있는 말투",
-   "pace": "느릿함",
-   "tags": [
-    "60대",
-    "배우",
-    "기품"
-   ],
-   "sample": "세월이 흘러도 변하지 않는 게 있더라고요. 무대에 처음 섰던 날의, 그 떨림 같은 거요.",
-   "color": "#F3E5F5",
-   "emoji": "🎭",
-   "voice": {
-    "engine": "supertonic",
-    "style": "F5",
-    "mix": {
-     "F5": 0.65,
-     "F3": 0.25,
-     "F1": 0.1
-    }
-   },
-   "spec": {
-    "speed": 0.88,
-    "pitch": -1,
-    "volume": 1,
-    "quality": "normal",
-    "effects": {
-     "warmth": 0,
-     "brightness": 0,
-     "vibrato": 0,
-     "tremolo": 0,
-     "reverb": 0,
-     "echo": 0,
-     "chorus": 0,
-     "telephone": false,
-     "radio": false,
-     "robot": false,
-     "whisper": false,
-     "polish": true
-    },
-    "prosody": {
-     "pauseScale": 1.5,
-     "pauseJitter": 0.18,
-     "speedJitter": 0.025,
-     "finalLengthening": 0.1,
-     "questionLift": true,
-     "breath": 0.55,
-     "phraseChunking": true
-    }
-   },
-   "qa": {
-    "utmos": 3.97,
-    "cer": 0.0,
-    "f0Hz": 159,
-    "f0RangeSt": 7.23,
-    "sylPerSec": 5.8,
-    "centroidHz": 1331,
-    "hnrDb": 19.9
-   }
-  },
-  {
-   "id": "f-60s-okja",
-   "name": "호탕한 시장 할머니 옥자",
-   "gender": "female",
-   "age": "60s",
-   "category": "game",
-   "description": "밝고 힘 있는 60대 여성. 시장 골목에 울리는 호탕한 목소리.",
-   "personality": "화끈하고 인심이 좋음",
-   "nuance": "흥정하듯 시원하게 외치는 말투",
-   "pace": "보통",
-   "tags": [
-    "60대",
-    "시장",
-    "호탕함"
-   ],
-   "sample": "자, 보고 가요! 오늘 고등어가 아주 물이 좋아. 두 마리 사면 한 마리 더 얹어 줄게, 어여 가져가!",
-   "color": "#FFEBEE",
-   "emoji": "🐟",
-   "voice": {
-    "engine": "supertonic",
-    "style": "F5",
-    "mix": {
-     "F5": 0.5,
-     "F2": 0.3,
-     "F4": 0.2
-    }
-   },
-   "spec": {
-    "speed": 0.95,
-    "pitch": -1,
-    "volume": 1,
-    "quality": "normal",
-    "effects": {
-     "warmth": 0,
-     "brightness": 0,
-     "vibrato": 0,
-     "tremolo": 0,
-     "reverb": 0,
-     "echo": 0,
-     "chorus": 0,
-     "telephone": false,
-     "radio": false,
-     "robot": false,
-     "whisper": false,
-     "polish": true
-    },
-    "prosody": {
-     "pauseScale": 1.0,
-     "pauseJitter": 0.22,
-     "speedJitter": 0.035,
-     "finalLengthening": 0.1,
-     "questionLift": true,
-     "breath": 0.3,
-     "phraseChunking": true
-    }
-   },
-   "qa": {
-    "utmos": 3.915,
-    "cer": 0.0,
-    "f0Hz": 170,
-    "f0RangeSt": 7.43,
-    "sylPerSec": 6.52,
-    "centroidHz": 1511,
-    "hnrDb": 16.23
-   }
-  },
-  {
-   "id": "m-20s-minho",
-   "name": "부드러운 청년 민호",
-   "gender": "male",
-   "age": "20s",
-   "category": "narration",
-   "description": "부드럽고 명료한 20대 남성. 편하게 귀에 들어오는 목소리.",
-   "personality": "온화하고 성실함",
-   "nuance": "또박또박하지만 힘을 뺀 존댓말",
-   "pace": "보통",
-   "tags": [
-    "20대",
-    "부드러움",
-    "명료"
-   ],
-   "sample": "처음엔 저도 많이 서툴렀거든요. 그래도 하루에 한 걸음씩 걷다 보니까, 어느새 여기까지 왔더라고요.",
-   "color": "#E3F2FD",
-   "emoji": "🙂",
-   "voice": {
-    "engine": "supertonic",
-    "style": "M1",
-    "mix": {
-     "M1": 0.55,
-     "M4": 0.45
-    }
-   },
-   "spec": {
-    "speed": 0.98,
-    "pitch": 1,
-    "volume": 1,
-    "quality": "normal",
-    "effects": {
-     "warmth": 0,
-     "brightness": 0,
-     "vibrato": 0,
-     "tremolo": 0,
-     "reverb": 0,
-     "echo": 0,
-     "chorus": 0,
-     "telephone": false,
-     "radio": false,
-     "robot": false,
-     "whisper": false,
-     "polish": true
-    },
-    "prosody": {
-     "pauseScale": 1.14,
-     "pauseJitter": 0.18,
-     "speedJitter": 0.025,
-     "finalLengthening": 0.07,
-     "questionLift": true,
-     "breath": 0.6,
-     "phraseChunking": true
-    }
-   },
-   "qa": {
-    "utmos": 3.99,
-    "cer": 0.0,
-    "f0Hz": 121,
-    "f0RangeSt": 9.46,
-    "sylPerSec": 6.63,
-    "centroidHz": 1305,
-    "hnrDb": 11.42
-   }
-  },
-  {
-   "id": "m-20s-bio",
-   "name": "팟캐스트 크리에이터 비오",
-   "gender": "male",
-   "age": "20s",
-   "category": "daily",
-   "description": "밝고 빠른 20대 남성. 리듬감 있게 이야기를 끌고 가는 목소리.",
-   "personality": "재치 있고 말솜씨가 좋음",
-   "nuance": "청취자에게 수다 떨듯 리듬 있는 말투",
-   "pace": "빠름",
-   "tags": [
-    "20대",
-    "팟캐스트",
-    "쇼츠"
-   ],
-   "sample": "자, 오늘의 주제! 라면에 계란을 넣을까요, 말까요? 저는 무조건 넣죠. 왜냐면요…",
-   "color": "#E8F5E9",
-   "emoji": "🎧",
-   "voice": {
-    "engine": "supertonic",
-    "style": "M1",
-    "mix": {
-     "M1": 0.7,
-     "M3": 0.3
+     "F2": 0.275,
+     "F1": -0.175
     }
    },
    "spec": {
@@ -2552,53 +1970,617 @@
      "polish": true
     },
     "prosody": {
-     "pauseScale": 0.81,
-     "pauseJitter": 0.22,
+     "pauseScale": 1.01,
+     "pauseJitter": 0.25,
      "speedJitter": 0.035,
-     "finalLengthening": 0.05,
+     "finalLengthening": 0.06,
      "questionLift": true,
      "breath": 0.5,
-     "phraseChunking": true
+     "phraseChunking": true,
+     "clauseMin": 32
     }
    },
    "qa": {
-    "utmos": 3.787,
+    "utmos": 4.101,
     "cer": 0.0,
-    "f0Hz": 121,
-    "f0RangeSt": 10.75,
-    "sylPerSec": 7.13,
-    "centroidHz": 1630,
-    "hnrDb": 8.82
+    "f0Hz": 181,
+    "f0RangeSt": 8.15,
+    "sylPerSec": 6.78,
+    "centroidHz": 1358,
+    "hnrDb": 17.29
    }
   },
   {
-   "id": "m-20s-hyunwoo",
-   "name": "취준생 현우",
+   "id": "f-50s-youngsuk",
+   "name": "인자한 선생님 영숙",
+   "gender": "female",
+   "age": "50s",
+   "category": "education",
+   "description": "부드럽고 차분한 50대 여성. 하나씩 짚어 주는 인자한 목소리.",
+   "personality": "너그럽고 참을성이 많음",
+   "nuance": "학생을 다독이며 천천히 설명하는 존댓말",
+   "pace": "느릿함",
+   "tags": [
+    "50대",
+    "선생님",
+    "차분"
+   ],
+   "sample": "틀려도 괜찮아요. 틀린 데서부터 다시 생각해 보면요, 그게 제일 확실하게 배우는 거예요.",
+   "color": "#F1F8E9",
+   "emoji": "🍎",
+   "voice": {
+    "engine": "supertonic",
+    "style": "F3",
+    "mix": {
+     "F3": 0.8,
+     "F5": 0.25,
+     "F1": 0.2,
+     "F2": -0.25
+    }
+   },
+   "spec": {
+    "speed": 0.89,
+    "pitch": 0,
+    "volume": 1,
+    "quality": "normal",
+    "effects": {
+     "warmth": 0,
+     "brightness": 0,
+     "vibrato": 0,
+     "tremolo": 0,
+     "reverb": 0,
+     "echo": 0,
+     "chorus": 0,
+     "telephone": false,
+     "radio": false,
+     "robot": false,
+     "whisper": false,
+     "polish": true
+    },
+    "prosody": {
+     "pauseScale": 1.44,
+     "pauseJitter": 0.25,
+     "speedJitter": 0.035,
+     "finalLengthening": 0.08,
+     "questionLift": true,
+     "breath": 0.5,
+     "phraseChunking": true,
+     "clauseMin": 22
+    }
+   },
+   "qa": {
+    "utmos": 4.17,
+    "cer": 0.0,
+    "f0Hz": 173,
+    "f0RangeSt": 7.73,
+    "sylPerSec": 5.6,
+    "centroidHz": 1259,
+    "hnrDb": 21.64
+   }
+  },
+  {
+   "id": "f-50s-jeongran",
+   "name": "다큐 내레이터 정란",
+   "gender": "female",
+   "age": "50s",
+   "category": "narration",
+   "description": "절제되고 또렷한 50대 여성. 장면을 차분히 짚어 주는 다큐 내레이션 목소리.",
+   "personality": "사려 깊고 진중함",
+   "nuance": "한 문장씩 무게를 싣는 다큐 낭독",
+   "pace": "느릿함",
+   "tags": [
+    "50대",
+    "다큐",
+    "깊이"
+   ],
+   "sample": "수천 킬로미터를 날아온 철새들이, 마침내 이 갯벌에 내려앉습니다. 긴 여정의 끝입니다.",
+   "color": "#E0F2F1",
+   "emoji": "🌏",
+   "voice": {
+    "engine": "supertonic",
+    "style": "F4",
+    "mix": {
+     "F4": 0.6,
+     "F3": 0.5,
+     "F1": 0.15,
+     "F2": -0.25
+    }
+   },
+   "spec": {
+    "speed": 0.84,
+    "pitch": 0,
+    "volume": 1,
+    "quality": "normal",
+    "effects": {
+     "warmth": 0,
+     "brightness": 0,
+     "vibrato": 0,
+     "tremolo": 0,
+     "reverb": 0,
+     "echo": 0,
+     "chorus": 0,
+     "telephone": false,
+     "radio": false,
+     "robot": false,
+     "whisper": false,
+     "polish": true
+    },
+    "prosody": {
+     "pauseScale": 1.61,
+     "pauseJitter": 0.2,
+     "speedJitter": 0.035,
+     "finalLengthening": 0.08,
+     "questionLift": true,
+     "breath": 0.6,
+     "phraseChunking": true,
+     "clauseMin": 18
+    }
+   },
+   "qa": {
+    "utmos": 3.729,
+    "cer": 0.0,
+    "f0Hz": 185,
+    "f0RangeSt": 6.51,
+    "sylPerSec": 5.76,
+    "centroidHz": 1290,
+    "hnrDb": 19.5
+   }
+  },
+  {
+   "id": "f-50s-sunja",
+   "name": "수다스러운 이웃 아주머니 순자",
+   "gender": "female",
+   "age": "50s",
+   "category": "daily",
+   "description": "밝고 수다스러운 50대 여성. 이야기보따리를 푸는 목소리.",
+   "personality": "오지랖 넓고 다정함",
+   "nuance": "맞장구를 섞어 신나게 늘어놓는 말투",
+   "pace": "빠름",
+   "tags": [
+    "50대",
+    "이웃",
+    "수다"
+   ],
+   "sample": "아유, 새댁! 이 무 좀 가져가 봐. 국 끓였더니 얼마나 달던지, 글쎄 나 혼자 두 그릇을 먹었잖아.",
+   "color": "#FFF3E0",
+   "emoji": "🧺",
+   "voice": {
+    "engine": "supertonic",
+    "style": "F3",
+    "mix": {
+     "F3": 0.5,
+     "F2": 0.3,
+     "F5": 0.2
+    }
+   },
+   "spec": {
+    "speed": 1.01,
+    "pitch": -1,
+    "volume": 1,
+    "quality": "normal",
+    "effects": {
+     "warmth": 0,
+     "brightness": -1,
+     "vibrato": 0,
+     "tremolo": 0,
+     "reverb": 0,
+     "echo": 0,
+     "chorus": 0,
+     "telephone": false,
+     "radio": false,
+     "robot": false,
+     "whisper": false,
+     "polish": true
+    },
+    "prosody": {
+     "pauseScale": 1.1,
+     "pauseJitter": 0.25,
+     "speedJitter": 0.035,
+     "finalLengthening": 0.08,
+     "questionLift": true,
+     "breath": 0.5,
+     "phraseChunking": true,
+     "clauseMin": 28
+    }
+   },
+   "qa": {
+    "utmos": 4.031,
+    "cer": 0.0,
+    "f0Hz": 175,
+    "f0RangeSt": 9.76,
+    "sylPerSec": 6.75,
+    "centroidHz": 1258,
+    "hnrDb": 17.57
+   }
+  },
+  {
+   "id": "f-50s-mikyung",
+   "name": "깐깐한 부장님 미경",
+   "gender": "female",
+   "age": "50s",
+   "category": "news",
+   "description": "단단하고 건조한 50대 여성. 짧고 분명하게 지시하는 목소리.",
+   "personality": "원칙적이고 꼼꼼함",
+   "nuance": "끝을 분명히 맺는 단호한 말투",
+   "pace": "보통",
+   "tags": [
+    "50대",
+    "직장",
+    "단호함"
+   ],
+   "sample": "이 보고서, 숫자 다시 확인하세요. 근거 없는 건 빼고요. 오늘 퇴근 전까지, 다시 올려 주세요.",
+   "color": "#ECEFF1",
+   "emoji": "📋",
+   "voice": {
+    "engine": "supertonic",
+    "style": "F4",
+    "mix": {
+     "F4": 0.45,
+     "F5": 0.35,
+     "F3": 0.3,
+     "F1": 0.05,
+     "F2": -0.15
+    }
+   },
+   "spec": {
+    "speed": 0.87,
+    "pitch": -1,
+    "volume": 1,
+    "quality": "normal",
+    "effects": {
+     "warmth": 0,
+     "brightness": -1,
+     "vibrato": 0,
+     "tremolo": 0,
+     "reverb": 0,
+     "echo": 0,
+     "chorus": 0,
+     "telephone": false,
+     "radio": false,
+     "robot": false,
+     "whisper": false,
+     "polish": true
+    },
+    "prosody": {
+     "pauseScale": 1.32,
+     "pauseJitter": 0.15,
+     "speedJitter": 0.02,
+     "finalLengthening": 0.08,
+     "questionLift": true,
+     "breath": 0.45,
+     "phraseChunking": true,
+     "clauseMin": 28
+    }
+   },
+   "qa": {
+    "utmos": 3.957,
+    "cer": 0.0,
+    "f0Hz": 173,
+    "f0RangeSt": 8.34,
+    "sylPerSec": 6.1,
+    "centroidHz": 1258,
+    "hnrDb": 19.2
+   }
+  },
+  {
+   "id": "f-60s-boksun",
+   "name": "옛날이야기 할머니 복순",
+   "gender": "female",
+   "age": "60s",
+   "category": "story",
+   "description": "낮고 포근한 할머니. 느릿느릿 옛이야기를 들려주는 목소리.",
+   "personality": "자애롭고 이야기를 좋아함",
+   "nuance": "뜸을 들이며 천천히 이어 가는 옛날 말투",
+   "pace": "느릿함",
+   "tags": [
+    "60대",
+    "할머니",
+    "옛이야기"
+   ],
+   "sample": "우리 강아지, 이리 와서 앉아 봐. 할미가 옛날얘기 하나 해 줄까? 옛날 옛적에, 저 깊은 산골에 말이다…",
+   "color": "#FFF8E1",
+   "emoji": "👵",
+   "voice": {
+    "engine": "supertonic",
+    "style": "F5",
+    "mix": {
+     "F5": 0.6,
+     "F3": 0.55,
+     "F4": 0.25,
+     "F1": -0.2,
+     "F2": -0.2
+    }
+   },
+   "spec": {
+    "speed": 0.82,
+    "pitch": 0,
+    "volume": 1,
+    "quality": "normal",
+    "effects": {
+     "warmth": 0,
+     "brightness": -2,
+     "vibrato": 0,
+     "tremolo": 0,
+     "reverb": 0,
+     "echo": 0,
+     "chorus": 0,
+     "telephone": false,
+     "radio": false,
+     "robot": false,
+     "whisper": false,
+     "polish": true
+    },
+    "prosody": {
+     "pauseScale": 1.8,
+     "pauseJitter": 0.2,
+     "speedJitter": 0.035,
+     "finalLengthening": 0.12,
+     "questionLift": true,
+     "breath": 0.45,
+     "phraseChunking": true,
+     "clauseMin": 12
+    },
+    "texture": {
+     "tremor": 0.2,
+     "breathy": 0.1
+    }
+   },
+   "qa": {
+    "utmos": 3.737,
+    "cer": 0.0,
+    "f0Hz": 168,
+    "f0RangeSt": 6.6,
+    "sylPerSec": 5.49,
+    "centroidHz": 1094,
+    "hnrDb": 21.95
+   }
+  },
+  {
+   "id": "f-60s-malsun",
+   "name": "정 많은 시골 할머니 말순",
+   "gender": "female",
+   "age": "60s",
+   "category": "daily",
+   "description": "낮고 정겨운 시골 할머니. 전라도 말씨로 손주를 챙기는 느긋한 목소리.",
+   "personality": "정이 많고 걱정도 많음",
+   "nuance": "손주에게 말하듯 다정하고 느린 전라도 말투",
+   "pace": "느릿함",
+   "tags": [
+    "할머니",
+    "시골",
+    "전라도 말씨",
+    "다정함"
+   ],
+   "sample": "아이고, 왔냐? 오느라 욕봤다. 감자 쪄 놨당께, 식기 전에 얼른 먹어라잉.",
+   "color": "#F9FBE7",
+   "emoji": "🌾",
+   "voice": {
+    "engine": "supertonic",
+    "style": "F3",
+    "mix": {
+     "F3": 0.95,
+     "F5": 0.35,
+     "F2": 0.075,
+     "F1": -0.375
+    }
+   },
+   "spec": {
+    "speed": 0.84,
+    "pitch": 0,
+    "volume": 1,
+    "quality": "normal",
+    "effects": {
+     "warmth": 0,
+     "brightness": 0,
+     "vibrato": 0,
+     "tremolo": 0,
+     "reverb": 0,
+     "echo": 0,
+     "chorus": 0,
+     "telephone": false,
+     "radio": false,
+     "robot": false,
+     "whisper": false,
+     "polish": true
+    },
+    "prosody": {
+     "pauseScale": 1.72,
+     "pauseJitter": 0.25,
+     "speedJitter": 0.035,
+     "finalLengthening": 0.12,
+     "questionLift": true,
+     "breath": 0.45,
+     "phraseChunking": true,
+     "clauseMin": 14
+    },
+    "texture": {
+     "tremor": 0.25,
+     "breathy": 0.14
+    }
+   },
+   "qa": {
+    "utmos": 3.846,
+    "cer": 0.0,
+    "f0Hz": 164,
+    "f0RangeSt": 8.14,
+    "sylPerSec": 5.53,
+    "centroidHz": 1312,
+    "hnrDb": 20.38
+   }
+  },
+  {
+   "id": "f-60s-junghee",
+   "name": "품위 있는 원로 배우 정희",
+   "gender": "female",
+   "age": "60s",
+   "category": "narration",
+   "description": "맑지만 연륜이 묻어나는 60대 여성. 또렷하고 기품 있는 목소리.",
+   "personality": "품위 있고 여유로움",
+   "nuance": "단어를 곱게 다듬어 말하는 격조 있는 말투",
+   "pace": "느릿함",
+   "tags": [
+    "60대",
+    "배우",
+    "기품"
+   ],
+   "sample": "세월이 흘러도 안 변하는 게 있더라고요. 무대에 처음 섰던 날의, 그 떨림 같은 거요.",
+   "color": "#F3E5F5",
+   "emoji": "🎭",
+   "voice": {
+    "engine": "supertonic",
+    "style": "F3",
+    "mix": {
+     "F3": 0.85,
+     "F5": 0.65,
+     "F1": -0.2,
+     "F2": -0.3
+    }
+   },
+   "spec": {
+    "speed": 0.88,
+    "pitch": -1,
+    "volume": 1,
+    "quality": "normal",
+    "effects": {
+     "warmth": 0,
+     "brightness": 0,
+     "vibrato": 0,
+     "tremolo": 0,
+     "reverb": 0,
+     "echo": 0,
+     "chorus": 0,
+     "telephone": false,
+     "radio": false,
+     "robot": false,
+     "whisper": false,
+     "polish": true
+    },
+    "prosody": {
+     "pauseScale": 1.74,
+     "pauseJitter": 0.2,
+     "speedJitter": 0.035,
+     "finalLengthening": 0.1,
+     "questionLift": true,
+     "breath": 0.45,
+     "phraseChunking": true,
+     "clauseMin": 14
+    },
+    "texture": {
+     "tremor": 0.1,
+     "breathy": 0.06
+    }
+   },
+   "qa": {
+    "utmos": 3.874,
+    "cer": 0.0,
+    "f0Hz": 153,
+    "f0RangeSt": 7.14,
+    "sylPerSec": 5.25,
+    "centroidHz": 1055,
+    "hnrDb": 22.41
+   }
+  },
+  {
+   "id": "f-60s-okja",
+   "name": "호탕한 시장 할머니 옥자",
+   "gender": "female",
+   "age": "60s",
+   "category": "game",
+   "description": "밝고 힘 있는 60대 여성. 시장 골목에 울리는 호탕한 목소리.",
+   "personality": "화끈하고 인심이 좋음",
+   "nuance": "흥정하듯 시원하게 외치는 말투",
+   "pace": "보통",
+   "tags": [
+    "60대",
+    "시장",
+    "호탕함"
+   ],
+   "sample": "자, 보고 가요! 오늘 고등어가 아주 물이 좋아. 두 마리 사면, 한 마리 더 얹어 줄게.",
+   "color": "#FFEBEE",
+   "emoji": "🐟",
+   "voice": {
+    "engine": "supertonic",
+    "style": "F3",
+    "mix": {
+     "F3": 0.75,
+     "F5": 0.5,
+     "F4": 0.2,
+     "F2": -0.075,
+     "F1": -0.375
+    }
+   },
+   "spec": {
+    "speed": 0.9,
+    "pitch": -1,
+    "volume": 1,
+    "quality": "normal",
+    "effects": {
+     "warmth": 0,
+     "brightness": 0,
+     "vibrato": 0,
+     "tremolo": 0,
+     "reverb": 0,
+     "echo": 0,
+     "chorus": 0,
+     "telephone": false,
+     "radio": false,
+     "robot": false,
+     "whisper": false,
+     "polish": true
+    },
+    "prosody": {
+     "pauseScale": 1.72,
+     "pauseJitter": 0.25,
+     "speedJitter": 0.035,
+     "finalLengthening": 0.12,
+     "questionLift": true,
+     "breath": 0.45,
+     "phraseChunking": true,
+     "clauseMin": 14
+    },
+    "texture": {
+     "tremor": 0.25,
+     "breathy": 0.14
+    }
+   },
+   "qa": {
+    "utmos": 3.988,
+    "cer": 0.0,
+    "f0Hz": 154,
+    "f0RangeSt": 7.9,
+    "sylPerSec": 5.76,
+    "centroidHz": 1256,
+    "hnrDb": 19.32
+   }
+  },
+  {
+   "id": "m-20s-minho",
+   "name": "부드러운 청년 민호",
    "gender": "male",
    "age": "20s",
-   "category": "daily",
-   "description": "가볍고 밝은 20대 남성. 솔직하고 친근한 목소리.",
-   "personality": "소탈하고 긍정적임",
-   "nuance": "친구에게 털어놓듯 편한 반말",
+   "category": "narration",
+   "description": "부드럽고 명료한 20대 남성. 편하게 귀에 들어오는 목소리.",
+   "personality": "온화하고 성실함",
+   "nuance": "또박또박하지만 힘을 뺀 존댓말",
    "pace": "보통",
    "tags": [
     "20대",
-    "청년",
-    "친근함"
+    "부드러움",
+    "명료"
    ],
-   "sample": "나 이번에도 면접 떨어졌어. 근데 괜찮아, 대답은 제대로 했거든. 다음엔 붙겠지 뭐.",
-   "color": "#E1F5FE",
-   "emoji": "📚",
+   "sample": "처음엔 저도 진짜 많이 서툴렀거든요. 근데 하루에 한 걸음씩 가다 보니까, 어느새 여기까지 왔더라고요.",
+   "color": "#E3F2FD",
+   "emoji": "🙂",
    "voice": {
     "engine": "supertonic",
     "style": "M1",
     "mix": {
-     "M1": 0.7,
-     "M4": 0.3
+     "M1": 0.55,
+     "M4": 0.45
     }
    },
    "spec": {
-    "speed": 1.0,
+    "speed": 0.97,
     "pitch": 1,
     "volume": 1,
     "quality": "normal",
@@ -2617,23 +2599,156 @@
      "polish": true
     },
     "prosody": {
-     "pauseScale": 0.95,
-     "pauseJitter": 0.22,
+     "pauseScale": 1.06,
+     "pauseJitter": 0.2,
+     "speedJitter": 0.035,
+     "finalLengthening": 0.07,
+     "questionLift": true,
+     "breath": 0.6,
+     "phraseChunking": true,
+     "clauseMin": 30
+    }
+   },
+   "qa": {
+    "utmos": 4.066,
+    "cer": 0.0,
+    "f0Hz": 126,
+    "f0RangeSt": 10.02,
+    "sylPerSec": 6.84,
+    "centroidHz": 1346,
+    "hnrDb": 11.23
+   }
+  },
+  {
+   "id": "m-20s-bio",
+   "name": "팟캐스트 크리에이터 비오",
+   "gender": "male",
+   "age": "20s",
+   "category": "daily",
+   "description": "밝고 빠른 20대 남성. 리듬감 있게 이야기를 끌고 가는 목소리.",
+   "personality": "재치 있고 말솜씨가 좋음",
+   "nuance": "청취자에게 수다 떨듯 리듬 있는 말투",
+   "pace": "빠름",
+   "tags": [
+    "20대",
+    "팟캐스트",
+    "쇼츠"
+   ],
+   "sample": "자, 오늘의 주제! 라면에 계란, 넣을까요, 말까요? 저는 무조건 넣어요. 왜냐면요…",
+   "color": "#E8F5E9",
+   "emoji": "🎧",
+   "voice": {
+    "engine": "supertonic",
+    "style": "M1",
+    "mix": {
+     "M1": 0.7,
+     "M3": 0.3
+    }
+   },
+   "spec": {
+    "speed": 1.02,
+    "pitch": 0,
+    "volume": 1,
+    "quality": "normal",
+    "effects": {
+     "warmth": 0,
+     "brightness": 0,
+     "vibrato": 0,
+     "tremolo": 0,
+     "reverb": 0,
+     "echo": 0,
+     "chorus": 0,
+     "telephone": false,
+     "radio": false,
+     "robot": false,
+     "whisper": false,
+     "polish": true
+    },
+    "prosody": {
+     "pauseScale": 0.84,
+     "pauseJitter": 0.25,
      "speedJitter": 0.035,
      "finalLengthening": 0.05,
      "questionLift": true,
      "breath": 0.5,
-     "phraseChunking": true
+     "phraseChunking": true,
+     "clauseMin": 40
     }
    },
    "qa": {
-    "utmos": 3.928,
+    "utmos": 3.841,
+    "cer": 0.0,
+    "f0Hz": 113,
+    "f0RangeSt": 10.07,
+    "sylPerSec": 6.96,
+    "centroidHz": 1595,
+    "hnrDb": 9.24
+   }
+  },
+  {
+   "id": "m-20s-hyunwoo",
+   "name": "취준생 현우",
+   "gender": "male",
+   "age": "20s",
+   "category": "daily",
+   "description": "가볍고 밝은 20대 남성. 솔직하고 친근한 목소리.",
+   "personality": "소탈하고 긍정적임",
+   "nuance": "친구에게 털어놓듯 편한 반말",
+   "pace": "보통",
+   "tags": [
+    "20대",
+    "청년",
+    "친근함"
+   ],
+   "sample": "나 이번에도 면접 떨어졌다. 근데 뭐, 괜찮아. 할 말은 다 했거든. 다음엔 붙겠지.",
+   "color": "#E1F5FE",
+   "emoji": "📚",
+   "voice": {
+    "engine": "supertonic",
+    "style": "M1",
+    "mix": {
+     "M1": 0.8,
+     "M4": 0.2
+    }
+   },
+   "spec": {
+    "speed": 0.99,
+    "pitch": 1.5,
+    "volume": 1,
+    "quality": "normal",
+    "effects": {
+     "warmth": 0,
+     "brightness": 0,
+     "vibrato": 0,
+     "tremolo": 0,
+     "reverb": 0,
+     "echo": 0,
+     "chorus": 0,
+     "telephone": false,
+     "radio": false,
+     "robot": false,
+     "whisper": false,
+     "polish": true
+    },
+    "prosody": {
+     "pauseScale": 0.95,
+     "pauseJitter": 0.25,
+     "speedJitter": 0.035,
+     "finalLengthening": 0.05,
+     "questionLift": true,
+     "breath": 0.5,
+     "phraseChunking": true,
+     "clauseMin": 34
+    }
+   },
+   "qa": {
+    "utmos": 3.715,
     "cer": 0.0,
     "f0Hz": 135,
-    "f0RangeSt": 11.61,
-    "sylPerSec": 6.65,
-    "centroidHz": 1453,
-    "hnrDb": 11.19
+    "f0RangeSt": 9.33,
+    "sylPerSec": 6.55,
+    "centroidHz": 1545,
+    "hnrDb": 11.22
    }
   },
   {
@@ -2651,7 +2766,7 @@
     "중계",
     "캐릭터"
    ],
-   "sample": "들어갑니다, 들어가요! 한타 대승! 와, 이 경기가 이렇게 뒤집히네요! 믿을 수가 없습니다!",
+   "sample": "들어갑니다, 들어가요! 한타 대승! 와, 이걸 뒤집네요! 이게 말이 됩니까!",
    "color": "#FFF3E0",
    "emoji": "🕹️",
    "voice": {
@@ -2663,7 +2778,7 @@
     }
    },
    "spec": {
-    "speed": 1.07,
+    "speed": 1.03,
     "pitch": 0,
     "volume": 1,
     "quality": "normal",
@@ -2682,23 +2797,24 @@
      "polish": true
     },
     "prosody": {
-     "pauseScale": 0.81,
-     "pauseJitter": 0.22,
+     "pauseScale": 0.84,
+     "pauseJitter": 0.25,
      "speedJitter": 0.035,
      "finalLengthening": 0.05,
      "questionLift": true,
      "breath": 0.5,
-     "phraseChunking": true
+     "phraseChunking": true,
+     "clauseMin": 40
     }
    },
    "qa": {
-    "utmos": 3.721,
+    "utmos": 3.637,
     "cer": 0.0,
-    "f0Hz": 111,
-    "f0RangeSt": 9.32,
-    "sylPerSec": 7.8,
-    "centroidHz": 1488,
-    "hnrDb": 8.17
+    "f0Hz": 103,
+    "f0RangeSt": 10.42,
+    "sylPerSec": 7.74,
+    "centroidHz": 1472,
+    "hnrDb": 9.06
    }
   },
   {
@@ -2716,7 +2832,7 @@
     "상담",
     "신뢰감"
    ],
-   "sample": "오늘 제일 버거웠던 순간부터 같이 짚어 볼까요? 해결은요, 그다음에 생각해도 늦지 않아요.",
+   "sample": "오늘 제일 힘들었던 순간부터 같이 얘기해 볼까요? 해결은요, 그다음에 생각해도 안 늦어요.",
    "color": "#FFF8E1",
    "emoji": "🤝",
    "voice": {
@@ -2728,268 +2844,7 @@
     }
    },
    "spec": {
-    "speed": 0.97,
-    "pitch": 0,
-    "volume": 1,
-    "quality": "normal",
-    "effects": {
-     "warmth": 0,
-     "brightness": 0,
-     "vibrato": 0,
-     "tremolo": 0,
-     "reverb": 0,
-     "echo": 0,
-     "chorus": 0,
-     "telephone": false,
-     "radio": false,
-     "robot": false,
-     "whisper": false,
-     "polish": true
-    },
-    "prosody": {
-     "pauseScale": 1.0,
-     "pauseJitter": 0.22,
-     "speedJitter": 0.035,
-     "finalLengthening": 0.05,
-     "questionLift": true,
-     "breath": 0.5,
-     "phraseChunking": true
-    }
-   },
-   "qa": {
-    "utmos": 3.965,
-    "cer": 0.0,
-    "f0Hz": 112,
-    "f0RangeSt": 9.05,
-    "sylPerSec": 6.52,
-    "centroidHz": 1052,
-    "hnrDb": 13.81
-   }
-  },
-  {
-   "id": "m-30s-harry",
-   "name": "편안한 대화체 해리",
-   "gender": "male",
-   "age": "30s",
-   "category": "daily",
-   "description": "낮고 편안한 30대 남성. 친구와 이야기하듯 힘을 뺀 목소리.",
-   "personality": "느긋하고 유머가 있음",
-   "nuance": "편하게 웃으며 이어 가는 대화체",
-   "pace": "보통",
-   "tags": [
-    "30대",
-    "대화체",
-    "편안함"
-   ],
-   "sample": "아, 그거? 나도 해 봤는데 생각보다 별거 없더라. 그냥 마음 편하게 해 봐, 잘될 거야.",
-   "color": "#EFEBE9",
-   "emoji": "🛋️",
-   "voice": {
-    "engine": "supertonic",
-    "style": "M4",
-    "mix": {
-     "M4": 0.4,
-     "M1": 0.3,
-     "M2": 0.3
-    }
-   },
-   "spec": {
-    "speed": 1.0,
-    "pitch": 0,
-    "volume": 1,
-    "quality": "normal",
-    "effects": {
-     "warmth": 0,
-     "brightness": 0,
-     "vibrato": 0,
-     "tremolo": 0,
-     "reverb": 0,
-     "echo": 0,
-     "chorus": 0,
-     "telephone": false,
-     "radio": false,
-     "robot": false,
-     "whisper": false,
-     "polish": true
-    },
-    "prosody": {
-     "pauseScale": 1.0,
-     "pauseJitter": 0.22,
-     "speedJitter": 0.035,
-     "finalLengthening": 0.05,
-     "questionLift": true,
-     "breath": 0.5,
-     "phraseChunking": true
-    }
-   },
-   "qa": {
-    "utmos": 4.045,
-    "cer": 0.0,
-    "f0Hz": 108,
-    "f0RangeSt": 9.09,
-    "sylPerSec": 6.75,
-    "centroidHz": 1277,
-    "hnrDb": 11.78
-   }
-  },
-  {
-   "id": "m-30s-gangho",
-   "name": "열혈 스포츠 해설 강호",
-   "gender": "male",
-   "age": "30s",
-   "category": "news",
-   "description": "낮고 빠른 30대 남성. 숨 돌릴 틈 없이 몰아치는 해설 목소리.",
-   "personality": "열정적이고 분석적임",
-   "nuance": "빠르게 몰아치다 핵심에서 힘주는 해설",
-   "pace": "보통",
-   "tags": [
-    "30대",
-    "스포츠",
-    "해설"
-   ],
-   "sample": "수비가 오른쪽으로 쏠렸죠? 반대편이 텅 비었어요. 지금 넘겨야 됩니다, 지금!",
-   "color": "#E8F5E9",
-   "emoji": "🏟️",
-   "voice": {
-    "engine": "supertonic",
-    "style": "M3",
-    "mix": {
-     "M3": 0.55,
-     "M4": 0.45
-    }
-   },
-   "spec": {
     "speed": 0.95,
-    "pitch": 0,
-    "volume": 1,
-    "quality": "normal",
-    "effects": {
-     "warmth": 0,
-     "brightness": 0,
-     "vibrato": 0,
-     "tremolo": 0,
-     "reverb": 0,
-     "echo": 0,
-     "chorus": 0,
-     "telephone": false,
-     "radio": false,
-     "robot": false,
-     "whisper": false,
-     "polish": true
-    },
-    "prosody": {
-     "pauseScale": 1.0,
-     "pauseJitter": 0.15,
-     "speedJitter": 0.02,
-     "finalLengthening": 0.03,
-     "questionLift": true,
-     "breath": 0.45,
-     "phraseChunking": true
-    }
-   },
-   "qa": {
-    "utmos": 3.871,
-    "cer": 0.0,
-    "f0Hz": 105,
-    "f0RangeSt": 7.08,
-    "sylPerSec": 7.34,
-    "centroidHz": 1207,
-    "hnrDb": 11.03
-   }
-  },
-  {
-   "id": "m-30s-dohyun",
-   "name": "냉철한 형사 도현",
-   "gender": "male",
-   "age": "30s",
-   "category": "game",
-   "description": "낮고 단단한 30대 남성. 감정을 누르고 짧게 묻는 목소리.",
-   "personality": "냉정하고 집요함",
-   "nuance": "낮게 깔고 끊어 말하는 심문 말투",
-   "pace": "보통",
-   "tags": [
-    "30대",
-    "형사",
-    "냉철함"
-   ],
-   "sample": "어젯밤 열한 시. 어디 계셨습니까. 거짓말은 하지 마시죠, 이미 다 알고 왔으니까.",
-   "color": "#ECEFF1",
-   "emoji": "🕵️",
-   "voice": {
-    "engine": "supertonic",
-    "style": "M2",
-    "mix": {
-     "M2": 0.85,
-     "M3": 0.15
-    }
-   },
-   "spec": {
-    "speed": 0.95,
-    "pitch": 0,
-    "volume": 1,
-    "quality": "normal",
-    "effects": {
-     "warmth": 0,
-     "brightness": -1,
-     "vibrato": 0,
-     "tremolo": 0,
-     "reverb": 0,
-     "echo": 0,
-     "chorus": 0,
-     "telephone": false,
-     "radio": false,
-     "robot": false,
-     "whisper": false,
-     "polish": true
-    },
-    "prosody": {
-     "pauseScale": 1.0,
-     "pauseJitter": 0.22,
-     "speedJitter": 0.035,
-     "finalLengthening": 0.05,
-     "questionLift": true,
-     "breath": 0.5,
-     "phraseChunking": true
-    }
-   },
-   "qa": {
-    "utmos": 3.723,
-    "cer": 0.0,
-    "f0Hz": 91,
-    "f0RangeSt": 6.74,
-    "sylPerSec": 6.62,
-    "centroidHz": 1299,
-    "hnrDb": 9.23
-   }
-  },
-  {
-   "id": "m-40s-dongha",
-   "name": "신뢰감 있는 앵커 동하",
-   "gender": "male",
-   "age": "40s",
-   "category": "news",
-   "description": "낮고 반듯한 40대 남성. 정확하고 무게 있는 뉴스 목소리.",
-   "personality": "공정하고 침착함",
-   "nuance": "일정한 호흡으로 또박또박 전하는 보도",
-   "pace": "보통",
-   "tags": [
-    "40대",
-    "뉴스",
-    "앵커"
-   ],
-   "sample": "안녕하십니까, 저녁 뉴스입니다. 정부는 오늘 내년도 예산안을 발표했습니다.",
-   "color": "#E3F2FD",
-   "emoji": "📺",
-   "voice": {
-    "engine": "supertonic",
-    "style": "M4",
-    "mix": {
-     "M4": 0.7,
-     "M2": 0.3
-    }
-   },
-   "spec": {
-    "speed": 1.0,
     "pitch": 0,
     "volume": 1,
     "quality": "normal",
@@ -3009,22 +2864,290 @@
     },
     "prosody": {
      "pauseScale": 1.05,
-     "pauseJitter": 0.15,
-     "speedJitter": 0.02,
-     "finalLengthening": 0.03,
+     "pauseJitter": 0.25,
+     "speedJitter": 0.035,
+     "finalLengthening": 0.05,
      "questionLift": true,
-     "breath": 0.45,
-     "phraseChunking": true
+     "breath": 0.5,
+     "phraseChunking": true,
+     "clauseMin": 30
     }
    },
    "qa": {
-    "utmos": 3.888,
+    "utmos": 3.904,
     "cer": 0.0,
-    "f0Hz": 108,
-    "f0RangeSt": 7.45,
-    "sylPerSec": 6.69,
-    "centroidHz": 1097,
-    "hnrDb": 11.48
+    "f0Hz": 116,
+    "f0RangeSt": 7.77,
+    "sylPerSec": 6.7,
+    "centroidHz": 1067,
+    "hnrDb": 12.7
+   }
+  },
+  {
+   "id": "m-30s-harry",
+   "name": "편안한 대화체 해리",
+   "gender": "male",
+   "age": "30s",
+   "category": "daily",
+   "description": "낮고 편안한 30대 남성. 친구와 이야기하듯 힘을 뺀 목소리.",
+   "personality": "느긋하고 유머가 있음",
+   "nuance": "편하게 웃으며 이어 가는 대화체",
+   "pace": "보통",
+   "tags": [
+    "30대",
+    "대화체",
+    "편안함"
+   ],
+   "sample": "아, 그거? 나도 해 봤는데 생각보다 별거 없더라. 그냥 편하게 해 봐, 잘될 거야.",
+   "color": "#EFEBE9",
+   "emoji": "🛋️",
+   "voice": {
+    "engine": "supertonic",
+    "style": "M4",
+    "mix": {
+     "M4": 0.4,
+     "M1": 0.3,
+     "M2": 0.3
+    }
+   },
+   "spec": {
+    "speed": 0.98,
+    "pitch": 0,
+    "volume": 1,
+    "quality": "normal",
+    "effects": {
+     "warmth": 0,
+     "brightness": 0,
+     "vibrato": 0,
+     "tremolo": 0,
+     "reverb": 0,
+     "echo": 0,
+     "chorus": 0,
+     "telephone": false,
+     "radio": false,
+     "robot": false,
+     "whisper": false,
+     "polish": true
+    },
+    "prosody": {
+     "pauseScale": 1.05,
+     "pauseJitter": 0.25,
+     "speedJitter": 0.035,
+     "finalLengthening": 0.05,
+     "questionLift": true,
+     "breath": 0.5,
+     "phraseChunking": true,
+     "clauseMin": 30
+    }
+   },
+   "qa": {
+    "utmos": 3.968,
+    "cer": 0.0,
+    "f0Hz": 102,
+    "f0RangeSt": 8.81,
+    "sylPerSec": 6.92,
+    "centroidHz": 1264,
+    "hnrDb": 9.88
+   }
+  },
+  {
+   "id": "m-30s-gangho",
+   "name": "열혈 스포츠 해설 강호",
+   "gender": "male",
+   "age": "30s",
+   "category": "news",
+   "description": "낮고 빠른 30대 남성. 숨 돌릴 틈 없이 몰아치는 해설 목소리.",
+   "personality": "열정적이고 분석적임",
+   "nuance": "빠르게 몰아치다 핵심에서 힘주는 해설",
+   "pace": "보통",
+   "tags": [
+    "30대",
+    "스포츠",
+    "해설"
+   ],
+   "sample": "수비가 오른쪽으로 쏠렸죠? 반대쪽이 텅 비었어요. 지금 넘겨야 돼요, 지금!",
+   "color": "#E8F5E9",
+   "emoji": "🏟️",
+   "voice": {
+    "engine": "supertonic",
+    "style": "M3",
+    "mix": {
+     "M3": 0.55,
+     "M4": 0.45
+    }
+   },
+   "spec": {
+    "speed": 0.88,
+    "pitch": 0,
+    "volume": 1,
+    "quality": "normal",
+    "effects": {
+     "warmth": 0,
+     "brightness": 0,
+     "vibrato": 0,
+     "tremolo": 0,
+     "reverb": 0,
+     "echo": 0,
+     "chorus": 0,
+     "telephone": false,
+     "radio": false,
+     "robot": false,
+     "whisper": false,
+     "polish": true
+    },
+    "prosody": {
+     "pauseScale": 0.97,
+     "pauseJitter": 0.15,
+     "speedJitter": 0.02,
+     "finalLengthening": 0.05,
+     "questionLift": true,
+     "breath": 0.45,
+     "phraseChunking": true,
+     "clauseMin": 36
+    }
+   },
+   "qa": {
+    "utmos": 3.86,
+    "cer": 0.0,
+    "f0Hz": 106,
+    "f0RangeSt": 7.82,
+    "sylPerSec": 6.65,
+    "centroidHz": 1182,
+    "hnrDb": 11.49
+   }
+  },
+  {
+   "id": "m-30s-dohyun",
+   "name": "냉철한 형사 도현",
+   "gender": "male",
+   "age": "30s",
+   "category": "game",
+   "description": "낮고 단단한 30대 남성. 감정을 누르고 짧게 묻는 목소리.",
+   "personality": "냉정하고 집요함",
+   "nuance": "낮게 깔고 끊어 말하는 심문 말투",
+   "pace": "보통",
+   "tags": [
+    "30대",
+    "형사",
+    "냉철함"
+   ],
+   "sample": "어젯밤 열한 시, 어디 계셨어요. 거짓말은 하지 마시고요. 저희 이미 다 알고 왔으니까.",
+   "color": "#ECEFF1",
+   "emoji": "🕵️",
+   "voice": {
+    "engine": "supertonic",
+    "style": "M2",
+    "mix": {
+     "M2": 1.0,
+     "M3": 0.15,
+     "M4": -0.075,
+     "M5": -0.075
+    }
+   },
+   "spec": {
+    "speed": 0.92,
+    "pitch": 0,
+    "volume": 1,
+    "quality": "normal",
+    "effects": {
+     "warmth": 0,
+     "brightness": -1,
+     "vibrato": 0,
+     "tremolo": 0,
+     "reverb": 0,
+     "echo": 0,
+     "chorus": 0,
+     "telephone": false,
+     "radio": false,
+     "robot": false,
+     "whisper": false,
+     "polish": true
+    },
+    "prosody": {
+     "pauseScale": 1.05,
+     "pauseJitter": 0.25,
+     "speedJitter": 0.035,
+     "finalLengthening": 0.05,
+     "questionLift": true,
+     "breath": 0.5,
+     "phraseChunking": true,
+     "clauseMin": 30
+    }
+   },
+   "qa": {
+    "utmos": 3.762,
+    "cer": 0.0,
+    "f0Hz": 95,
+    "f0RangeSt": 7.1,
+    "sylPerSec": 6.87,
+    "centroidHz": 1410,
+    "hnrDb": 8.06
+   }
+  },
+  {
+   "id": "m-40s-dongha",
+   "name": "신뢰감 있는 앵커 동하",
+   "gender": "male",
+   "age": "40s",
+   "category": "news",
+   "description": "낮고 반듯한 40대 남성. 정확하고 무게 있는 뉴스 목소리.",
+   "personality": "공정하고 침착함",
+   "nuance": "일정한 호흡으로 또박또박 전하는 보도",
+   "pace": "보통",
+   "tags": [
+    "40대",
+    "뉴스",
+    "앵커"
+   ],
+   "sample": "안녕하십니까, 저녁 뉴스입니다. 정부는 오늘, 내년도 예산안을 발표했습니다.",
+   "color": "#E3F2FD",
+   "emoji": "📺",
+   "voice": {
+    "engine": "supertonic",
+    "style": "M4",
+    "mix": {
+     "M4": 0.7,
+     "M2": 0.3
+    }
+   },
+   "spec": {
+    "speed": 0.86,
+    "pitch": 0,
+    "volume": 1,
+    "quality": "normal",
+    "effects": {
+     "warmth": 0,
+     "brightness": 0,
+     "vibrato": 0,
+     "tremolo": 0,
+     "reverb": 0,
+     "echo": 0,
+     "chorus": 0,
+     "telephone": false,
+     "radio": false,
+     "robot": false,
+     "whisper": false,
+     "polish": true
+    },
+    "prosody": {
+     "pauseScale": 1.22,
+     "pauseJitter": 0.15,
+     "speedJitter": 0.02,
+     "finalLengthening": 0.06,
+     "questionLift": true,
+     "breath": 0.45,
+     "phraseChunking": true,
+     "clauseMin": 32
+    }
+   },
+   "qa": {
+    "utmos": 3.939,
+    "cer": 0.0,
+    "f0Hz": 111,
+    "f0RangeSt": 8.26,
+    "sylPerSec": 6.44,
+    "centroidHz": 1126,
+    "hnrDb": 11.95
    }
   },
   {
@@ -3054,7 +3177,7 @@
     }
    },
    "spec": {
-    "speed": 0.95,
+    "speed": 0.89,
     "pitch": -1,
     "volume": 1,
     "quality": "normal",
@@ -3073,23 +3196,24 @@
      "polish": true
     },
     "prosody": {
-     "pauseScale": 1.05,
-     "pauseJitter": 0.22,
-     "speedJitter": 0.025,
-     "finalLengthening": 0.05,
+     "pauseScale": 1.25,
+     "pauseJitter": 0.25,
+     "speedJitter": 0.035,
+     "finalLengthening": 0.06,
      "questionLift": true,
      "breath": 0.5,
-     "phraseChunking": true
+     "phraseChunking": true,
+     "clauseMin": 26
     }
    },
    "qa": {
-    "utmos": 3.783,
+    "utmos": 3.935,
     "cer": 0.0,
-    "f0Hz": 93,
-    "f0RangeSt": 7.7,
-    "sylPerSec": 6.15,
-    "centroidHz": 970,
-    "hnrDb": 12.61
+    "f0Hz": 99,
+    "f0RangeSt": 7.94,
+    "sylPerSec": 6.18,
+    "centroidHz": 988,
+    "hnrDb": 13.0
    }
   },
   {
@@ -3107,7 +3231,7 @@
     "아빠",
     "듬직함"
    ],
-   "sample": "밥은 먹었냐. 너무 늦게 다니지 말고. 용돈 좀 넣어 놨으니까, 맛있는 거 사 먹어라.",
+   "sample": "밥은 먹었냐. 너무 늦게 다니지 말고. 용돈 좀 넣어 놨으니까, 맛있는 거 사 먹어.",
    "color": "#FFF3E0",
    "emoji": "👨",
    "voice": {
@@ -3119,7 +3243,7 @@
     }
    },
    "spec": {
-    "speed": 0.93,
+    "speed": 0.89,
     "pitch": 0,
     "volume": 1,
     "quality": "normal",
@@ -3138,23 +3262,24 @@
      "polish": true
     },
     "prosody": {
-     "pauseScale": 1.16,
-     "pauseJitter": 0.22,
+     "pauseScale": 1.15,
+     "pauseJitter": 0.25,
      "speedJitter": 0.035,
-     "finalLengthening": 0.05,
+     "finalLengthening": 0.06,
      "questionLift": true,
      "breath": 0.5,
-     "phraseChunking": true
+     "phraseChunking": true,
+     "clauseMin": 26
     }
    },
    "qa": {
-    "utmos": 3.9,
+    "utmos": 3.879,
     "cer": 0.0,
-    "f0Hz": 94,
-    "f0RangeSt": 6.87,
-    "sylPerSec": 6.02,
-    "centroidHz": 1077,
-    "hnrDb": 12.63
+    "f0Hz": 99,
+    "f0RangeSt": 7.74,
+    "sylPerSec": 6.36,
+    "centroidHz": 1081,
+    "hnrDb": 12.64
    }
   },
   {
@@ -3172,7 +3297,7 @@
     "영업",
     "에너지"
    ],
-   "sample": "사장님, 딱 오 분만 들어 보세요. 이거 한 번 써 보시면요, 다른 건 못 쓰십니다. 제가 장담해요!",
+   "sample": "사장님, 딱 오 분만 들어 보세요. 이거 한번 써 보시면요, 다른 건 못 쓰십니다. 제가 장담해요!",
    "color": "#FFFDE7",
    "emoji": "📈",
    "voice": {
@@ -3180,12 +3305,14 @@
     "style": "M1",
     "mix": {
      "M1": 0.5,
+     "M2": 0.45,
      "M3": 0.3,
-     "M2": 0.2
+     "M4": -0.125,
+     "M5": -0.125
     }
    },
    "spec": {
-    "speed": 1.03,
+    "speed": 0.98,
     "pitch": 0,
     "volume": 1,
     "quality": "normal",
@@ -3204,23 +3331,24 @@
      "polish": true
     },
     "prosody": {
-     "pauseScale": 0.89,
-     "pauseJitter": 0.22,
-     "speedJitter": 0.025,
-     "finalLengthening": 0.05,
+     "pauseScale": 0.96,
+     "pauseJitter": 0.25,
+     "speedJitter": 0.035,
+     "finalLengthening": 0.06,
      "questionLift": true,
      "breath": 0.5,
-     "phraseChunking": true
+     "phraseChunking": true,
+     "clauseMin": 32
     }
    },
    "qa": {
-    "utmos": 3.742,
+    "utmos": 3.791,
     "cer": 0.0,
-    "f0Hz": 105,
-    "f0RangeSt": 8.94,
-    "sylPerSec": 7.14,
-    "centroidHz": 1503,
-    "hnrDb": 8.96
+    "f0Hz": 111,
+    "f0RangeSt": 7.6,
+    "sylPerSec": 7.16,
+    "centroidHz": 1606,
+    "hnrDb": 8.55
    }
   },
   {
@@ -3251,7 +3379,7 @@
     }
    },
    "spec": {
-    "speed": 0.9,
+    "speed": 0.83,
     "pitch": 0,
     "volume": 1,
     "quality": "normal",
@@ -3270,23 +3398,24 @@
      "polish": true
     },
     "prosody": {
-     "pauseScale": 1.45,
-     "pauseJitter": 0.18,
-     "speedJitter": 0.025,
-     "finalLengthening": 0.07,
+     "pauseScale": 1.61,
+     "pauseJitter": 0.2,
+     "speedJitter": 0.035,
+     "finalLengthening": 0.08,
      "questionLift": true,
      "breath": 0.6,
-     "phraseChunking": true
+     "phraseChunking": true,
+     "clauseMin": 18
     }
    },
    "qa": {
-    "utmos": 3.951,
+    "utmos": 3.773,
     "cer": 0.0,
-    "f0Hz": 106,
-    "f0RangeSt": 7.65,
-    "sylPerSec": 6.0,
-    "centroidHz": 1092,
-    "hnrDb": 14.54
+    "f0Hz": 110,
+    "f0RangeSt": 8.58,
+    "sylPerSec": 5.81,
+    "centroidHz": 994,
+    "hnrDb": 13.45
    }
   },
   {
@@ -3311,13 +3440,13 @@
     "engine": "supertonic",
     "style": "M2",
     "mix": {
-     "M2": 0.45,
-     "M4": 0.35,
-     "M5": 0.2
+     "M2": 0.8,
+     "M4": 0.175,
+     "M5": 0.025
     }
    },
    "spec": {
-    "speed": 0.9,
+    "speed": 0.83,
     "pitch": 0,
     "volume": 1,
     "quality": "normal",
@@ -3336,23 +3465,24 @@
      "polish": true
     },
     "prosody": {
-     "pauseScale": 1.45,
-     "pauseJitter": 0.18,
-     "speedJitter": 0.025,
-     "finalLengthening": 0.07,
+     "pauseScale": 1.61,
+     "pauseJitter": 0.2,
+     "speedJitter": 0.035,
+     "finalLengthening": 0.08,
      "questionLift": true,
      "breath": 0.6,
-     "phraseChunking": true
+     "phraseChunking": true,
+     "clauseMin": 18
     }
    },
    "qa": {
-    "utmos": 3.929,
+    "utmos": 3.751,
     "cer": 0.0,
-    "f0Hz": 93,
-    "f0RangeSt": 6.73,
-    "sylPerSec": 6.03,
-    "centroidHz": 1128,
-    "hnrDb": 11.78
+    "f0Hz": 94,
+    "f0RangeSt": 8.2,
+    "sylPerSec": 6.1,
+    "centroidHz": 1195,
+    "hnrDb": 9.81
    }
   },
   {
@@ -3371,20 +3501,21 @@
     "충청도 말씨",
     "넉살"
    ],
-   "sample": "어이, 총각! 저녁에 시간 괜찮으셔유? 파전 좀 부쳐 놓을게유.",
+   "sample": "어이, 총각! 저녁에 시간 괜찮으셔유? 파전 좀 부쳐 놓을 테니께, 막걸리 한잔 하고 가유.",
    "color": "#F1F8E9",
    "emoji": "🧢",
    "voice": {
     "engine": "supertonic",
-    "style": "M1",
+    "style": "M2",
     "mix": {
+     "M2": 0.75,
      "M1": 0.45,
-     "M5": 0.35,
-     "M2": 0.2
+     "M5": 0.075,
+     "M4": -0.275
     }
    },
    "spec": {
-    "speed": 0.97,
+    "speed": 0.87,
     "pitch": 0,
     "volume": 1,
     "quality": "normal",
@@ -3403,23 +3534,24 @@
      "polish": true
     },
     "prosody": {
-     "pauseScale": 1.1,
-     "pauseJitter": 0.22,
+     "pauseScale": 1.44,
+     "pauseJitter": 0.25,
      "speedJitter": 0.035,
-     "finalLengthening": 0.05,
+     "finalLengthening": 0.08,
      "questionLift": true,
      "breath": 0.5,
-     "phraseChunking": true
+     "phraseChunking": true,
+     "clauseMin": 22
     }
    },
    "qa": {
-    "utmos": 4.043,
+    "utmos": 3.766,
     "cer": 0.0,
-    "f0Hz": 97,
-    "f0RangeSt": 9.85,
-    "sylPerSec": 6.19,
-    "centroidHz": 1454,
-    "hnrDb": 9.65
+    "f0Hz": 100,
+    "f0RangeSt": 8.98,
+    "sylPerSec": 6.27,
+    "centroidHz": 1613,
+    "hnrDb": 8.71
    }
   },
   {
@@ -3437,19 +3569,21 @@
     "교장",
     "권위"
    ],
-   "sample": "학생 여러분, 규칙은 서로를 지키기 위한 약속입니다. 오늘부터 복도에서는 뛰지 않습니다.",
+   "sample": "학생 여러분, 규칙은 서로를 지키기 위한 약속입니다. 오늘부터 복도에서는, 뛰지 않습니다.",
    "color": "#ECEFF1",
    "emoji": "🏫",
    "voice": {
     "engine": "supertonic",
     "style": "M2",
     "mix": {
-     "M2": 0.65,
-     "M3": 0.35
+     "M2": 1.2,
+     "M3": 0.35,
+     "M4": -0.275,
+     "M5": -0.275
     }
    },
    "spec": {
-    "speed": 0.95,
+    "speed": 0.85,
     "pitch": 0,
     "volume": 1,
     "quality": "normal",
@@ -3468,23 +3602,24 @@
      "polish": true
     },
     "prosody": {
-     "pauseScale": 1.1,
-     "pauseJitter": 0.22,
+     "pauseScale": 1.44,
+     "pauseJitter": 0.25,
      "speedJitter": 0.035,
-     "finalLengthening": 0.05,
+     "finalLengthening": 0.08,
      "questionLift": true,
      "breath": 0.5,
-     "phraseChunking": true
+     "phraseChunking": true,
+     "clauseMin": 22
     }
    },
    "qa": {
-    "utmos": 3.686,
+    "utmos": 3.626,
     "cer": 0.0,
-    "f0Hz": 89,
-    "f0RangeSt": 5.18,
-    "sylPerSec": 7.0,
-    "centroidHz": 1309,
-    "hnrDb": 8.67
+    "f0Hz": 95,
+    "f0RangeSt": 6.59,
+    "sylPerSec": 6.98,
+    "centroidHz": 1495,
+    "hnrDb": 7.03
    }
   },
   {
@@ -3502,7 +3637,7 @@
     "할아버지",
     "이야기꾼"
    ],
-   "sample": "그런데 말이다, 내 썰매가 어찌나 빨랐던지… 책가방만 먼저 학교에 도착할 뻔했지 뭐냐.",
+   "sample": "할아버지 어릴 적엔 말이다, 겨울만 되면 논에서 썰매를 탔어. 그게 어찌나 빨랐던지, 동네에서 내가 일등이었지.",
    "color": "#FFF8E1",
    "emoji": "👴",
    "voice": {
@@ -3515,8 +3650,8 @@
     }
    },
    "spec": {
-    "speed": 0.87,
-    "pitch": 0,
+    "speed": 0.78,
+    "pitch": 1,
     "volume": 1,
     "quality": "normal",
     "effects": {
@@ -3534,23 +3669,28 @@
      "polish": true
     },
     "prosody": {
-     "pauseScale": 1.45,
-     "pauseJitter": 0.18,
-     "speedJitter": 0.025,
-     "finalLengthening": 0.1,
+     "pauseScale": 1.8,
+     "pauseJitter": 0.2,
+     "speedJitter": 0.035,
+     "finalLengthening": 0.12,
      "questionLift": true,
-     "breath": 0.5,
-     "phraseChunking": true
+     "breath": 0.45,
+     "phraseChunking": true,
+     "clauseMin": 12
+    },
+    "texture": {
+     "tremor": 0.2,
+     "breathy": 0.1
     }
    },
    "qa": {
-    "utmos": 4.119,
+    "utmos": 3.757,
     "cer": 0.0,
-    "f0Hz": 116,
-    "f0RangeSt": 9.56,
-    "sylPerSec": 5.8,
-    "centroidHz": 1306,
-    "hnrDb": 11.84
+    "f0Hz": 120,
+    "f0RangeSt": 10.29,
+    "sylPerSec": 5.57,
+    "centroidHz": 1358,
+    "hnrDb": 13.21
    }
   },
   {
@@ -3569,7 +3709,7 @@
     "경상도 말씨",
     "과묵함"
    ],
-   "sample": "오늘은 물때가 안 좋다. 배는 내일 띄우자, 알았제?",
+   "sample": "오늘은 물때가 안 좋다. 바람도 세고. 배는 내일 나가자, 알았제?",
    "color": "#E0F7FA",
    "emoji": "⚓",
    "voice": {
@@ -3582,7 +3722,7 @@
     }
    },
    "spec": {
-    "speed": 0.88,
+    "speed": 0.78,
     "pitch": 0,
     "volume": 1,
     "quality": "normal",
@@ -3601,23 +3741,28 @@
      "polish": true
     },
     "prosody": {
-     "pauseScale": 1.6,
-     "pauseJitter": 0.18,
-     "speedJitter": 0.025,
-     "finalLengthening": 0.1,
+     "pauseScale": 1.8,
+     "pauseJitter": 0.2,
+     "speedJitter": 0.035,
+     "finalLengthening": 0.12,
      "questionLift": true,
      "breath": 0.45,
-     "phraseChunking": true
+     "phraseChunking": true,
+     "clauseMin": 12
+    },
+    "texture": {
+     "tremor": 0.2,
+     "breathy": 0.1
     }
    },
    "qa": {
-    "utmos": 3.78,
+    "utmos": 3.676,
     "cer": 0.0,
-    "f0Hz": 88,
-    "f0RangeSt": 7.57,
-    "sylPerSec": 5.78,
-    "centroidHz": 1356,
-    "hnrDb": 10.08
+    "f0Hz": 91,
+    "f0RangeSt": 7.61,
+    "sylPerSec": 5.53,
+    "centroidHz": 1391,
+    "hnrDb": 10.04
    }
   },
   {
@@ -3635,7 +3780,7 @@
     "교수",
     "점잖음"
    ],
-   "sample": "역사를 공부한다는 건, 결국 사람을 이해하는 일이에요. 오늘은, 그 이야기를 좀 해 볼까요.",
+   "sample": "역사를 공부한다는 건요, 결국 사람을 이해하는 일이에요. 오늘은, 그 얘기를 좀 해 볼까요.",
    "color": "#E8EAF6",
    "emoji": "🎓",
    "voice": {
@@ -3648,7 +3793,7 @@
     }
    },
    "spec": {
-    "speed": 0.88,
+    "speed": 0.8,
     "pitch": 0,
     "volume": 1,
     "quality": "normal",
@@ -3667,23 +3812,28 @@
      "polish": true
     },
     "prosody": {
-     "pauseScale": 1.4,
-     "pauseJitter": 0.22,
+     "pauseScale": 1.55,
+     "pauseJitter": 0.25,
      "speedJitter": 0.035,
      "finalLengthening": 0.1,
      "questionLift": true,
-     "breath": 0.35,
-     "phraseChunking": true
+     "breath": 0.45,
+     "phraseChunking": true,
+     "clauseMin": 18
+    },
+    "texture": {
+     "tremor": 0.1,
+     "breathy": 0.06
     }
    },
    "qa": {
-    "utmos": 3.98,
+    "utmos": 3.722,
     "cer": 0.0,
-    "f0Hz": 108,
-    "f0RangeSt": 8.26,
-    "sylPerSec": 6.14,
-    "centroidHz": 1186,
-    "hnrDb": 12.29
+    "f0Hz": 119,
+    "f0RangeSt": 8.66,
+    "sylPerSec": 6.01,
+    "centroidHz": 1222,
+    "hnrDb": 13.06
    }
   },
   {
@@ -3701,7 +3851,7 @@
     "할아버지",
     "투박함"
    ],
-   "sample": "어이쿠, 거기 두면 안 되지. 차 떼고 포 떼면 뭐가 남나. 자네, 장기 다시 배워야겠구먼.",
+   "sample": "아니, 거기 두면 안 되지. 차 떼고 포 떼면 뭐가 남나. 자네, 장기 다시 배워야겠구먼.",
    "color": "#EFEBE9",
    "emoji": "♟️",
    "voice": {
@@ -3713,7 +3863,7 @@
     }
    },
    "spec": {
-    "speed": 0.88,
+    "speed": 0.78,
     "pitch": 0,
     "volume": 1,
     "quality": "normal",
@@ -3732,23 +3882,28 @@
      "polish": true
     },
     "prosody": {
-     "pauseScale": 1.2,
-     "pauseJitter": 0.22,
+     "pauseScale": 1.72,
+     "pauseJitter": 0.25,
      "speedJitter": 0.035,
-     "finalLengthening": 0.1,
+     "finalLengthening": 0.12,
      "questionLift": true,
      "breath": 0.45,
-     "phraseChunking": true
+     "phraseChunking": true,
+     "clauseMin": 14
+    },
+    "texture": {
+     "tremor": 0.2,
+     "breathy": 0.1
     }
    },
    "qa": {
-    "utmos": 3.746,
+    "utmos": 3.595,
     "cer": 0.0,
-    "f0Hz": 99,
-    "f0RangeSt": 7.28,
-    "sylPerSec": 5.76,
-    "centroidHz": 1442,
-    "hnrDb": 9.63
+    "f0Hz": 104,
+    "f0RangeSt": 8.79,
+    "sylPerSec": 5.74,
+    "centroidHz": 1603,
+    "hnrDb": 10.24
    }
   },
   {

@@ -1,0 +1,19 @@
+{
+ "id": "umxhq-vocals",
+ "version": "umxhq-1",
+ "source": "https://doi.org/10.5281/zenodo.3370489",
+ "license": "MIT (see LICENSE, NOTICE)",
+ "sampleRate": 44100,
+ "nFft": 4096,
+ "hop": 1024,
+ "bins": 2049,
+ "input": "mag",
+ "output": "vocals",
+ "files": [
+  {
+   "path": "umxhq-vocals.onnx",
+   "size": 17826433,
+   "sha256": "d24414c3952becaef67f8e1d066c9627fbbfe6c9324a760042d7e2b44ba0f5a5"
+  }
+ ]
+}

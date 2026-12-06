@@ -16,7 +16,7 @@
 //   cross-origin (ElevenLabs, Anthropic, Hugging Face), non-GET, Range requests → not intercepted
 // Missing files never break install (each precache entry is optional).
 
-const VERSION = 'v7'; // v3: + 노래 만들기 (music); v4: + in-app singing engine (js/engine/sing/*); v5: + offline-first AI layer (llm/*), 닮은 목소리 (lookalike); v6: QA 수정(간단 초안 주제, 상세 버튼 위치, 지금 맡을 곳)
+const VERSION = 'v8'; // v3: + 노래 만들기 (music); v4: + in-app singing engine (js/engine/sing/*); v5: + offline-first AI layer (llm/*), 닮은 목소리 (lookalike); v6: QA 수정(간단 초안 주제, 상세 버튼 위치, 지금 맡을 곳); v8: + 내 노래로 부르기 (js/engine/cover/*, js/ui/music-cover.js)
 const APP_CACHE = `voice-studio-app-${VERSION}`;
 const RUNTIME_CACHE = 'voice-studio-runtime-v1';
 const MODEL_CACHE = 'voice-studio-models-v1';
@@ -38,6 +38,7 @@ const PRECACHE = [
   'js/engine/lookalike.js',
   'js/engine/music.js', 'js/ui/music.js', 'css/music.css',
   'js/engine/sing/index.js', 'js/engine/sing/compose.js', 'js/engine/sing/vocal.js', 'js/engine/sing/arrange.js', 'js/engine/sing/mix.js', 'js/engine/sing/dsp.js',
+  'js/ui/music-cover.js', 'js/engine/cover/index.js', 'js/engine/cover/separate.js', 'js/engine/cover/separate.worker.js', 'js/engine/cover/pitch.js', 'js/engine/cover/lyrics.js',
   'data/templates.json', 'data/demo-chats.json', 'data/base-voices.json',
   'icons/icon-192.png', 'icons/icon-512.png', 'icons/apple-touch-icon.png', 'icons/icon-maskable-512.png',
   ...['child', 'teen', '20s', '30s', '40s', '50s', '60s'].flatMap((a) => [`icons/portraits/female-${a}.jpg`, `icons/portraits/male-${a}.jpg`]),
