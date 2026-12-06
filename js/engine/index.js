@@ -43,13 +43,13 @@
 
 import { store, settingsStore, synthCache } from './store.js';
 import * as modelsLib from './models.js';
-import { applySpec, normalizeSpec, pitchRatio, DEFAULT_SPEC, chunkText, planProsody, breathNoise, applyPronHints } from './effects.js';
+import { applySpec, normalizeSpec, pitchRatio, DEFAULT_SPEC, chunkText, planProsody, breathNoise, applyPronHints, roomTone } from './effects.js';
 import { encodeWav, decodeAudio, concat, silence, resample, trimSilence, toMp3 as encodeMp3, sha256Hex, OUT_RATE, fnv1a } from './audio-utils.js';
 import supertonic, { styleKey, normalizeMix } from './backends/supertonic.js';
 import { normalizeKo } from './text-ko.js';
 import device from './backends/device.js';
 
-const ENGINE_VERSION = 'e5'; // bump when processing changes → invalidates the synth cache (e5: signed style mixes, spec.texture, clauseMin, ~며 clause splits, softer/darker breaths)
+const ENGINE_VERSION = 'e8'; // bump when processing changes → invalidates the synth cache (e8: room tone -72 dBFS, darker; e6: room tone under polished speech and between chat lines; e5: signed style mixes, spec.texture, clauseMin, ~며 clause splits, softer/darker breaths)
 const MAX_CHUNK = 120;       // chars per Supertonic call (official Korean limit)
 
 const listeners = new Map();
@@ -328,7 +328,8 @@ export const engine = {
       });
       if (i < todo.length - 1) {
         const pause = Number.isFinite(l.pauseAfterMs) ? Math.max(0, Math.min(10000, l.pauseAfterMs)) : 350;
-        const gap = silence(pause, sr);
+        // e6: a quiet room between lines instead of digital silence (same level as the tone under each line)
+        const gap = normalizeSpec(c.spec).effects.roomTone ? roomTone(silence(pause, sr).length, sr, fnv1a(`gap|${l.id}`)) : silence(pause, sr);
         parts.push(gap); offset += gap.length;
       }
       onProgress({ done: i + 1, total: todo.length, lineId: l.id });

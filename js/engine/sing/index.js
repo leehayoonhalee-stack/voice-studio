@@ -33,7 +33,7 @@ export function singingSpec(spec = {}) {
     speed: 0.9,
     quality: spec.quality === 'fast' ? 'normal' : (spec.quality || 'normal'),
     effects: { warmth: e.warmth || 0, brightness: e.brightness || 0, vibrato: 0, tremolo: 0, reverb: 0, echo: 0, chorus: 0,
-      telephone: false, radio: false, robot: false, whisper: false, polish: e.polish !== false },
+      telephone: false, radio: false, robot: false, whisper: false, polish: e.polish !== false, roomTone: false },
   };
 }
 

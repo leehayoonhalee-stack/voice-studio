@@ -42,6 +42,7 @@ export function normalizeSpec(input) {
       echo: num(e.echo, 0, 0, 1), chorus: num(e.chorus, 0, 0, 1),
       telephone: bool(e.telephone), radio: bool(e.radio), robot: bool(e.robot), whisper: bool(e.whisper),
       polish: e.polish === undefined || e.polish === null ? true : bool(e.polish), // default ON; false = raw voice
+      roomTone: e.roomTone === undefined || e.roomTone === null ? true : bool(e.roomTone), // faint room noise under polished speech (e6)
     },
     ...(s.prosody && typeof s.prosody === 'object' ? { prosody: normalizeProsody(s.prosody) } : {}),
     ...(s.texture && typeof s.texture === 'object' ? { texture: normalizeTexture(s.texture) } : {}),
@@ -730,6 +731,34 @@ async function renderGraph(pcm, sr, fx) {
  * @param {boolean} [opt.polishAllowed=true]  false skips the polish stage regardless of spec (e.g. already-mastered cloud audio)
  * @returns {Promise<Float32Array>}  processed PCM at the same sampleRate
  */
+// ───────────────────────── room tone ─────────────────────────
+// Real recordings never drop to digital zero between sentences; a faint, dark room noise under the whole clip makes
+// pauses sound like a quiet room instead of a mute switch. Pink noise, 90 Hz high-pass, 2-pole ~1.8 kHz low-pass, deterministic.
+// Level/colour from a blind A/B (Gemini): -64 dBFS at 3.5 kHz read as hiss in long pauses → 6 dB lower and darker.
+export const ROOM_TONE_DB = -72; // RMS dBFS (speech at -16 LUFS → ~54 dB under the voice); round 2 blind A/B: preferred, trim 2 dB for long pauses
+export function roomTone(n, sampleRate, seed = 1, db = ROOM_TONE_DB) {
+  const out = new Float32Array(Math.max(0, n));
+  if (!out.length) return out;
+  let s = (seed >>> 0) || 1;
+  let b0 = 0, b1 = 0, b2 = 0, b3 = 0, b4 = 0, b5 = 0, b6 = 0;
+  const hpA = Math.exp(-2 * Math.PI * 90 / sampleRate), lpA = Math.exp(-2 * Math.PI * 1800 / sampleRate);
+  let hpX = 0, hpY = 0, lp = 0, lp2 = 0, e = 0;
+  for (let i = 0; i < out.length; i++) {
+    s ^= s << 13; s ^= s >>> 17; s ^= s << 5;
+    const w = ((s >>> 0) / 4294967296) * 2 - 1;
+    b0 = 0.99886 * b0 + w * 0.0555179; b1 = 0.99332 * b1 + w * 0.0750759; b2 = 0.969 * b2 + w * 0.153852;
+    b3 = 0.8665 * b3 + w * 0.3104856; b4 = 0.55 * b4 + w * 0.5329522; b5 = -0.7616 * b5 - w * 0.016898;
+    const pink = b0 + b1 + b2 + b3 + b4 + b5 + b6 + w * 0.5362; b6 = w * 0.115926;
+    hpY = hpA * (hpY + pink - hpX); hpX = pink;
+    lp = (1 - lpA) * hpY + lpA * lp;
+    lp2 = (1 - lpA) * lp + lpA * lp2;
+    out[i] = lp2; e += lp2 * lp2;
+  }
+  const g = 10 ** (db / 20) / Math.sqrt(e / out.length || 1);
+  for (let i = 0; i < out.length; i++) out[i] *= g;
+  return out;
+}
+
 export async function applySpec(pcm, sampleRate, specIn, { residualTempo = 1, normalize = true, polishAllowed = true } = {}) {
   const spec = normalizeSpec(specIn);
   const fx = spec.effects;
@@ -745,6 +774,10 @@ export async function applySpec(pcm, sampleRate, specIn, { residualTempo = 1, no
   if (polish) x = polishChain(x, sampleRate, POLISH, { pitch: spec.pitch });
   else if (x === pcm) x = pcm.slice();
   if (normalize) normalizeLoudness(x, sampleRate, polish ? -16 : -18);
+  if (polish && normalize && fx.roomTone && !fx.whisper) {
+    const tone = roomTone(x.length, sampleRate, (x.length * 2654435761) >>> 0);
+    for (let i = 0; i < x.length; i++) x[i] += tone[i];
+  }
   const vol = spec.volume * (fx.whisper ? 0.55 : 1);
   if (Math.abs(vol - 1) > 1e-3) for (let i = 0; i < x.length; i++) x[i] *= vol;
   limit(x, sampleRate, { ceiling: 0.95 });
