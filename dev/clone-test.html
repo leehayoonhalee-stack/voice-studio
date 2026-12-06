@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>복제·온라인 AI 개발 테스트 (dev)</title>
+<style>
+  body { font: 15px/1.5 system-ui, sans-serif; margin: 16px; max-width: 900px; }
+  fieldset { margin: 12px 0; border: 1px solid #ccc; border-radius: 8px; }
+  button { font-size: 15px; min-height: 36px; margin: 2px; }
+  input[type=text], input[type=password], textarea { font-size: 16px; width: 100%; box-sizing: border-box; }
+  #log { white-space: pre-wrap; background: #111; color: #9f9; padding: 8px; border-radius: 8px; max-height: 360px; overflow: auto; font: 12px/1.4 ui-monospace, monospace; }
+  meter { width: 200px; }
+</style>
+</head>
+<body>
+<h1>복제·온라인 AI 개발 테스트</h1>
+<p>개발자용 페이지입니다. 앱 화면이 아니에요. (recorder / clone-local / eleven / ai 모듈 점검)</p>
+
+<fieldset><legend>1. 기준 음성</legend>
+  <input type="file" id="file" accept="audio/*,.wav,.mp3,.m4a,.webm,.ogg">
+  <button id="rec">● 녹음</button><button id="stop">■ 정지</button>
+  <meter id="lvl" min="0" max="1" value="0"></meter> <span id="time">0.0s</span>
+  <div><audio id="refAudio" controls></audio></div>
+  <label><input type="checkbox" id="consent"> 본인 목소리이거나 당사자 동의를 받았습니다</label>
+</fieldset>
+
+<fieldset><legend>2. 오프라인 복제 (Chatterbox Multilingual, WebGPU)</legend>
+  <button id="cl-status">상태</button><button id="cl-dl">모델 받기</button><button id="cl-rm">모델 삭제</button>
+  <progress id="cl-prog" max="1" value="0"></progress>
+  <button id="cl-create">오프라인 목소리 만들기</button>
+  <input type="text" id="text" value="안녕하세요, 오늘은 날씨가 정말 좋네요. 같이 산책하러 갈까요?">
+  <button id="cl-say">합성</button>
+  <div><audio id="outAudio" controls></audio></div>
+</fieldset>
+
+<fieldset><legend>3. ElevenLabs / Claude 키 테스트</legend>
+  <input type="password" id="ekey" placeholder="ElevenLabs API 키" autocomplete="off">
+  <input type="password" id="ckey" placeholder="Anthropic API 키" autocomplete="off">
+  <button id="e-test">ElevenLabs 연결 테스트</button><button id="c-test">Claude 연결 테스트</button>
+  <button id="e-voices">ElevenLabs 기본 목소리</button><button id="c-script">AI 대본 쓰기</button>
+</fieldset>
+
+<div id="log"></div>
+
+<script type="module">
+import recorder from '../js/engine/recorder.js';
+import clone, { createLocal } from '../js/engine/backends/clone-local.js';
+import eleven, * as elevenMod from '../js/engine/backends/eleven.js';
+import ai from '../js/engine/ai.js';
+
+const $ = (id) => document.getElementById(id);
+const log = (...a) => { const s = a.map((x) => typeof x === 'string' ? x : JSON.stringify(x)).join(' '); $('log').textContent += s + '\n'; $('log').scrollTop = 1e9; console.log(...a); };
+const settings = { elevenApiKey: '', anthropicApiKey: '' };
+const savedVoices = new Map();
+ai.init({ getSettings: async () => ({ ...settings }), saveVoice: async (v) => { savedVoices.set(v.id, v); return v; } });
+
+const T = { recorder, clone, createLocal, eleven, elevenMod, ai, settings, savedVoices, ref: null, voice: null, last: null, log };
+window.T = T;
+
+function wavUrl(pcm, sr) {
+  const n = pcm.length, b = new ArrayBuffer(44 + n * 2), v = new DataView(b);
+  const w = (o, s) => [...s].forEach((c, i) => v.setUint8(o + i, c.charCodeAt(0)));
+  w(0, 'RIFF'); v.setUint32(4, 36 + n * 2, true); w(8, 'WAVE'); w(12, 'fmt '); v.setUint32(16, 16, true); v.setUint16(20, 1, true); v.setUint16(22, 1, true);
+  v.setUint32(24, sr, true); v.setUint32(28, sr * 2, true); v.setUint16(32, 2, true); v.setUint16(34, 16, true); w(36, 'data'); v.setUint32(40, n * 2, true);
+  for (let i = 0; i < n; i++) v.setInt16(44 + i * 2, Math.max(-1, Math.min(1, pcm[i])) * 0x7fff, true);
+  return URL.createObjectURL(new Blob([b], { type: 'audio/wav' }));
+}
+T.wavUrl = wavUrl;
+T.rms = (pcm) => { let s = 0; for (const x of pcm) s += x * x; return Math.sqrt(s / Math.max(1, pcm.length)); };
+
+const setRef = (ref) => { T.ref = ref; $('refAudio').src = URL.createObjectURL(ref.blob); log('ref', { durationMs: ref.durationMs, warnings: ref.warnings, stats: ref.stats }); };
+$('file').onchange = async () => { try { setRef(await recorder.fromFile($('file').files[0])); } catch (e) { log('fromFile error', e.message); } };
+let rec = null;
+$('rec').onclick = () => {
+  rec = recorder.start();
+  rec.level((l) => { $('lvl').value = l.level; $('time').textContent = (l.elapsedMs / 1000).toFixed(1) + 's'; });
+  rec.ready.then(() => log('recording', rec.mimeType)).catch((e) => log('mic error', e.message));
+  rec.done.then(setRef).catch((e) => log('rec error', e.message));
+};
+$('stop').onclick = () => rec?.stop();
+
+clone.onStatus((s) => { $('cl-prog').value = s.progress || 0; });
+$('cl-status').onclick = async () => log('clone status', await clone.status(), await clone.capabilities());
+$('cl-dl').onclick = async () => {
+  const t0 = performance.now();
+  try { await clone.download((p) => { $('cl-prog').value = p.loaded / p.total; }); log('download done in', ((performance.now() - t0) / 1000).toFixed(1), 's'); }
+  catch (e) { log('download error', e.code, e.message); }
+};
+$('cl-rm').onclick = async () => { await clone.remove(); log('removed', await clone.status()); };
+$('cl-create').onclick = async () => {
+  try {
+    const t0 = performance.now();
+    T.voice = await createLocal({ onProgress: (p) => log('create', p) }, { name: '테스트 목소리', ref: T.ref, meta: { consent: $('consent').checked } });
+    log('voice created in', Math.round(performance.now() - t0), 'ms', { id: T.voice.id, refSeconds: T.voice.data.refSeconds, encodeMs: T.voice.data.encodeMs });
+  } catch (e) { log('create error', e.code, e.message); }
+};
+$('cl-say').onclick = async () => {
+  try {
+    const t0 = performance.now();
+    const r = await clone.synthesize($('text').value, T.voice, {});
+    const ms = performance.now() - t0, dur = r.pcm.length / r.sampleRate;
+    T.last = r;
+    $('outAudio').src = wavUrl(r.pcm, r.sampleRate);
+    log('synth', { seconds: dur.toFixed(2), ms: Math.round(ms), rtf: (ms / 1000 / dur).toFixed(2), rms: T.rms(r.pcm).toFixed(4) });
+  } catch (e) { log('synth error', e.code, e.message); }
+};
+
+$('e-test').onclick = async () => { settings.elevenApiKey = $('ekey').value; try { log('eleven', await ai.testKey('eleven')); } catch (e) { log('eleven error', e.code, e.message); } };
+$('c-test').onclick = async () => { settings.anthropicApiKey = $('ckey').value; try { log('claude', await ai.testKey('claude')); } catch (e) { log('claude error', e.code, e.message); } };
+$('e-voices').onclick = async () => { try { const v = await ai.onlineVoices(); log('voices', v.length, v.slice(0, 3)); } catch (e) { log('voices error', e.code, e.message); } };
+$('c-script').onclick = async () => {
+  settings.anthropicApiKey = $('ckey').value;
+  try { log('script', await ai.writeScript({ topic: '주말 캠핑 계획', mood: '유쾌함', cast: [], count: 6 })); } catch (e) { log('script error', e.code, e.message); }
+};
+log('ready', { webgpu: !!navigator.gpu, crossOriginIsolated });
+</script>
+</body>
+</html>

@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="ko" class="is-booting">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>목소리 스튜디오</title>
+  <meta name="description" content="인터넷 없이도 쓰는 한국어 음성 스튜디오 — 여러 목소리 대화방, 텍스트 읽기, 내 목소리 등록">
+  <meta name="theme-color" content="#5b5bd6" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#14152b" media="(prefers-color-scheme: dark)">
+  <meta name="color-scheme" content="light dark">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="목소리">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="format-detection" content="telephone=no">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+  <link rel="stylesheet" href="css/app.css">
+  <script type="module" src="js/app.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">본문으로 건너뛰기</a>
+
+
+  <header class="app-header">
+    <div class="app-header-inner">
+      <a class="brand" href="#home" aria-label="목소리 스튜디오 홈">
+        <span class="brand-logo" aria-hidden="true">🎙️</span>
+        <span class="brand-title">목소리 스튜디오</span>
+      </a>
+      <nav class="tabbar" aria-label="주요 메뉴">
+        <a class="tab" data-tab="home" href="#home"><span class="tab-icon" aria-hidden="true">🏠</span><span class="tab-label">홈</span></a>
+        <a class="tab" data-tab="voices" href="#voices"><span class="tab-icon" aria-hidden="true">🎭</span><span class="tab-label">목소리</span></a>
+        <a class="tab" data-tab="chat" href="#chat"><span class="tab-icon" aria-hidden="true">💬</span><span class="tab-label">대화방</span></a>
+        <a class="tab" data-tab="works" href="#works"><span class="tab-icon" aria-hidden="true">📁</span><span class="tab-label">내 작품</span></a>
+        <a class="tab" data-tab="settings" href="#settings"><span class="tab-icon" aria-hidden="true">⚙️</span><span class="tab-label">설정</span></a>
+      </nav>
+    </div>
+  </header>
+
+  <div id="offline-banner" class="offline-banner" role="status" hidden>
+    📴 오프라인 · 기본 음성은 그대로 돼요
+  </div>
+
+  <main id="main" class="app-main" tabindex="-1">
+    <div id="boot-splash" class="boot-splash" aria-live="polite">
+      <span class="brand-logo" aria-hidden="true">🎙️</span>
+      <p>목소리 스튜디오를 여는 중…</p>
+      <noscript><p>이 앱을 쓰려면 자바스크립트를 켜 주세요.</p></noscript>
+    </div>
+    <p id="boot-error" class="notice notice-error" role="alert" hidden></p>
+    <section id="scr-home" class="screen" data-screen="home" hidden></section>
+    <section id="scr-voices" class="screen" data-screen="voices" hidden></section>
+    <section id="scr-voice" class="screen" data-screen="voice" hidden></section>
+    <section id="scr-add-voice" class="screen" data-screen="add-voice" hidden></section>
+    <section id="scr-read" class="screen" data-screen="read" hidden></section>
+    <section id="scr-music" class="screen" data-screen="music" hidden></section>
+    <section id="scr-chat" class="screen" data-screen="chat" hidden></section>
+    <section id="scr-chat-room" class="screen" data-screen="chat-room" hidden></section>
+    <section id="scr-works" class="screen" data-screen="works" hidden></section>
+    <section id="scr-settings" class="screen" data-screen="settings" hidden></section>
+  </main>
+
+  <div id="mini-player" class="mini-player" role="region" aria-label="재생기" hidden></div>
+  <audio id="audio" preload="auto" playsinline></audio>
+  <div id="toasts" class="toasts" aria-live="polite"></div>
+  <div id="sheets"></div>
+
+  <script>
+    // 서비스워커: 오프라인 앱 셸 (개발용 ?mock=1 에서는 등록하지 않음)
+    (function () {
+      try {
+        if (!('serviceWorker' in navigator) || /[?&]mock(=|&|$)/.test(location.search)) return;
+        window.addEventListener('load', function () {
+          try {
+            navigator.serviceWorker.register('./sw.js', { scope: './' }).catch(function (err) {
+              console.info('서비스워커 등록 안 됨:', err && err.message);
+            });
+          } catch (e) { /* 지원 안 함 */ }
+        });
+      } catch (e) { /* 지원 안 함 */ }
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>text-ko 테스트</title>
+<style>body{font:15px/1.5 system-ui,sans-serif;padding:12px}table{border-collapse:collapse;width:100%}td{border-bottom:1px solid #8884;padding:4px;font-size:14px}.f{background:#fdd}input{font-size:16px;width:100%;box-sizing:border-box}</style></head>
+<body>
+<h1 style="font-size:18px">한국어 정규화(text-ko.js) 테스트 <span id="sum"></span></h1>
+<input id="try" placeholder="직접 입력해 보기: 3시 30분에 사과 5개"><p id="tryOut"></p>
+<table id="t"></table>
+<script type="module">
+import { normalizeKo } from '../js/engine/text-ko.js';
+const cases = await (await fetch('./text-ko-cases.json')).json();
+let pass = 0;
+for (const [input, expected] of cases) {
+  const out = normalizeKo(input); const ok = out === expected; if (ok) pass++;
+  const tr = document.createElement('tr'); if (!ok) tr.className = 'f';
+  for (const v of [input, out, ok ? '✔' : `✘ (기대: ${expected})`]) { const td = document.createElement('td'); td.textContent = v; tr.append(td); }
+  document.getElementById('t').append(tr);
+}
+document.getElementById('sum').textContent = `${pass}/${cases.length}`;
+window.__textko = { pass, total: cases.length };
+document.getElementById('try').oninput = (e) => { document.getElementById('tryOut').textContent = normalizeKo(e.target.value); };
+</script>
+</body></html>

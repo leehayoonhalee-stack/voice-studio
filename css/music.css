@@ -1,0 +1,206 @@
+/* 🎵 노래 만들기 (#music) — loaded once by js/ui/music.js. Uses app.css tokens (--accent, --surface, --r-*, …). */
+
+.mu-screen { display: flex; flex-direction: column; gap: 14px; word-break: keep-all; overflow-wrap: break-word; }
+.mu-screen :is(p, li, h2, strong, span, button, blockquote) { word-break: keep-all; overflow-wrap: break-word; }
+.mu-wrap { white-space: normal !important; overflow-wrap: anywhere; }
+
+.mu-net-badge {
+  display: inline-flex; align-items: center; gap: 4px; padding: 4px 10px; border-radius: 999px;
+  background: var(--tint); color: var(--accent-strong); font-size: 0.78rem; font-weight: 800; white-space: nowrap;
+}
+html.is-offline .mu-net-badge.is-online { background: var(--warn-bg); color: var(--warn); }
+
+.mu-intro { margin: 2px 2px 0; font-size: 0.95rem; color: var(--text-2); line-height: 1.55; }
+.mu-gate-card { display: flex; flex-direction: column; gap: 6px; line-height: 1.55; }
+.mu-gate-card p { margin: 0; }
+.mu-gate-btn { align-self: flex-start; margin-top: 4px; }
+
+/* 단계 카드 */
+.mu-card { display: flex; flex-direction: column; gap: 14px; }
+.mu-step { display: flex; align-items: center; gap: 10px; margin: 0; font-size: 1.12rem; font-weight: 800; letter-spacing: -0.015em; }
+.mu-step-no {
+  display: inline-grid; place-items: center; width: 28px; height: 28px; border-radius: 50%;
+  background: var(--accent-grad); color: #fff; font-size: 0.9rem; font-weight: 800; flex-shrink: 0;
+}
+.mu-step-desc { margin: -6px 0 0; line-height: 1.5; }
+.mu-card .chip-group { gap: 8px; }
+
+.mu-len-head { display: flex; align-items: baseline; justify-content: space-between; }
+.mu-len-value { font-weight: 800; color: var(--accent-strong); font-variant-numeric: tabular-nums; }
+.mu-len-scale { display: flex; justify-content: space-between; font-size: 0.78rem; color: var(--faint); margin-top: -6px; }
+.mu-style { min-height: 72px; resize: vertical; }
+
+.mu-lyrics { min-height: 240px; resize: vertical; line-height: 1.7; font-size: 16px; }
+.mu-ai-btn:disabled { opacity: 0.55; }
+.mu-ai-reason { margin-top: -6px; }
+.mu-fit { display: flex; flex-direction: column; gap: 2px; margin-top: -4px; }
+.mu-fit .hint { margin: 0; }
+.mu-fit-line { margin: 0; font-size: 0.9rem; font-weight: 700; line-height: 1.5; }
+.mu-fit-line.is-ok { color: var(--ok); }
+.mu-fit-line.is-warn { color: var(--warn); }
+.mu-fit-line.is-info { color: var(--text-2); }
+.mu-fit-line .link-btn { padding: 0 2px; min-height: 44px; font-size: 0.9rem; }
+
+.mu-inline-notice:empty { display: none; }
+.mu-artist-notice, .mu-paste-notice { display: flex; flex-direction: column; gap: 4px; line-height: 1.55; }
+.mu-artist-notice p, .mu-paste-notice p { margin: 0; }
+.mu-paste-notice .link-btn { align-self: flex-start; padding: 0 2px; color: inherit; text-decoration: underline; }
+
+/* 보컬 타일 */
+.mu-vocal-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.mu-vocal {
+  --tile: #E5DBFF;
+  position: relative; display: flex; flex-direction: column; align-items: flex-start; gap: 4px; min-height: 112px;
+  padding: 12px; border-radius: var(--r-lg); text-align: left;
+  border: 2px solid transparent; color: #1f2333;
+  background: linear-gradient(160deg, var(--tile), color-mix(in srgb, var(--tile) 70%, #fff));
+  box-shadow: inset 0 -3px 0 rgba(0, 0, 0, 0.06);
+  transition: transform var(--t-fast), border-color var(--t-fast), box-shadow var(--t-fast);
+}
+.mu-vocal:active { transform: scale(0.98); }
+.mu-vocal.is-active { border-color: var(--accent-strong); box-shadow: 0 0 0 4px var(--ring), inset 0 -3px 0 rgba(0, 0, 0, 0.06); }
+.mu-vocal.is-active::after {
+  content: '✓'; position: absolute; top: 8px; right: 8px; width: 24px; height: 24px; border-radius: 50%;
+  display: grid; place-items: center; background: var(--accent-strong); color: #fff; font-size: 0.8rem; font-weight: 900;
+}
+.mu-vocal-emoji { font-size: 1.8rem; line-height: 1; }
+.mu-vocal-name { font-weight: 800; font-size: 0.95rem; line-height: 1.3; letter-spacing: -0.01em; }
+.mu-vocal-desc { font-size: 0.8rem; line-height: 1.4; color: #3d4357; }
+.mu-vocal-mine { --tile: #E9ECEF; background: var(--surface); color: var(--text); border: 2px dashed var(--border-strong); }
+.mu-vocal-mine .mu-vocal-desc { color: var(--muted); }
+.mu-vocal-mine.is-active { border-style: solid; }
+.mu-exp { display: inline-block; padding: 1px 7px; border-radius: 999px; background: #fef3c7; color: #92400e; font-weight: 800; font-size: 0.72rem; }
+
+.mu-mine { display: flex; flex-direction: column; gap: 10px; }
+.mu-mine:empty { display: none; }
+.mu-exp-notice { line-height: 1.55; }
+.mu-exp-notice ul { margin: 6px 0 0; }
+.mu-exp-notice li + li { margin-top: 4px; }
+.mu-voice-row { width: 100%; text-align: left; font: inherit; color: inherit; cursor: pointer; }
+.mu-voice-row:disabled { cursor: not-allowed; opacity: 0.6; }
+.mu-voice-row .row-sub { white-space: normal; }
+.mu-radio { color: var(--accent-strong); font-size: 1.1rem; }
+.mu-mine-empty { display: flex; flex-direction: column; align-items: flex-start; gap: 8px; }
+.mu-mine-empty p { margin: 0; }
+
+/* 하단 고정 바 */
+.mu-foot-reason { margin: 0 0 8px; font-size: 0.88rem; font-weight: 700; color: var(--muted); text-align: center; line-height: 1.45; }
+.mu-foot-reason .mu-foot-link { padding: 0 4px; min-height: 32px; font-size: 0.88rem; }
+.mu-cta { min-height: 56px; }
+.mu-busy { display: flex; align-items: center; gap: 12px; min-height: 56px; }
+.mu-busy-main { flex: 1; min-width: 0; }
+.mu-busy .progress-text { font-size: 0.88rem; color: var(--text-2); font-weight: 700; }
+.mu-cancel { flex-shrink: 0; min-width: 72px; }
+
+/* 결과 카드 */
+.mu-result { display: flex; flex-direction: column; gap: 14px; border: 1.5px solid color-mix(in srgb, var(--accent) 35%, var(--border)); scroll-margin-top: calc(var(--sticky-h, 56px) + 12px); }
+.mu-r-head { display: flex; align-items: center; gap: 12px; min-width: 0; }
+.mu-r-tile { width: 56px; height: 56px; border-radius: 16px; flex-shrink: 0; }
+.mu-r-tile .portrait-emoji { font-size: 1.7rem; }
+.mu-r-titles { flex: 1; min-width: 0; }
+.mu-r-title { margin: 0; font-size: 1.15rem; font-weight: 800; line-height: 1.3; }
+.mu-r-sub { margin: 2px 0 0; font-size: 0.86rem; color: var(--muted); }
+.mu-ai-badge { flex-shrink: 0; align-self: flex-start; }
+
+.mu-player { display: flex; align-items: center; gap: 12px; }
+.mu-play {
+  width: 56px; height: 56px; border-radius: 50%; border: 0; flex-shrink: 0;
+  background: var(--accent-grad); color: #fff; font-size: 1.3rem; box-shadow: 0 8px 18px rgba(91, 91, 214, 0.32);
+}
+.mu-play.is-playing { font-size: 1.05rem; }
+.mu-player-line { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+.mu-time { font-size: 0.82rem; color: var(--muted); font-variant-numeric: tabular-nums; text-align: right; margin-top: -6px; }
+
+.mu-karaoke {
+  display: flex; flex-direction: column; gap: 2px; padding: 10px; border-radius: var(--r-md);
+  background: var(--tint); max-height: 46vh; overflow-y: auto; overscroll-behavior: contain;
+}
+.mu-k-section { margin: 10px 4px 2px; font-size: 0.76rem; font-weight: 800; color: var(--accent-strong); letter-spacing: 0.02em; }
+.mu-k-section:first-child { margin-top: 2px; }
+.mu-k-line {
+  display: block; width: 100%; text-align: left; min-height: 44px; padding: 8px 10px; margin: 0;
+  border: 0; border-radius: 12px; background: transparent; color: var(--text-2);
+  font-size: 1.02rem; line-height: 1.55; word-break: keep-all; transition: background var(--t-fast), color var(--t-fast), transform var(--t-fast);
+}
+.mu-k-line.is-static { cursor: default; }
+.mu-k-line.is-past { color: var(--faint); }
+.mu-k-line.is-active { background: var(--surface); color: var(--text); font-weight: 800; transform: scale(1.01); box-shadow: var(--shadow-sm); }
+.mu-k-word.is-sung { color: var(--accent-strong); }
+.mu-k-word.is-now { background: color-mix(in srgb, var(--accent) 18%, transparent); border-radius: 4px; }
+.mu-karaoke .hint { margin: 8px 4px 2px; }
+
+.mu-r-actions .btn { min-height: 52px; }
+.mu-suggest blockquote { margin: 4px 0 0; }
+
+.mu-songs .row-item { padding: 6px 6px 6px 12px; }
+.mu-song-open { background: none; border: 0; font: inherit; text-align: left; padding: 4px 0; cursor: pointer; }
+.mu-song-open:disabled { cursor: not-allowed; opacity: 0.6; }
+
+/* 넓은 화면 */
+@media (min-width: 720px) {
+  .mu-vocal-grid { grid-template-columns: repeat(4, 1fr); }
+  .mu-karaoke { max-height: 380px; }
+}
+
+@media (prefers-color-scheme: dark) {
+  .mu-vocal { color: #1f2333; }
+  .mu-vocal-mine { color: var(--text); }
+  .mu-exp { background: #3b2f0c; color: #fcd34d; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mu-k-line, .mu-vocal { transition: none; }
+  .mu-k-line.is-active { transform: none; }
+}
+
+/* row-title / row-sub are spans inside buttons here → make them stack like app.css's div rows */
+.mu-voice-row .row-title, .mu-voice-row .row-sub, .mu-song-open .row-title, .mu-song-open .row-sub { display: block; }
+.mu-song-open .row-main { min-width: 0; }
+
+/* ── in-app engine UI ── */
+.mu-presets { display: flex; flex-wrap: wrap; gap: 8px; }
+.mu-preset { min-height: 44px; }
+.mu-key { display: flex; align-items: center; gap: 10px; }
+.mu-key-btn { min-height: 44px; min-width: 88px; }
+.mu-key-value { flex: 1; text-align: center; font-weight: 800; color: var(--accent-strong); font-variant-numeric: tabular-nums; }
+.mu-topic { margin-top: -4px; }
+.mu-tabs .segmented { width: 100%; }
+.mu-voice-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+.mu-voice-grid > .row-list, .mu-voice-grid > .mu-mine-empty, .mu-voice-grid > .hint { grid-column: 1 / -1; }
+.mu-vcard {
+  position: relative; display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 8px 6px 10px; min-height: 44px;
+  border-radius: var(--r-lg); border: 2px solid transparent; background: var(--surface); color: var(--text); text-align: center;
+  box-shadow: var(--shadow-sm); transition: transform var(--t-fast), border-color var(--t-fast);
+}
+.mu-vcard:active { transform: scale(0.98); }
+.mu-vcard.is-active { border-color: var(--accent-strong); box-shadow: 0 0 0 4px var(--ring); }
+.mu-vcard.is-active::after {
+  content: '✓'; position: absolute; top: 6px; right: 6px; z-index: 3; width: 22px; height: 22px; border-radius: 50%;
+  display: grid; place-items: center; background: var(--accent-strong); color: #fff; font-size: 0.75rem; font-weight: 900;
+}
+.mu-vcard-portrait { width: 64px; height: 64px; border-radius: 50%; }
+.mu-vcard-portrait .portrait-emoji { font-size: 2rem; }
+.mu-vcard-name { font-weight: 800; font-size: 0.95rem; line-height: 1.25; }
+.mu-vcard-desc { font-size: 0.74rem; line-height: 1.3; color: var(--muted); display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.mu-vocal-note { margin: 0; }
+.mu-adv-sum { cursor: pointer; font-weight: 800; min-height: 44px; display: flex; align-items: center; }
+.mu-switch { display: flex; align-items: flex-start; gap: 12px; cursor: pointer; min-height: 44px; }
+.mu-switch-input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+.mu-switch-ui { flex-shrink: 0; width: 48px; height: 28px; border-radius: 999px; background: var(--border-strong); position: relative; margin-top: 2px; transition: background var(--t-fast); }
+.mu-switch-ui::after { content: ''; position: absolute; top: 3px; left: 3px; width: 22px; height: 22px; border-radius: 50%; background: #fff; box-shadow: 0 1px 3px rgba(0,0,0,.25); transition: transform var(--t-fast); }
+.mu-switch-input:checked + .mu-switch-ui { background: var(--accent-strong); }
+.mu-switch-input:checked + .mu-switch-ui::after { transform: translateX(20px); }
+.mu-switch-input:focus-visible + .mu-switch-ui { box-shadow: 0 0 0 4px var(--ring); }
+.mu-switch-text { display: flex; flex-direction: column; gap: 2px; line-height: 1.45; }
+.mu-switch-text small { color: var(--muted); }
+.mu-engine-slot:empty { display: none; }
+.mu-stages { display: flex; gap: 6px; margin: 0 0 6px; padding: 0; list-style: none; font-size: 0.76rem; font-weight: 800; color: var(--faint); }
+.mu-stages li { flex: 1; text-align: center; padding: 2px 0; border-radius: 999px; background: var(--tint); }
+.mu-stages li.is-now { color: #fff; background: var(--accent-strong); }
+.mu-stages li.is-done { color: var(--accent-strong); }
+.mu-notes { overflow-x: auto; padding: 6px 2px; border-radius: var(--r-md); background: var(--tint); }
+.mu-notes svg { display: block; }
+.mu-nv-bar { stroke: var(--border); stroke-width: 1; }
+.mu-nv-note { fill: var(--accent-strong); opacity: 0.85; }
+.mu-nv-syl { font-size: 9px; fill: var(--text-2); }
+.mu-notes-btn { align-self: flex-start; min-height: 44px; }

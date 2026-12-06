@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>엔진 테스트 — 목소리 스튜디오</title>
+<style>
+  body { font: 15px/1.5 system-ui, -apple-system, sans-serif; margin: 0; padding: 12px; padding-bottom: env(safe-area-inset-bottom); background: #f6f6f8; color: #222; }
+  @media (prefers-color-scheme: dark) { body { background: #16161a; color: #eee; } section { background: #222228 !important; } }
+  h1 { font-size: 18px; margin: 4px 0 8px; }
+  section { background: #fff; border-radius: 10px; padding: 10px 12px; margin: 10px 0; }
+  button { font: inherit; min-height: 40px; padding: 6px 12px; margin: 3px 4px 3px 0; border-radius: 8px; border: 1px solid #888; background: #eee; color: #111; }
+  button:disabled { opacity: .5; }
+  progress { width: 100%; height: 14px; }
+  pre { white-space: pre-wrap; word-break: break-word; font-size: 12px; max-height: 320px; overflow: auto; background: rgba(127,127,127,.12); padding: 8px; border-radius: 6px; }
+  .row { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin: 4px 0; font-size: 13px; }
+  .row audio { height: 32px; max-width: 100%; }
+  .ok { color: #1a7f37; } .bad { color: #c62828; }
+  textarea { width: 100%; box-sizing: border-box; font-size: 16px; min-height: 52px; }
+</style>
+</head>
+<body>
+<h1>엔진 테스트 <small id="ver"></small></h1>
+<section>
+  <div id="caps" class="row"></div>
+  <div id="stat" class="row"></div>
+  <progress id="prog" max="1" value="0"></progress>
+  <div class="row">
+    <button id="bInit">1. init</button>
+    <button id="bDl">2. 모델 받기</button>
+    <button id="bWarm">3. 세션 로드</button>
+    <button id="bAll">전체 테스트 실행</button>
+    <button id="bRm">모델 삭제</button>
+    <button id="bClear">합성 캐시 비우기</button>
+  </div>
+  <div class="row">EP: <b id="ep">-</b> &nbsp; SW: <b id="sw">-</b> &nbsp; online: <b id="online">-</b></div>
+</section>
+<section>
+  <textarea id="text">안녕하세요. 오늘은 날씨가 정말 좋네요. 같이 산책하러 갈까요?</textarea>
+  <div class="row"><button id="bStyles">10개 목소리 합성</button><button id="bFx">효과 테스트</button><button id="bConv">3줄 대화 렌더</button><button id="bMp3">MP3 변환</button><button id="bParity">파이썬 기준과 비교</button></div>
+  <div id="out"></div>
+</section>
+<section><pre id="log"></pre></section>
+<script type="module">
+import { engine } from '../js/engine/index.js';
+
+const $ = (id) => document.getElementById(id);
+const log = (...a) => { const s = a.map((x) => (typeof x === 'string' ? x : JSON.stringify(x))).join(' '); $('log').textContent += s + '\n'; $('log').scrollTop = 1e9; console.log(s); };
+const params = new URLSearchParams(location.search);
+const results = window.__results = { steps: {}, errors: [] };
+const st = () => engine.backends.supertonic;
+let lastConv = null;
+
+function row(label, blob, extra = '') {
+  const d = document.createElement('div'); d.className = 'row';
+  const b = document.createElement('b'); b.textContent = label; d.append(b);
+  if (blob) { const a = document.createElement('audio'); a.controls = true; a.src = typeof blob === 'string' ? blob : URL.createObjectURL(blob); d.append(a); }
+  const s = document.createElement('span'); s.textContent = extra; d.append(s);
+  $('out').append(d);
+}
+
+async function step(name, fn) {
+  const t0 = performance.now();
+  try {
+    const r = await fn();
+    results.steps[name] = { ok: true, ms: Math.round(performance.now() - t0), ...(r || {}) };
+    log(`✔ ${name}`, results.steps[name]);
+    return r;
+  } catch (e) {
+    results.steps[name] = { ok: false, ms: Math.round(performance.now() - t0), error: String(e?.message || e) };
+    results.errors.push(name + ': ' + (e?.message || e));
+    log(`✘ ${name}`, String(e?.stack || e));
+    throw e;
+  }
+}
+
+function refreshStatus(s = engine.status()) {
+  $('stat').textContent = `supertonic: ${s.supertonic.state} ${(s.supertonic.progress * 100 | 0)}% · clone: ${s.cloneLocal.state} · eleven: ${s.eleven.state} · device: ${s.device.state}(${s.device.koreanVoices}) · busy: ${s.busy}`;
+  $('prog').value = s.supertonic.progress || 0;
+  $('online').textContent = navigator.onLine;
+}
+
+async function registerSW() {
+  if (!('serviceWorker' in navigator)) { $('sw').textContent = '미지원'; return; }
+  try {
+    const reg = await navigator.serviceWorker.register('../sw.js', { scope: '../' });
+    await navigator.serviceWorker.ready;
+    $('sw').textContent = navigator.serviceWorker.controller ? '제어 중' : '설치됨(새로고침 후 제어)';
+    results.sw = { scope: reg.scope, controlled: !!navigator.serviceWorker.controller };
+  } catch (e) { $('sw').textContent = '실패: ' + e.message; }
+}
+
+async function doInit() {
+  return step('init', async () => {
+    await engine.init();
+    if (params.get('ep')) { await engine.settings.set({ supertonicBackend: params.get('ep') }); await engine.models.status('supertonic'); }
+    engine.on('status', refreshStatus);
+    refreshStatus();
+    const caps = engine.capabilities();
+    $('caps').textContent = 'capabilities: ' + JSON.stringify(caps);
+    return { caps, status: engine.status(), cloneLoaded: typeof engine.clone.createLocal === 'function', aiLoaded: typeof engine.ai.writeScript === 'function', recorderLoaded: typeof engine.recorder.start === 'function' };
+  });
+}
+
+async function doDownload() {
+  return step('download', async () => {
+    const t0 = performance.now(); let last = 0;
+    const r = await engine.models.download('supertonic', (p) => {
+      $('prog').value = p.total ? p.loaded / p.total : 0;
+      if (performance.now() - last > 1500) { last = performance.now(); log(`  ↓ ${(p.loaded / 1e6).toFixed(1)} / ${(p.total / 1e6).toFixed(1)} MB ${p.file}`); }
+    });
+    const est = await engine.models.estimate();
+    return { totalMB: +(r.total / 1e6).toFixed(1), sec: +((performance.now() - t0) / 1000).toFixed(1), state: r.state, usageMB: +(est.usage / 1e6).toFixed(1), quotaMB: +(est.quota / 1e6).toFixed(0), persisted: est.persisted };
+  });
+}
+
+async function doWarm() {
+  return step('warmup', async () => { const info = await st().warmup(); $('ep').textContent = info.ep; return info; });
+}
+
+async function doStyles() {
+  const text = $('text').value;
+  const per = [];
+  await step('styles', async () => {
+    for (const style of st().styles) {
+      const t0 = performance.now();
+      const raw = await st().synthesize(text, { engine: 'supertonic', style }, { speed: 1, quality: 'normal' });
+      const ms = performance.now() - t0;
+      const dur = raw.pcm.length / raw.sampleRate;
+      let pk = 0, e = 0; for (const v of raw.pcm) { pk = Math.max(pk, Math.abs(v)); e += v * v; }
+      const r = await engine.synthesize({ text, voice: { engine: 'supertonic', style }, spec: { speed: 1 } }, { useCache: false });
+      per.push({ style, audioSec: +dur.toFixed(2), synthMs: Math.round(ms), rtf: +(ms / 1000 / dur).toFixed(3), peak: +pk.toFixed(3), rms: +Math.sqrt(e / raw.pcm.length).toFixed(4), detail: raw.ms && Object.fromEntries(Object.entries(raw.ms).map(([k, v]) => [k, Math.round(v)])) });
+      row(style, r.blob, `${dur.toFixed(2)}s · ${Math.round(ms)}ms · RTF ${(ms / 1000 / dur).toFixed(2)}`);
+    }
+    const rtfs = per.map((p) => p.rtf).sort((a, b) => a - b);
+    return { ep: st().info()?.ep, medianRTF: rtfs[rtfs.length >> 1], per };
+  });
+}
+
+const FX = [
+  ['pitch +4 / speed 1.2', { pitch: 4, speed: 1.2 }],
+  ['pitch -5 (giant)', { pitch: -5 }],
+  ['warmth+6 brightness+5', { effects: { warmth: 6, brightness: 5 } }],
+  ['vibrato .8 + tremolo .6', { effects: { vibrato: 0.8, tremolo: 0.6 } }],
+  ['reverb .8', { effects: { reverb: 0.8 } }],
+  ['echo .7', { effects: { echo: 0.7 } }],
+  ['chorus .9', { effects: { chorus: 0.9 } }],
+  ['telephone', { effects: { telephone: true } }],
+  ['radio', { effects: { radio: true } }],
+  ['robot', { effects: { robot: true } }],
+  ['whisper', { effects: { whisper: true } }],
+  ['volume 0.5', { volume: 0.5 }],
+  ['speed 0.75', { speed: 0.75 }],
+  ['pitch +5 formant-preserving', { pitch: 5, formant: true }],
+  ['pitch -4 formant-preserving', { pitch: -4, formant: true }],
+];
+
+async function doFx() {
+  const text = '이 목소리에 효과를 입혀 볼게요.';
+  const per = [];
+  await step('effects', async () => {
+    const base = await engine.synthesize({ text, voice: { engine: 'supertonic', style: 'M1' }, spec: {} }, { useCache: false });
+    const baseSec = base.durationMs / 1000;
+    for (const [label, spec] of FX) {
+      const t0 = performance.now();
+      const r = await engine.synthesize({ text, voice: { engine: 'supertonic', style: 'M1' }, spec }, { useCache: false });
+      const pcm = (await decode(r.blob));
+      let pk = 0, e = 0; for (const v of pcm) { pk = Math.max(pk, Math.abs(v)); e += v * v; }
+      per.push({ label, sec: +(r.durationMs / 1000).toFixed(2), ratioToBase: +((r.durationMs / 1000) / baseSec).toFixed(2), peak: +pk.toFixed(3), rmsDb: +(20 * Math.log10(Math.sqrt(e / pcm.length))).toFixed(1), ms: Math.round(performance.now() - t0) });
+      row(label, r.blob, `${(r.durationMs / 1000).toFixed(2)}s`);
+    }
+    // style mix + Korean normalisation
+    const mixT0 = performance.now();
+    const mx = await engine.synthesize({ text: '오후 3시 30분에 사과 5개를 샀어요. AI 덕분이죠.', voice: { engine: 'supertonic', style: 'F1', mix: { F1: 0.6, F3: 0.4 } }, spec: {} }, { useCache: false });
+    row('mix F1:.6+F3:.4 + 숫자', mx.blob, `${(mx.durationMs / 1000).toFixed(2)}s`);
+    const pure = await engine.synthesize({ text: '오후 3시 30분에 사과 5개를 샀어요. AI 덕분이죠.', voice: { engine: 'supertonic', style: 'F1' }, spec: {} }, { useCache: false });
+    const a = await decode(mx.blob), b = await decode(pure.blob);
+    let diff = 0; for (let i = 0; i < Math.min(a.length, b.length); i++) diff += Math.abs(a[i] - b[i]);
+    return { baseSec: +baseSec.toFixed(2), per, mix: { sec: +(mx.durationMs / 1000).toFixed(2), pureSec: +(pure.durationMs / 1000).toFixed(2), differsFromPure: diff > 1, ms: Math.round(performance.now() - mixT0) } };
+  });
+}
+
+async function decode(blob) {
+  const ab = await blob.arrayBuffer();
+  const v = new DataView(ab); const n = (ab.byteLength - 44) / 2; const out = new Float32Array(n);
+  for (let i = 0; i < n; i++) out[i] = v.getInt16(44 + i * 2, true) / 32768;
+  return out;
+}
+
+async function doConv() {
+  await step('conversation', async () => {
+    const cast = [
+      { id: 'p1', name: '지민', voice: { engine: 'supertonic', style: 'F2' }, spec: { pitch: 1 } },
+      { id: 'p2', name: '아빠', voice: { engine: 'supertonic', style: 'M4' }, spec: { effects: { warmth: 3 } } },
+      { id: 'p3', name: '로봇', voice: { engine: 'supertonic', style: 'M1' }, spec: { effects: { robot: true } } },
+    ];
+    const lines = [
+      { id: 'm1', castId: 'p1', text: '아빠, 오늘 저녁은 뭐 먹어요?', pauseAfterMs: 400 },
+      { id: 'm2', castId: 'p2', text: '음, 지민이가 좋아하는 김치볶음밥 어때?', pauseAfterMs: 600 },
+      { id: 'm3', castId: 'p3', text: '요리 준비를 시작합니다. 삐빅.', pauseAfterMs: 300 },
+    ];
+    const prog = [];
+    const t0 = performance.now();
+    const c = await engine.renderConversation({ cast, lines }, (p) => prog.push(p));
+    const ms = performance.now() - t0;
+    lastConv = c;
+    // checks: monotonic, gaps == pauseAfterMs, each segment length == its own wav length
+    let mono = true, durMatch = true, gapOk = true;
+    const segInfo = [];
+    for (let i = 0; i < c.segments.length; i++) {
+      const s = c.segments[i];
+      if (s.endMs <= s.startMs || (i && s.startMs < c.segments[i - 1].endMs)) mono = false;
+      const segBlob = await (await fetch(s.url)).blob();
+      const segSec = (segBlob.size - 44) / 2 / c.sampleRate;
+      const diff = Math.abs((s.endMs - s.startMs) - segSec * 1000);
+      if (diff > 1) durMatch = false;
+      if (i) { const gap = s.startMs - c.segments[i - 1].endMs; if (Math.abs(gap - lines[i - 1].pauseAfterMs) > 1) gapOk = false; }
+      segInfo.push({ ...s, url: undefined, segWavMs: +(segSec * 1000).toFixed(1) });
+    }
+    const totalOk = Math.abs(c.segments.at(-1).endMs - c.durationMs) <= 1;
+    row('대화', c.blob, `${(c.durationMs / 1000).toFixed(2)}s, ${Math.round(ms)}ms`);
+    // second render must hit the cache
+    const t1 = performance.now();
+    await engine.renderConversation({ cast, lines });
+    const cachedMs = Math.round(performance.now() - t1);
+    return { durationMs: Math.round(c.durationMs), renderMs: Math.round(ms), cachedRenderMs: cachedMs, monotonic: mono, segmentDurationsMatch: durMatch, gapsMatchPause: gapOk, endMatchesTotal: totalOk, progressEvents: prog.length, segments: segInfo };
+  });
+}
+
+async function doMp3() {
+  await step('mp3', async () => {
+    if (!lastConv) await doConv();
+    const t0 = performance.now();
+    const mp3 = await engine.toMp3(lastConv.blob);
+    const ms = performance.now() - t0;
+    const head = new Uint8Array(await mp3.slice(0, 4).arrayBuffer());
+    const isMp3 = (head[0] === 0xff && (head[1] & 0xe0) === 0xe0) || (head[0] === 0x49 && head[1] === 0x44 && head[2] === 0x33);
+    // decode the mp3 back to check its duration
+    const ctx = new OfflineAudioContext(1, 1, 44100);
+    const buf = await ctx.decodeAudioData(await mp3.arrayBuffer());
+    row('MP3', mp3, `${(mp3.size / 1024).toFixed(0)} KB`);
+    return { type: mp3.type, bytes: mp3.size, wavBytes: lastConv.blob.size, encodeMs: Math.round(ms), frameSync: isMp3, decodedSec: +buf.duration.toFixed(2), wavSec: +(lastConv.durationMs / 1000).toFixed(2) };
+  });
+}
+
+async function doParity() {
+  await step('parity', async () => {
+    const res = await fetch('/__ref/parity.json');
+    if (!res.ok) throw new Error('기준 데이터 없음 (/__ref/parity.json — 개발 서버에서만)');
+    const ref = await res.json();
+    const out = [];
+    for (const c of ref.cases) {
+      const r = await st().synthesize(c.text, { engine: 'supertonic', style: c.style }, { speed: c.speed / 1.05, quality: 'normal', seed: c.seed });
+      const refPcm = new Float32Array(await (await fetch('/__ref/' + c.file)).arrayBuffer());
+      const n = Math.min(refPcm.length, r.pcm.length);
+      let se = 0, sn = 0, md = 0;
+      for (let i = 0; i < n; i++) { const d = refPcm[i] - r.pcm[i]; se += d * d; sn += refPcm[i] * refPcm[i]; md = Math.max(md, Math.abs(d)); }
+      out.push({ style: c.style, refLen: refPcm.length, len: r.pcm.length, snrDb: +(10 * Math.log10(sn / Math.max(se, 1e-20))).toFixed(1), maxAbsDiff: +md.toExponential(2) });
+    }
+    return { ep: st().info()?.ep, cases: out };
+  });
+}
+
+$('ver').textContent = 'engine ' + engine.version;
+$('bInit').onclick = () => doInit();
+$('bDl').onclick = () => doDownload();
+$('bWarm').onclick = () => doWarm();
+$('bStyles').onclick = () => doStyles();
+$('bFx').onclick = () => doFx();
+$('bConv').onclick = () => doConv();
+$('bMp3').onclick = () => doMp3();
+$('bParity').onclick = () => doParity();
+$('bRm').onclick = async () => { await engine.models.remove('supertonic'); log('removed'); };
+$('bClear').onclick = async () => { await engine.cache.clear(); log('cache cleared'); };
+$('bAll').onclick = runAll;
+addEventListener('online', () => refreshStatus()); addEventListener('offline', () => refreshStatus());
+
+async function runAll() {
+  results.done = false;
+  try {
+    await doInit();
+    if (engine.status().supertonic.state !== 'ready' && params.get('nodownload') !== '1') await doDownload();
+    await doWarm();
+    if (params.get('parity') !== '0') await doParity().catch(() => {});
+    await doStyles();
+    await doFx();
+    await doConv();
+    await doMp3();
+  } catch (e) { /* recorded */ }
+  results.done = true;
+  log('DONE', results.errors.length ? 'errors: ' + results.errors.join(' | ') : 'all ok');
+}
+
+await registerSW();
+if (params.get('auto') === '1') runAll();
+</script>
+</body>
+</html>

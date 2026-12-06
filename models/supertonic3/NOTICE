@@ -1,0 +1,26 @@
+Supertonic 3 — model files in this folder
+==========================================
+Source:   https://huggingface.co/Supertone/supertonic-3  (Supertone Inc.)
+License:  BigScience Open RAIL-M (see LICENSE in this folder). Sample/inference code that this app's
+          worker follows: https://github.com/supertone-inc/supertonic (MIT).
+
+Modifications made for this app (a "Derivative of the Model" under the license):
+  - duration_predictor.onnx : unchanged (fp32)
+  - text_encoder.onnx       : weights stored as float16, decoded to float32 at load (Cast nodes)
+  - vector_estimator.onnx   : Conv/MatMul weights stored as block-wise int8 (32 input channels per
+  - vocoder.onnx              block, fp16 scales), decoded to float32 at load; activations stay fp32
+  - tts.json, unicode_indexer.json, voice_styles/*.json : unchanged
+  Purpose: smaller download for phones (~120 MB instead of ~400 MB). Objective comparison against the
+  original fp32 models (same noise seed, 10 voices x 4 Korean sentences): identical durations, harmonic-
+  to-noise ratio and high-band energy unchanged (|diff| <= 0.05 dB).
+
+Use restrictions (Attachment A of the license) apply to everyone who uses this app or these files.
+In short, you may NOT use the model or its outputs to: break laws; harm minors; spread false information
+to harm others; disclose personal information to harm someone; publish generated content without clearly
+saying it is machine generated; defame or harass; impersonate anyone (deepfakes) without consent;
+make fully automated decisions that hurt someone's legal rights; discriminate; exploit vulnerable groups;
+give medical advice; or support justice / law-enforcement / immigration profiling.
+
+한국어 요약: 이 폴더의 음성 모델은 Supertone 의 Supertonic 3 (OpenRAIL-M 라이선스) 를 휴대폰용으로 압축한
+것입니다. 만든 음성은 "AI(기계)로 생성한 음성"임을 밝히고 써야 하며, 동의 없는 사칭(딥페이크)·명예훼손·괴롭힘·
+허위정보로 남을 해치는 일·불법 행위 등에는 사용할 수 없습니다. 자세한 조건은 LICENSE 를 보세요.

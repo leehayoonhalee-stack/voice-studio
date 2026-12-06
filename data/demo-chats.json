@@ -1,0 +1,1134 @@
+{
+ "chats": [
+  {
+   "id": "chat_demo1",
+   "title": "할머니와 손자의 저녁",
+   "cast": [
+    {
+     "id": "p_demo1_grandma",
+     "name": "순자 할머니",
+     "emoji": "🌾",
+     "color": "#F9FBE7",
+     "templateId": "f-60s-malsun",
+     "voice": {
+      "engine": "supertonic",
+      "style": "F2",
+      "mix": {
+       "F2": 0.45,
+       "F5": 0.35,
+       "F3": 0.2
+      }
+     },
+     "spec": {
+      "speed": 0.88,
+      "pitch": 0,
+      "volume": 1,
+      "quality": "normal",
+      "effects": {
+       "warmth": 0,
+       "brightness": 0,
+       "vibrato": 0,
+       "tremolo": 0,
+       "reverb": 0,
+       "echo": 0,
+       "chorus": 0,
+       "telephone": false,
+       "radio": false,
+       "robot": false,
+       "whisper": false,
+       "polish": true
+      },
+      "prosody": {
+       "pauseScale": 1.35,
+       "pauseJitter": 0.22,
+       "speedJitter": 0.035,
+       "finalLengthening": 0.1,
+       "questionLift": true,
+       "breath": 0.5,
+       "phraseChunking": true
+      }
+     }
+    },
+    {
+     "id": "p_demo1_boy",
+     "name": "도윤",
+     "emoji": "👦",
+     "color": "#D6F0FF",
+     "templateId": "m-child-doyun",
+     "voice": {
+      "engine": "supertonic",
+      "style": "F2",
+      "mix": {
+       "F2": 0.5,
+       "F1": 0.3,
+       "M3": 0.2
+      }
+     },
+     "spec": {
+      "speed": 1.03,
+      "pitch": 2,
+      "volume": 1,
+      "quality": "normal",
+      "effects": {
+       "warmth": 0,
+       "brightness": 0,
+       "vibrato": 0,
+       "tremolo": 0,
+       "reverb": 0,
+       "echo": 0,
+       "chorus": 0,
+       "telephone": false,
+       "radio": false,
+       "robot": false,
+       "whisper": false,
+       "polish": true
+      },
+      "prosody": {
+       "pauseScale": 0.77,
+       "pauseJitter": 0.22,
+       "speedJitter": 0.04,
+       "finalLengthening": 0.04,
+       "questionLift": true,
+       "breath": 0.0,
+       "phraseChunking": true
+      }
+     }
+    },
+    {
+     "id": "p_demo1_mom",
+     "name": "엄마",
+     "emoji": "🏃‍♀️",
+     "color": "#FCE4EC",
+     "templateId": "f-30s-hyejin",
+     "voice": {
+      "engine": "supertonic",
+      "style": "F1",
+      "mix": {
+       "F1": 0.45,
+       "F4": 0.35,
+       "F3": 0.2
+      }
+     },
+     "spec": {
+      "speed": 1.05,
+      "pitch": 0,
+      "volume": 1,
+      "quality": "normal",
+      "effects": {
+       "warmth": 0,
+       "brightness": -1,
+       "vibrato": 0,
+       "tremolo": 0,
+       "reverb": 0,
+       "echo": 0,
+       "chorus": 0,
+       "telephone": false,
+       "radio": false,
+       "robot": false,
+       "whisper": false,
+       "polish": true
+      },
+      "prosody": {
+       "pauseScale": 0.85,
+       "pauseJitter": 0.22,
+       "speedJitter": 0.035,
+       "finalLengthening": 0.05,
+       "questionLift": true,
+       "breath": 0.5,
+       "phraseChunking": true
+      }
+     }
+    }
+   ],
+   "lines": [
+    {
+     "id": "m_demo1_1",
+     "castId": "p_demo1_grandma",
+     "text": "도윤아, 손 씻고 오너라. 국이 식겠다.",
+     "pauseAfterMs": 450
+    },
+    {
+     "id": "m_demo1_2",
+     "castId": "p_demo1_boy",
+     "text": "할머니, 오늘 공룡 그림 그렸어! 식탁에 놓아도 돼?",
+     "pauseAfterMs": 350
+    },
+    {
+     "id": "m_demo1_3",
+     "castId": "p_demo1_mom",
+     "text": "밥 먹을 자리는 남겨 줘야지. 엄마 옆에 세워 둘까?",
+     "pauseAfterMs": 400
+    },
+    {
+     "id": "m_demo1_4",
+     "castId": "p_demo1_boy",
+     "text": "이건 할머니 공룡이야. 다른 공룡한테 밥을 나눠 줘.",
+     "pauseAfterMs": 500
+    },
+    {
+     "id": "m_demo1_5",
+     "castId": "p_demo1_grandma",
+     "text": "허허, 그럼 이 공룡도 된장국을 좋아하겠구나.",
+     "pauseAfterMs": 500
+    },
+    {
+     "id": "m_demo1_6",
+     "castId": "p_demo1_mom",
+     "text": "어머니 닮아서 앞치마까지 그렸네. 색깔도 똑같아요.",
+     "pauseAfterMs": 350
+    },
+    {
+     "id": "m_demo1_7",
+     "castId": "p_demo1_boy",
+     "text": "내일은 엄마 공룡도 그려 줄게. 가방은 무슨 색으로 해?",
+     "pauseAfterMs": 300
+    },
+    {
+     "id": "m_demo1_8",
+     "castId": "p_demo1_mom",
+     "text": "가방 대신 커다란 우산을 그려 줘. 우리 셋 다 들어가게.",
+     "pauseAfterMs": 550
+    },
+    {
+     "id": "m_demo1_9",
+     "castId": "p_demo1_grandma",
+     "text": "그거 좋지. 비 오는 날에도 같이 장 보러 가자꾸나.",
+     "pauseAfterMs": 500
+    },
+    {
+     "id": "m_demo1_10",
+     "castId": "p_demo1_boy",
+     "text": "좋아! 그럼 오늘 밥은 내가 제일 먼저 다 먹을 거야.",
+     "pauseAfterMs": 700
+    }
+   ],
+   "updatedAt": "2026-12-06T00:00:00.000Z"
+  },
+  {
+   "id": "chat_demo2",
+   "title": "카페 알바 첫날",
+   "cast": [
+    {
+     "id": "p_demo2_rookie",
+     "name": "민재",
+     "emoji": "📚",
+     "color": "#E1F5FE",
+     "templateId": "m-20s-hyunwoo",
+     "voice": {
+      "engine": "supertonic",
+      "style": "M1",
+      "mix": {
+       "M1": 0.7,
+       "M4": 0.3
+      }
+     },
+     "spec": {
+      "speed": 1.0,
+      "pitch": 1,
+      "volume": 1,
+      "quality": "normal",
+      "effects": {
+       "warmth": 0,
+       "brightness": 0,
+       "vibrato": 0,
+       "tremolo": 0,
+       "reverb": 0,
+       "echo": 0,
+       "chorus": 0,
+       "telephone": false,
+       "radio": false,
+       "robot": false,
+       "whisper": false,
+       "polish": true
+      },
+      "prosody": {
+       "pauseScale": 0.95,
+       "pauseJitter": 0.22,
+       "speedJitter": 0.035,
+       "finalLengthening": 0.05,
+       "questionLift": true,
+       "breath": 0.5,
+       "phraseChunking": true
+      }
+     }
+    },
+    {
+     "id": "p_demo2_boss",
+     "name": "해진 사장",
+     "emoji": "☕",
+     "color": "#FFF3E0",
+     "templateId": "f-30s-eunji",
+     "voice": {
+      "engine": "supertonic",
+      "style": "F5",
+      "mix": {
+       "F5": 0.55,
+       "F2": 0.25,
+       "F3": 0.2
+      }
+     },
+     "spec": {
+      "speed": 0.88,
+      "pitch": 1,
+      "volume": 1,
+      "quality": "normal",
+      "effects": {
+       "warmth": 1,
+       "brightness": 0,
+       "vibrato": 0,
+       "tremolo": 0,
+       "reverb": 0,
+       "echo": 0,
+       "chorus": 0,
+       "telephone": false,
+       "radio": false,
+       "robot": false,
+       "whisper": false,
+       "polish": true
+      },
+      "prosody": {
+       "pauseScale": 1.1,
+       "pauseJitter": 0.22,
+       "speedJitter": 0.035,
+       "finalLengthening": 0.05,
+       "questionLift": true,
+       "breath": 0.5,
+       "phraseChunking": true
+      }
+     }
+    },
+    {
+     "id": "p_demo2_guest",
+     "name": "지은",
+     "emoji": "📸",
+     "color": "#FFE9D6",
+     "templateId": "f-20s-jessie",
+     "voice": {
+      "engine": "supertonic",
+      "style": "F2",
+      "mix": {
+       "F2": 0.5,
+       "F1": 0.3,
+       "F4": 0.2
+      }
+     },
+     "spec": {
+      "speed": 1.06,
+      "pitch": 0,
+      "volume": 1,
+      "quality": "normal",
+      "effects": {
+       "warmth": 0,
+       "brightness": -2,
+       "vibrato": 0,
+       "tremolo": 0,
+       "reverb": 0,
+       "echo": 0,
+       "chorus": 0,
+       "telephone": false,
+       "radio": false,
+       "robot": false,
+       "whisper": false,
+       "polish": true
+      },
+      "prosody": {
+       "pauseScale": 0.81,
+       "pauseJitter": 0.22,
+       "speedJitter": 0.035,
+       "finalLengthening": 0.05,
+       "questionLift": true,
+       "breath": 0.5,
+       "phraseChunking": true
+      }
+     }
+    }
+   ],
+   "lines": [
+    {
+     "id": "m_demo2_1",
+     "castId": "p_demo2_boss",
+     "text": "민재 씨, 첫 주문이에요. 천천히 해도 되니까 주문부터 들어 봐요.",
+     "pauseAfterMs": 400
+    },
+    {
+     "id": "m_demo2_2",
+     "castId": "p_demo2_guest",
+     "text": "아이스라테 한 잔 주세요. 얼음은 조금만 부탁드려요.",
+     "pauseAfterMs": 350
+    },
+    {
+     "id": "m_demo2_3",
+     "castId": "p_demo2_rookie",
+     "text": "네! 아이스라테 한 잔, 얼음은 자신 있게 조금이요.",
+     "pauseAfterMs": 500
+    },
+    {
+     "id": "m_demo2_4",
+     "castId": "p_demo2_guest",
+     "text": "자신 있는 얼음이요? 그럼 안 녹는 건가요?",
+     "pauseAfterMs": 600
+    },
+    {
+     "id": "m_demo2_5",
+     "castId": "p_demo2_boss",
+     "text": "우리 직원이 의욕이 조금 많아요. 얼음은 평범합니다.",
+     "pauseAfterMs": 450
+    },
+    {
+     "id": "m_demo2_6",
+     "castId": "p_demo2_rookie",
+     "text": "죄송합니다. 긴장하면 말이 먼저 나가서요.",
+     "pauseAfterMs": 400
+    },
+    {
+     "id": "m_demo2_7",
+     "castId": "p_demo2_guest",
+     "text": "괜찮아요. 저도 발표할 때 이름 대신 학번을 말한 적 있어요.",
+     "pauseAfterMs": 500
+    },
+    {
+     "id": "m_demo2_8",
+     "castId": "p_demo2_boss",
+     "text": "자, 컵은 여기 있고 우유는 냉장고 맨 위 칸이에요.",
+     "pauseAfterMs": 300
+    },
+    {
+     "id": "m_demo2_9",
+     "castId": "p_demo2_rookie",
+     "text": "라테 나왔습니다! 이번엔 빨대 방향도 확인했습니다.",
+     "pauseAfterMs": 400
+    },
+    {
+     "id": "m_demo2_10",
+     "castId": "p_demo2_guest",
+     "text": "맛있어요. 내일도 자신 있는 얼음으로 부탁해요.",
+     "pauseAfterMs": 650
+    },
+    {
+     "id": "m_demo2_11",
+     "castId": "p_demo2_boss",
+     "text": "단골 한 분 생겼네요. 첫날치고 아주 잘했어요.",
+     "pauseAfterMs": 500
+    },
+    {
+     "id": "m_demo2_12",
+     "castId": "p_demo2_rookie",
+     "text": "감사합니다! 내일은 제 이름도 자신 있게 말할게요.",
+     "pauseAfterMs": 800
+    }
+   ],
+   "updatedAt": "2026-12-06T00:00:00.000Z"
+  },
+  {
+   "id": "chat_demo3",
+   "title": "우주선 비상사태",
+   "cast": [
+    {
+     "id": "p_demo3_captain",
+     "name": "성민 선장",
+     "emoji": "🕵️",
+     "color": "#ECEFF1",
+     "templateId": "m-30s-dohyun",
+     "voice": {
+      "engine": "supertonic",
+      "style": "M2",
+      "mix": {
+       "M2": 0.85,
+       "M3": 0.15
+      }
+     },
+     "spec": {
+      "speed": 0.95,
+      "pitch": 0,
+      "volume": 1,
+      "quality": "normal",
+      "effects": {
+       "warmth": 0,
+       "brightness": -1,
+       "vibrato": 0,
+       "tremolo": 0,
+       "reverb": 0,
+       "echo": 0,
+       "chorus": 0,
+       "telephone": false,
+       "radio": false,
+       "robot": false,
+       "whisper": false,
+       "polish": true
+      },
+      "prosody": {
+       "pauseScale": 1.0,
+       "pauseJitter": 0.22,
+       "speedJitter": 0.035,
+       "finalLengthening": 0.05,
+       "questionLift": true,
+       "breath": 0.5,
+       "phraseChunking": true
+      }
+     }
+    },
+    {
+     "id": "p_demo3_pilot",
+     "name": "서현 조종사",
+     "emoji": "💼",
+     "color": "#E0F2F1",
+     "templateId": "f-20s-yujin",
+     "voice": {
+      "engine": "supertonic",
+      "style": "F4",
+      "mix": {
+       "F4": 0.7,
+       "F1": 0.3
+      }
+     },
+     "spec": {
+      "speed": 1.04,
+      "pitch": 0,
+      "volume": 1,
+      "quality": "normal",
+      "effects": {
+       "warmth": 0,
+       "brightness": -1,
+       "vibrato": 0,
+       "tremolo": 0,
+       "reverb": 0,
+       "echo": 0,
+       "chorus": 0,
+       "telephone": false,
+       "radio": false,
+       "robot": false,
+       "whisper": false,
+       "polish": true
+      },
+      "prosody": {
+       "pauseScale": 0.85,
+       "pauseJitter": 0.15,
+       "speedJitter": 0.02,
+       "finalLengthening": 0.03,
+       "questionLift": true,
+       "breath": 0.45,
+       "phraseChunking": true
+      }
+     }
+    },
+    {
+     "id": "p_demo3_ai",
+     "name": "AI 아리",
+     "emoji": "🟠",
+     "color": "#FBEBDD",
+     "templateId": "fx-claude",
+     "voice": {
+      "engine": "supertonic",
+      "style": "F3",
+      "mix": {
+       "F3": 0.65,
+       "M4": 0.35
+      }
+     },
+     "spec": {
+      "speed": 0.94,
+      "pitch": 0,
+      "volume": 1,
+      "quality": "normal",
+      "effects": {
+       "warmth": 1,
+       "brightness": 0,
+       "vibrato": 0,
+       "tremolo": 0,
+       "reverb": 0,
+       "echo": 0,
+       "chorus": 0,
+       "telephone": false,
+       "radio": false,
+       "robot": false,
+       "whisper": false,
+       "polish": true
+      }
+     }
+    },
+    {
+     "id": "p_demo3_robot",
+     "name": "정비 로봇 볼트",
+     "emoji": "🤖",
+     "color": "#E0E0E0",
+     "templateId": "fx-robot",
+     "voice": {
+      "engine": "supertonic",
+      "style": "F4",
+      "mix": {
+       "F4": 0.5,
+       "M4": 0.5
+      }
+     },
+     "spec": {
+      "speed": 0.95,
+      "pitch": 1,
+      "volume": 1,
+      "quality": "normal",
+      "effects": {
+       "warmth": 1,
+       "brightness": -1,
+       "vibrato": 0,
+       "tremolo": 0,
+       "reverb": 0,
+       "echo": 0,
+       "chorus": 0,
+       "telephone": false,
+       "radio": false,
+       "robot": true,
+       "whisper": false,
+       "polish": true
+      }
+     }
+    }
+   ],
+   "lines": [
+    {
+     "id": "m_demo3_1",
+     "castId": "p_demo3_ai",
+     "text": "주의하십시오. 왼쪽 추진기의 출력이 감소하고 있습니다.",
+     "pauseAfterMs": 350
+    },
+    {
+     "id": "m_demo3_2",
+     "castId": "p_demo3_captain",
+     "text": "서현, 수동 조종으로 전환해요. 아리, 남은 시간을 알려 줘.",
+     "pauseAfterMs": 300
+    },
+    {
+     "id": "m_demo3_3",
+     "castId": "p_demo3_pilot",
+     "text": "수동 조종 전환했습니다. 앞쪽에 작은 운석들이 보여요.",
+     "pauseAfterMs": 350
+    },
+    {
+     "id": "m_demo3_4",
+     "castId": "p_demo3_ai",
+     "text": "현재 속도로는 사십 초 뒤 운석 지대를 통과합니다.",
+     "pauseAfterMs": 300
+    },
+    {
+     "id": "m_demo3_5",
+     "castId": "p_demo3_robot",
+     "text": "정비 통로에 도착했습니다. 느슨해진 전력 연결부를 발견했습니다.",
+     "pauseAfterMs": 400
+    },
+    {
+     "id": "m_demo3_6",
+     "castId": "p_demo3_captain",
+     "text": "볼트, 연결부를 고정해. 서현은 오른쪽으로 조금만 틀어요.",
+     "pauseAfterMs": 250
+    },
+    {
+     "id": "m_demo3_7",
+     "castId": "p_demo3_pilot",
+     "text": "오른쪽으로 수정합니다. 선장님, 흔들릴 수 있으니 꽉 잡으세요!",
+     "pauseAfterMs": 550
+    },
+    {
+     "id": "m_demo3_8",
+     "castId": "p_demo3_robot",
+     "text": "연결부 고정 완료. 추진기 재시동을 요청합니다.",
+     "pauseAfterMs": 350
+    },
+    {
+     "id": "m_demo3_9",
+     "castId": "p_demo3_ai",
+     "text": "재시동합니다. 출력이 정상 범위로 회복됐습니다.",
+     "pauseAfterMs": 500
+    },
+    {
+     "id": "m_demo3_10",
+     "castId": "p_demo3_pilot",
+     "text": "운석 지대를 벗어났습니다. 이제 앞이 깨끗해요.",
+     "pauseAfterMs": 600
+    },
+    {
+     "id": "m_demo3_11",
+     "castId": "p_demo3_captain",
+     "text": "다들 잘했어요. 볼트, 오늘은 네가 우리를 구했네.",
+     "pauseAfterMs": 450
+    },
+    {
+     "id": "m_demo3_12",
+     "castId": "p_demo3_robot",
+     "text": "칭찬을 작업 기록에 저장했습니다. 다음 점검도 최선을 다하겠습니다.",
+     "pauseAfterMs": 700
+    }
+   ],
+   "updatedAt": "2026-12-06T00:00:00.000Z"
+  },
+  {
+   "id": "chat_demo4",
+   "title": "아침 뉴스 브리핑",
+   "cast": [
+    {
+     "id": "p_demo4_anchor",
+     "name": "민준 앵커",
+     "emoji": "📺",
+     "color": "#E3F2FD",
+     "templateId": "m-40s-dongha",
+     "voice": {
+      "engine": "supertonic",
+      "style": "M4",
+      "mix": {
+       "M4": 0.7,
+       "M2": 0.3
+      }
+     },
+     "spec": {
+      "speed": 1.0,
+      "pitch": 0,
+      "volume": 1,
+      "quality": "normal",
+      "effects": {
+       "warmth": 0,
+       "brightness": 0,
+       "vibrato": 0,
+       "tremolo": 0,
+       "reverb": 0,
+       "echo": 0,
+       "chorus": 0,
+       "telephone": false,
+       "radio": false,
+       "robot": false,
+       "whisper": false,
+       "polish": true
+      },
+      "prosody": {
+       "pauseScale": 1.05,
+       "pauseJitter": 0.15,
+       "speedJitter": 0.02,
+       "finalLengthening": 0.03,
+       "questionLift": true,
+       "breath": 0.45,
+       "phraseChunking": true
+      }
+     }
+    },
+    {
+     "id": "p_demo4_reporter",
+     "name": "지현 기자",
+     "emoji": "📰",
+     "color": "#E1F5FE",
+     "templateId": "f-40s-sera",
+     "voice": {
+      "engine": "supertonic",
+      "style": "F4",
+      "mix": {
+       "F4": 0.55,
+       "F5": 0.45
+      }
+     },
+     "spec": {
+      "speed": 0.98,
+      "pitch": 0,
+      "volume": 1,
+      "quality": "normal",
+      "effects": {
+       "warmth": 0,
+       "brightness": 0,
+       "vibrato": 0,
+       "tremolo": 0,
+       "reverb": 0,
+       "echo": 0,
+       "chorus": 0,
+       "telephone": false,
+       "radio": false,
+       "robot": false,
+       "whisper": false,
+       "polish": true
+      },
+      "prosody": {
+       "pauseScale": 1.05,
+       "pauseJitter": 0.15,
+       "speedJitter": 0.02,
+       "finalLengthening": 0.03,
+       "questionLift": true,
+       "breath": 0.45,
+       "phraseChunking": true
+      }
+     }
+    },
+    {
+     "id": "p_demo4_local",
+     "name": "덕배 어르신",
+     "emoji": "♟️",
+     "color": "#EFEBE9",
+     "templateId": "m-60s-gapsu",
+     "voice": {
+      "engine": "supertonic",
+      "style": "M2",
+      "mix": {
+       "M2": 0.65,
+       "M1": 0.35
+      }
+     },
+     "spec": {
+      "speed": 0.88,
+      "pitch": 0,
+      "volume": 1,
+      "quality": "normal",
+      "effects": {
+       "warmth": 0,
+       "brightness": 0,
+       "vibrato": 0,
+       "tremolo": 0,
+       "reverb": 0,
+       "echo": 0,
+       "chorus": 0,
+       "telephone": false,
+       "radio": false,
+       "robot": false,
+       "whisper": false,
+       "polish": true
+      },
+      "prosody": {
+       "pauseScale": 1.2,
+       "pauseJitter": 0.22,
+       "speedJitter": 0.035,
+       "finalLengthening": 0.1,
+       "questionLift": true,
+       "breath": 0.45,
+       "phraseChunking": true
+      }
+     }
+    }
+   ],
+   "lines": [
+    {
+     "id": "m_demo4_1",
+     "castId": "p_demo4_anchor",
+     "text": "안녕하십니까. 오늘은 새로 열린 동네 산책길 소식으로 시작합니다.",
+     "pauseAfterMs": 450
+    },
+    {
+     "id": "m_demo4_2",
+     "castId": "p_demo4_anchor",
+     "text": "현장에 나가 있는 지현 기자 연결합니다. 아침 풍경이 어떤가요?",
+     "pauseAfterMs": 350
+    },
+    {
+     "id": "m_demo4_3",
+     "castId": "p_demo4_reporter",
+     "text": "네, 하천 옆 산책길입니다. 이른 시간부터 주민들이 걷고 있습니다.",
+     "pauseAfterMs": 400
+    },
+    {
+     "id": "m_demo4_4",
+     "castId": "p_demo4_reporter",
+     "text": "입구의 경사로도 완만해져 유모차나 보행기를 이용하기 편해졌습니다.",
+     "pauseAfterMs": 450
+    },
+    {
+     "id": "m_demo4_5",
+     "castId": "p_demo4_anchor",
+     "text": "주민들의 반응도 궁금한데요.",
+     "pauseAfterMs": 300
+    },
+    {
+     "id": "m_demo4_6",
+     "castId": "p_demo4_reporter",
+     "text": "매일 이곳을 찾으신다는 주민 한 분을 만나 보겠습니다. 달라진 점이 느껴지시나요?",
+     "pauseAfterMs": 450
+    },
+    {
+     "id": "m_demo4_7",
+     "castId": "p_demo4_local",
+     "text": "그럼요. 벤치가 생겨서 중간에 쉬기 좋아요. 친구 만나기도 편하고요.",
+     "pauseAfterMs": 600
+    },
+    {
+     "id": "m_demo4_8",
+     "castId": "p_demo4_reporter",
+     "text": "처음 오시는 분들께 추천할 만한 곳도 있을까요?",
+     "pauseAfterMs": 350
+    },
+    {
+     "id": "m_demo4_9",
+     "castId": "p_demo4_local",
+     "text": "저 다리 옆에 큰 버드나무가 있어요. 거기 앉으면 바람이 아주 시원하지요.",
+     "pauseAfterMs": 550
+    },
+    {
+     "id": "m_demo4_10",
+     "castId": "p_demo4_reporter",
+     "text": "말씀 고맙습니다. 현장에서는 안전 표지판 설치 작업도 이어지고 있습니다.",
+     "pauseAfterMs": 400
+    },
+    {
+     "id": "m_demo4_11",
+     "castId": "p_demo4_anchor",
+     "text": "네, 잘 들었습니다. 산책하실 때는 자전거와 보행 동선을 확인해 주시기 바랍니다.",
+     "pauseAfterMs": 650
+    }
+   ],
+   "updatedAt": "2026-12-06T00:00:00.000Z"
+  },
+  {
+   "id": "chat_demo5",
+   "title": "단톡방 주말 약속",
+   "cast": [
+    {
+     "id": "p_demo5_jiu",
+     "name": "지우",
+     "emoji": "📸",
+     "color": "#FFE9D6",
+     "templateId": "f-20s-jessie",
+     "voice": {
+      "engine": "supertonic",
+      "style": "F2",
+      "mix": {
+       "F2": 0.5,
+       "F1": 0.3,
+       "F4": 0.2
+      }
+     },
+     "spec": {
+      "speed": 1.06,
+      "pitch": 0,
+      "volume": 1,
+      "quality": "normal",
+      "effects": {
+       "warmth": 0,
+       "brightness": -2,
+       "vibrato": 0,
+       "tremolo": 0,
+       "reverb": 0,
+       "echo": 0,
+       "chorus": 0,
+       "telephone": false,
+       "radio": false,
+       "robot": false,
+       "whisper": false,
+       "polish": true
+      },
+      "prosody": {
+       "pauseScale": 0.81,
+       "pauseJitter": 0.22,
+       "speedJitter": 0.035,
+       "finalLengthening": 0.05,
+       "questionLift": true,
+       "breath": 0.5,
+       "phraseChunking": true
+      }
+     }
+    },
+    {
+     "id": "p_demo5_minjae",
+     "name": "민재",
+     "emoji": "🎧",
+     "color": "#E8F5E9",
+     "templateId": "m-20s-bio",
+     "voice": {
+      "engine": "supertonic",
+      "style": "M1",
+      "mix": {
+       "M1": 0.7,
+       "M3": 0.3
+      }
+     },
+     "spec": {
+      "speed": 1.03,
+      "pitch": 0,
+      "volume": 1,
+      "quality": "normal",
+      "effects": {
+       "warmth": 0,
+       "brightness": 0,
+       "vibrato": 0,
+       "tremolo": 0,
+       "reverb": 0,
+       "echo": 0,
+       "chorus": 0,
+       "telephone": false,
+       "radio": false,
+       "robot": false,
+       "whisper": false,
+       "polish": true
+      },
+      "prosody": {
+       "pauseScale": 0.81,
+       "pauseJitter": 0.22,
+       "speedJitter": 0.035,
+       "finalLengthening": 0.05,
+       "questionLift": true,
+       "breath": 0.5,
+       "phraseChunking": true
+      }
+     }
+    },
+    {
+     "id": "p_demo5_sora",
+     "name": "소라",
+     "emoji": "☕",
+     "color": "#FFF3E0",
+     "templateId": "f-30s-eunji",
+     "voice": {
+      "engine": "supertonic",
+      "style": "F5",
+      "mix": {
+       "F5": 0.55,
+       "F2": 0.25,
+       "F3": 0.2
+      }
+     },
+     "spec": {
+      "speed": 0.88,
+      "pitch": 1,
+      "volume": 1,
+      "quality": "normal",
+      "effects": {
+       "warmth": 1,
+       "brightness": 0,
+       "vibrato": 0,
+       "tremolo": 0,
+       "reverb": 0,
+       "echo": 0,
+       "chorus": 0,
+       "telephone": false,
+       "radio": false,
+       "robot": false,
+       "whisper": false,
+       "polish": true
+      },
+      "prosody": {
+       "pauseScale": 1.1,
+       "pauseJitter": 0.22,
+       "speedJitter": 0.035,
+       "finalLengthening": 0.05,
+       "questionLift": true,
+       "breath": 0.5,
+       "phraseChunking": true
+      }
+     }
+    },
+    {
+     "id": "p_demo5_jun",
+     "name": "준",
+     "emoji": "🤝",
+     "color": "#FFF8E1",
+     "templateId": "m-30s-seojun",
+     "voice": {
+      "engine": "supertonic",
+      "style": "M4",
+      "mix": {
+       "M4": 0.75,
+       "M5": 0.25
+      }
+     },
+     "spec": {
+      "speed": 0.97,
+      "pitch": 0,
+      "volume": 1,
+      "quality": "normal",
+      "effects": {
+       "warmth": 0,
+       "brightness": 0,
+       "vibrato": 0,
+       "tremolo": 0,
+       "reverb": 0,
+       "echo": 0,
+       "chorus": 0,
+       "telephone": false,
+       "radio": false,
+       "robot": false,
+       "whisper": false,
+       "polish": true
+      },
+      "prosody": {
+       "pauseScale": 1.0,
+       "pauseJitter": 0.22,
+       "speedJitter": 0.035,
+       "finalLengthening": 0.05,
+       "questionLift": true,
+       "breath": 0.5,
+       "phraseChunking": true
+      }
+     }
+    }
+   ],
+   "lines": [
+    {
+     "id": "m_demo5_1",
+     "castId": "p_demo5_jiu",
+     "text": "이번 토요일에 다들 시간 돼?",
+     "pauseAfterMs": 350
+    },
+    {
+     "id": "m_demo5_2",
+     "castId": "p_demo5_minjae",
+     "text": "나 점심부터 가능! 뭐 할까?",
+     "pauseAfterMs": 350
+    },
+    {
+     "id": "m_demo5_3",
+     "castId": "p_demo5_sora",
+     "text": "날씨 좋으면 한강 갈래?",
+     "pauseAfterMs": 350
+    },
+    {
+     "id": "m_demo5_4",
+     "castId": "p_demo5_jun",
+     "text": "좋지. 돗자리는 내가 챙길게.",
+     "pauseAfterMs": 350
+    },
+    {
+     "id": "m_demo5_5",
+     "castId": "p_demo5_jiu",
+     "text": "그럼 두 시에 역 앞에서 보자.",
+     "pauseAfterMs": 350
+    },
+    {
+     "id": "m_demo5_6",
+     "castId": "p_demo5_minjae",
+     "text": "나 치킨 사 갈까?",
+     "pauseAfterMs": 350
+    },
+    {
+     "id": "m_demo5_7",
+     "castId": "p_demo5_sora",
+     "text": "좋아! 나는 과일이랑 물 가져갈게.",
+     "pauseAfterMs": 350
+    },
+    {
+     "id": "m_demo5_8",
+     "castId": "p_demo5_jun",
+     "text": "잠깐, 비 오면 어떡해?",
+     "pauseAfterMs": 350
+    },
+    {
+     "id": "m_demo5_9",
+     "castId": "p_demo5_jiu",
+     "text": "그땐 역 앞 보드게임 카페 가자.",
+     "pauseAfterMs": 350
+    },
+    {
+     "id": "m_demo5_10",
+     "castId": "p_demo5_minjae",
+     "text": "완벽하네. 비 와도 치킨은 먹는 거지?",
+     "pauseAfterMs": 350
+    },
+    {
+     "id": "m_demo5_11",
+     "castId": "p_demo5_sora",
+     "text": "그건 네가 제일 먼저 물어볼 줄 알았어.",
+     "pauseAfterMs": 350
+    },
+    {
+     "id": "m_demo5_12",
+     "castId": "p_demo5_jun",
+     "text": "토요일 두 시, 늦는 사람 커피 사기!",
+     "pauseAfterMs": 350
+    },
+    {
+     "id": "m_demo5_13",
+     "castId": "p_demo5_jiu",
+     "text": "약속! 출발할 때 여기다 연락해.",
+     "pauseAfterMs": 700
+    }
+   ],
+   "updatedAt": "2026-12-06T00:00:00.000Z"
+  }
+ ]
+}

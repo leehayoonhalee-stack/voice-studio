@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI 연결·기기 안 AI·닮은 목소리 개발 테스트 (dev)</title>
+<style>
+  body { font: 15px/1.5 system-ui, sans-serif; margin: 16px; max-width: 920px; }
+  fieldset { margin: 12px 0; border: 1px solid #ccc; border-radius: 8px; }
+  button { font-size: 15px; min-height: 36px; margin: 2px; }
+  input[type=text], textarea, select { font-size: 16px; width: 100%; box-sizing: border-box; }
+  #log { white-space: pre-wrap; background: #111; color: #9f9; padding: 8px; border-radius: 8px; max-height: 420px; overflow: auto; font: 12px/1.4 ui-monospace, monospace; }
+</style>
+</head>
+<body>
+<h1>AI 연결 · 기기 안 AI · 닮은 목소리</h1>
+<p>개발자용 페이지입니다(앱 화면 아님). 키는 이 기기 설정에만 저장되고 화면·로그에 나오지 않아요.</p>
+
+<fieldset><legend>1. 제공자</legend>
+  <select id="prov"><option>auto</option><option>local</option><option>claude</option><option>gpt</option><option>gemini</option></select>
+  <button id="status">상태</button> <span id="active"></span>
+</fieldset>
+
+<fieldset><legend>2. 기기 안 AI</legend>
+  <button id="ldl">내려받기</button><button id="lrm">삭제</button><button id="lun">메모리에서 내리기</button>
+  <progress id="lprog" max="1" value="0"></progress> <span id="ltext"></span>
+</fieldset>
+
+<fieldset><legend>3. 작업</legend>
+  <input type="text" id="topic" value="주말에 바닷가로 캠핑 가는 가족">
+  <button id="script">대본</button><button id="lyrics">가사</button><button id="voice">설명으로 목소리</button><button id="polish">다듬기</button>
+  <input type="text" id="desc" value="차분하고 따뜻한 30대 여성 라디오 DJ">
+</fieldset>
+
+<fieldset><legend>4. 닮은 목소리</legend>
+  <input type="file" id="file" accept="audio/*">
+  <label><input type="checkbox" id="consent"> 본인 목소리이거나 당사자 동의를 받았습니다</label>
+  <button id="find">닮은 목소리 찾기</button><button id="save">저장</button>
+</fieldset>
+
+<div id="log"></div>
+
+<script type="module">
+import engine from '../js/engine/index.js';
+import * as tasks from '../js/engine/llm/tasks.js';
+import * as rules from '../js/engine/llm/rules.js';
+import * as providers from '../js/engine/llm/providers.js';
+import local, { LOCAL_MODELS } from '../js/engine/llm/local.js';
+import * as lookalike from '../js/engine/lookalike.js';
+import aiMod, * as aiNamed from '../js/engine/ai.js';
+
+const $ = (id) => document.getElementById(id);
+const logEl = $('log');
+function log(...a) {
+  const s = a.map((x) => (typeof x === 'string' ? x : JSON.stringify(x, null, 1))).join(' ');
+  logEl.textContent += s + '\n'; logEl.scrollTop = 1e9; console.log(...a);
+}
+window.A = { engine, tasks, rules, providers, local, LOCAL_MODELS, lookalike, aiMod, aiNamed, log, ref: null, found: null };
+await engine.init();
+log('engine ready');
+const opts = () => ({ provider: $('prov').value === 'auto' ? undefined : $('prov').value });
+const wrap = (fn) => async () => { try { const t = performance.now(); const r = await fn(); log(`(${Math.round(performance.now() - t)} ms)`, r); } catch (e) { log('ERROR', e.code || '', e.message); } };
+$('status').onclick = wrap(async () => { const s = await engine.ai.status(); $('active').textContent = s.active.label; return s; });
+$('ldl').onclick = wrap(() => engine.ai.localDownload((p) => { $('lprog').value = p.progress; $('ltext').textContent = p.text || ''; }));
+$('lrm').onclick = wrap(() => engine.ai.localRemove());
+$('lun').onclick = wrap(() => engine.ai.localUnload());
+$('script').onclick = wrap(() => engine.ai.writeScript({ topic: $('topic').value, mood: '밝은', count: 8 }, opts()));
+$('lyrics').onclick = wrap(() => engine.ai.writeLyrics({ topic: $('topic').value, genre: '발라드', mood: '따뜻한', lengthSec: 60 }, opts()));
+$('voice').onclick = wrap(() => engine.ai.designVoice({ description: $('desc').value }, opts()));
+$('polish').onclick = wrap(() => engine.ai.polishScript({ text: '안녕하세요  저는 민수입니다 .오늘 날씨 좋네요 같이 산책 갈래' }, opts()));
+$('file').onchange = wrap(async () => { A.ref = await engine.recorder.fromFile($('file').files[0]); return { durationMs: A.ref.durationMs, warnings: A.ref.warnings }; });
+$('find').onclick = wrap(async () => { A.found = await engine.clone.findLookalikes({ ref: A.ref }); return A.found; });
+$('save').onclick = wrap(() => engine.clone.createLookalike({ name: '테스트', ref: A.ref, meta: { consent: $('consent').checked, found: A.found } }));
+</script>
+</body>
+</html>

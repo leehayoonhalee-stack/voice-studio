@@ -1,0 +1,356 @@
+{
+ "version": 1,
+ "model": "Supertone/supertonic-3 (preset voice styles F1-F5, M1-M5)",
+ "method": {
+  "sentences": 5,
+  "language": "ko",
+  "speed": 1.05,
+  "steps": 8,
+  "sampleRate": 44100,
+  "f0": "Praat autocorrelation (parselmouth), 2-pass speaker-adapted range, voiced frames only; f0p10/f0p90 = 10th/90th percentile, range in semitones",
+  "syllablesPerSec": "Hangul syllables / speech time (pauses quieter than -40 dB removed)",
+  "spectralCentroidHz": "median spectral centroid of active frames (higher = brighter)",
+  "hnrDb": "median harmonics-to-noise ratio (lower = breathier/rougher)",
+  "genderCheck": "female if medianF0 >= 155 Hz (all 10 agree with the F/M names)"
+ },
+ "voices": [
+  {
+   "id": "F1",
+   "gender": "female",
+   "medianF0": 192.7,
+   "f0p10": 160.7,
+   "f0p90": 265.0,
+   "f0RangeSemitones": 8.7,
+   "syllablesPerSec": 6.5,
+   "spectralCentroidHz": 1822,
+   "hnrDb": 18.0,
+   "meanUtteranceSec": 4.77,
+   "pitchLevel": "중간",
+   "brightness": "밝음",
+   "tempo": "보통",
+   "suggestedTraits": [
+    "또렷하고 밝음",
+    "단정함",
+    "중간 높이"
+   ],
+   "suggestedAges": [
+    "20s",
+    "30s"
+   ],
+   "suggestedRoles": [
+    "아나운서",
+    "안내 방송",
+    "친절한 직원",
+    "젊은 엄마"
+   ],
+   "description": "밝고 또렷한 중간 높이의 여성 목소리. 표준적인 안내·낭독에 무난함."
+  },
+  {
+   "id": "F2",
+   "gender": "female",
+   "medianF0": 233.3,
+   "f0p10": 180.5,
+   "f0p90": 343.8,
+   "f0RangeSemitones": 11.2,
+   "syllablesPerSec": 6.69,
+   "spectralCentroidHz": 1854,
+   "hnrDb": 16.0,
+   "meanUtteranceSec": 4.47,
+   "pitchLevel": "높음",
+   "brightness": "밝음",
+   "tempo": "보통",
+   "suggestedTraits": [
+    "높고 발랄함",
+    "억양이 풍부함",
+    "생기 있음"
+   ],
+   "suggestedAges": [
+    "child",
+    "teen",
+    "20s"
+   ],
+   "suggestedRoles": [
+    "어린이(피치 +2~+4)",
+    "명랑한 친구",
+    "아이돌·캐릭터",
+    "유튜버"
+   ],
+   "description": "10개 중 가장 높고 억양 폭이 큰 여성 목소리. 아이·10대·발랄한 캐릭터의 바탕으로 좋음."
+  },
+  {
+   "id": "F3",
+   "gender": "female",
+   "medianF0": 174.8,
+   "f0p10": 137.2,
+   "f0p90": 240.8,
+   "f0RangeSemitones": 9.7,
+   "syllablesPerSec": 5.8,
+   "spectralCentroidHz": 1174,
+   "hnrDb": 19.4,
+   "meanUtteranceSec": 4.92,
+   "pitchLevel": "약간 낮음",
+   "brightness": "어둡고 부드러움",
+   "tempo": "느림",
+   "suggestedTraits": [
+    "부드럽고 차분함",
+    "따뜻함",
+    "느긋한 말투"
+   ],
+   "suggestedAges": [
+    "30s",
+    "40s",
+    "50s"
+   ],
+   "suggestedRoles": [
+    "엄마",
+    "동화 낭독",
+    "상담사",
+    "라디오 DJ"
+   ],
+   "description": "음색이 어둡고 부드러우며 말이 가장 느린 여성 목소리. 차분한 낭독·위로하는 말투에 적합."
+  },
+  {
+   "id": "F4",
+   "gender": "female",
+   "medianF0": 193.7,
+   "f0p10": 177.5,
+   "f0p90": 257.9,
+   "f0RangeSemitones": 6.5,
+   "syllablesPerSec": 7.35,
+   "spectralCentroidHz": 1514,
+   "hnrDb": 15.4,
+   "meanUtteranceSec": 4.08,
+   "pitchLevel": "중간",
+   "brightness": "중간",
+   "tempo": "빠름",
+   "suggestedTraits": [
+    "또박또박 빠름",
+    "억양이 평탄함",
+    "사무적"
+   ],
+   "suggestedAges": [
+    "20s",
+    "30s",
+    "40s"
+   ],
+   "suggestedRoles": [
+    "뉴스 앵커",
+    "직장인",
+    "비서",
+    "안내 음성"
+   ],
+   "description": "억양 변화가 가장 작고 빠른 편인 여성 목소리. 정보 전달·사무적인 역할에 적합."
+  },
+  {
+   "id": "F5",
+   "gender": "female",
+   "medianF0": 167.0,
+   "f0p10": 140.1,
+   "f0p90": 212.9,
+   "f0RangeSemitones": 7.2,
+   "syllablesPerSec": 6.5,
+   "spectralCentroidHz": 1460,
+   "hnrDb": 18.4,
+   "meanUtteranceSec": 4.61,
+   "pitchLevel": "낮음",
+   "brightness": "중간",
+   "tempo": "보통",
+   "suggestedTraits": [
+    "낮고 차분함",
+    "안정적",
+    "성숙함"
+   ],
+   "suggestedAges": [
+    "40s",
+    "50s",
+    "60s"
+   ],
+   "suggestedRoles": [
+    "선생님",
+    "중년 여성",
+    "할머니(피치 -1~-2, 속도 0.9)",
+    "다큐 내레이션"
+   ],
+   "description": "여성 중 가장 낮고 안정적인 목소리. 중년·노년 여성, 차분한 설명에 적합."
+  },
+  {
+   "id": "M1",
+   "gender": "male",
+   "medianF0": 138.8,
+   "f0p10": 104.7,
+   "f0p90": 191.1,
+   "f0RangeSemitones": 10.4,
+   "syllablesPerSec": 6.64,
+   "spectralCentroidHz": 1744,
+   "hnrDb": 9.6,
+   "meanUtteranceSec": 4.77,
+   "pitchLevel": "높음(남성 중)",
+   "brightness": "밝음",
+   "tempo": "보통",
+   "suggestedTraits": [
+    "가볍고 밝음",
+    "억양이 풍부함",
+    "젊은 느낌"
+   ],
+   "suggestedAges": [
+    "teen",
+    "20s",
+    "30s"
+   ],
+   "suggestedRoles": [
+    "청년",
+    "소년(피치 +3~+5)",
+    "친구",
+    "게임 캐릭터"
+   ],
+   "description": "남성 중 가장 높고 밝은 목소리. 10대 후반~20대 청년, 소년 캐릭터의 바탕으로 좋음."
+  },
+  {
+   "id": "M2",
+   "gender": "male",
+   "medianF0": 90.6,
+   "f0p10": 77.3,
+   "f0p90": 117.2,
+   "f0RangeSemitones": 7.2,
+   "syllablesPerSec": 6.84,
+   "spectralCentroidHz": 1283,
+   "hnrDb": 7.9,
+   "meanUtteranceSec": 4.66,
+   "pitchLevel": "매우 낮음",
+   "brightness": "중간",
+   "tempo": "보통",
+   "suggestedTraits": [
+    "굵고 낮음",
+    "거친 질감",
+    "묵직함"
+   ],
+   "suggestedAges": [
+    "40s",
+    "50s",
+    "60s"
+   ],
+   "suggestedRoles": [
+    "할아버지(속도 0.9)",
+    "장군·악당",
+    "중후한 내레이터",
+    "아버지"
+   ],
+   "description": "가장 낮은 축의 남성 목소리로 숨소리 섞인 거친 질감(HNR 낮음). 묵직하고 권위 있는 역할에 적합."
+  },
+  {
+   "id": "M3",
+   "gender": "male",
+   "medianF0": 102.2,
+   "f0p10": 84.9,
+   "f0p90": 135.7,
+   "f0RangeSemitones": 8.1,
+   "syllablesPerSec": 7.66,
+   "spectralCentroidHz": 1405,
+   "hnrDb": 7.8,
+   "meanUtteranceSec": 3.96,
+   "pitchLevel": "낮음",
+   "brightness": "중간",
+   "tempo": "빠름",
+   "suggestedTraits": [
+    "낮고 빠름",
+    "약간 거침",
+    "활기참"
+   ],
+   "suggestedAges": [
+    "30s",
+    "40s"
+   ],
+   "suggestedRoles": [
+    "스포츠 해설",
+    "활동적인 아저씨",
+    "형사",
+    "사장님"
+   ],
+   "description": "10개 중 말이 가장 빠른 낮은 남성 목소리. 활기차고 힘 있는 역할에 적합."
+  },
+  {
+   "id": "M4",
+   "gender": "male",
+   "medianF0": 120.5,
+   "f0p10": 93.4,
+   "f0p90": 166.7,
+   "f0RangeSemitones": 10.0,
+   "syllablesPerSec": 6.79,
+   "spectralCentroidHz": 983,
+   "hnrDb": 13.1,
+   "meanUtteranceSec": 4.45,
+   "pitchLevel": "중간",
+   "brightness": "어둡고 따뜻함",
+   "tempo": "보통",
+   "suggestedTraits": [
+    "따뜻하고 부드러움",
+    "억양이 풍부함",
+    "편안함"
+   ],
+   "suggestedAges": [
+    "30s",
+    "40s",
+    "50s"
+   ],
+   "suggestedRoles": [
+    "아빠",
+    "다큐·오디오북 낭독",
+    "상냥한 선생님",
+    "의사"
+   ],
+   "description": "음색이 가장 어둡고(고음 적음) 따뜻한 중간 높이 남성 목소리. 편안한 낭독에 적합."
+  },
+  {
+   "id": "M5",
+   "gender": "male",
+   "medianF0": 91.9,
+   "f0p10": 74.5,
+   "f0p90": 123.2,
+   "f0RangeSemitones": 8.7,
+   "syllablesPerSec": 6.39,
+   "spectralCentroidHz": 1243,
+   "hnrDb": 10.5,
+   "meanUtteranceSec": 4.76,
+   "pitchLevel": "매우 낮음",
+   "brightness": "중간",
+   "tempo": "약간 느림",
+   "suggestedTraits": [
+    "낮고 차분함",
+    "느긋함",
+    "점잖음"
+   ],
+   "suggestedAges": [
+    "50s",
+    "60s"
+   ],
+   "suggestedRoles": [
+    "노인·할아버지(피치 -1)",
+    "점잖은 신사",
+    "명상·낭독",
+    "교장 선생님"
+   ],
+   "description": "매우 낮고 차분하며 약간 느린 남성 목소리. 노년 남성·점잖은 역할에 적합."
+  }
+ ],
+ "ageHints": {
+  "_note": "VoiceSpec 조절 제안 (pitch 반음, speed). 피치를 올리면 음색도 가늘어져 아이 느낌, 내리면 굵어져 노인/거인 느낌.",
+  "female": {
+   "child": "F2 + pitch +3~+5, speed 0.95",
+   "teen": "F2 또는 F1 + pitch +1~+2",
+   "20s": "F1/F2/F4",
+   "30s": "F1/F4/F3",
+   "40s": "F3/F5",
+   "50s": "F5/F3 + pitch -1",
+   "60s": "F5 + pitch -1~-2, speed 0.9"
+  },
+  "male": {
+   "child": "M1 + pitch +5~+7 (또는 F2 + pitch +2)",
+   "teen": "M1 + pitch +2~+3",
+   "20s": "M1/M4",
+   "30s": "M4/M3",
+   "40s": "M3/M4/M2",
+   "50s": "M2/M5",
+   "60s": "M5/M2 + pitch -1, speed 0.9"
+  }
+ }
+}
